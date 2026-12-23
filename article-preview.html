@@ -8,6 +8,7 @@
 <script src="shared/js/article-images.js"></script>
 <script src="shared/js/article-placements.js"></script>
 <script src="shared/js/article-library.js"></script>
+<script src="shared/js/article-folder.js"></script>
 <script src="shared/js/project-pin-editor.js" defer></script>
 <script src="shared/js/article-publisher.js" defer></script>
 </head>
@@ -36,15 +37,17 @@
     <h1>文章編輯器</h1>
     <span id="save-state"></span>
     <div class="controls actions">
-      <button id="save-article" title="儲存到本次文章庫 (Ctrl + S)，請另存 JSON"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 3h13l4 4v14H3V3zM8 3v6h8V3M8 21v-7h8v7"/></svg>儲存到文章庫</button>
+      <button id="save-article" title="儲存到文章庫 (Ctrl + S)，已連結時直接存至資料夾"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 3h13l4 4v14H3V3zM8 3v6h8V3M8 21v-7h8v7"/></svg>儲存到文章庫</button>
       <button class="primary" id="open-publisher"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg>上架到本機網站</button>
     </div>
   </header>
   <div class="file-strip" role="group" aria-label="文章庫檔案">
+    <button type="button" id="open-folder" class="primary">開啟網站資料夾</button>
     <button type="button" id="open-json">開啟 JSON</button>
     <span id="json-state" aria-live="polite"></span>
     <button type="button" id="save-json">下載 JSON</button>
   </div>
+  <p id="folder-alert" role="alert" hidden></p><button id="urgent-copy" type="button" hidden>下載緊急備份（含未完成編輯與選圖）</button>
   <p id="library-status" role="status" hidden></p>
   <section class="document" aria-label="文章">
     <div class="title-row">
@@ -169,7 +172,7 @@
   </div>
   <p id="media-feedback" role="status" class="hint"></p>
   <div id="media-list"></div>
-  <p class="notice">儲存文章後可在同分頁切換文章，重整或關閉分頁會清除選圖暫存。上架時會把正文與封面用到的本機圖片存入所屬區域的 articles/assets/。文章庫及 JSON 備份只記錄這些圖片的路徑，請保留原圖。</p>
+  <p class="notice">已連結資料夾時，選圖會存進 _Azer_Private/images。臨時模式的選圖只留在分頁。上架時會把正文與封面用到的本機圖片存入所屬區域的 articles/assets/。手動下載的 JSON 備份只記錄這些圖片的路徑，請保留原圖。</p>
 </dialog>
 <dialog class="library-dialog" id="batch-dialog" aria-labelledby="batch-title">
   <div class="controls workspace-heading"><h2 id="batch-title">批次上架</h2><form method="dialog"><button class="icon-button" aria-label="關閉">×</button></form></div>
@@ -205,6 +208,7 @@
     <p class="hint">下載本次文章庫的原始碼、正文、標籤和設定。匯入時只新增缺少的文章，內容不同才會詢問是否覆蓋。請另存本機原圖。</p>
     <div class="controls">
       <button type="button" class="primary" id="export-library">下載文章庫備份</button>
+      <button type="button" id="rescan-site" hidden>從網站復原文章</button>
       <button type="button" id="import-library">匯入 JSON 備份</button>
       <input type="file" id="library-file" accept=".json,application/json" hidden>
     </div>
@@ -229,20 +233,35 @@
     <button type="button" id="export-design">選擇文章並匯出整份 JS</button>
   </section>
 </dialog>
+<dialog id="folder-setup" class="library-dialog" aria-labelledby="folder-heading">
+  <form method="dialog">
+    <div class="controls workspace-heading"><h2 id="folder-heading">建立隨站文章庫</h2><button value="cancel" class="icon-button" aria-label="取消">×</button></div>
+    <p id="folder-lead"></p>
+    <div id="folder-counts"></div>
+    <p id="folder-warnings" class="form-error"></p>
+    <section class="library-section" id="seed-area">
+      <h3>有舊文章庫或復原檔嗎？</h3>
+      <p class="hint">可選取一份 JSON，補回原始碼、未上架文章與尚未使用的標籤。遇到不同版本會先讓你比對。</p>
+      <input id="folder-seed" type="file" accept=".json,application/json" aria-label="文章庫或復原檔">
+    </section>
+    <p class="notice">編輯資料會放在根目錄的 <b>_Azer_Private</b>，不會變更網站文章。換機請複製整個資料夾，對外發布請排除這個私人目錄。</p>
+    <div class="controls"><button id="create-library" class="primary" value="apply">建立並啟用自動儲存</button><button value="cancel">取消</button></div>
+  </form>
+</dialog>
 <dialog id="guide-dialog" class="library-dialog" aria-labelledby="guide-dialog-title">
   <div class="controls workspace-heading"><h2 id="guide-dialog-title">使用說明</h2><form method="dialog"><button type="submit" class="icon-button" aria-label="關閉"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form></div>
   <section class="library-section"><h3>寫新文章，或接著修改</h3>
-  <p>每次開啟都是空白文章庫。先按「開啟 JSON」選兩台電腦共用的檔案，或直接新增文章。再匯入其他備份可以合併文章。舊版快取可在原本的瀏覽器和檔案路徑，從「備份與匯出」取回。只有網站上才有的文章，請用「從網站開啟」，選擇含 home.html 的資料夾。</p></section>
+  <p>每次開啟請先按「開啟網站資料夾」，允許讀寫含 index.html 的根目錄。初次會掃描網站並可加入復原檔。往後會直接讀取 _Azer_Private/library.json。只開 JSON 會使用手動儲存模式。舊版快取可在原本的瀏覽器和檔案路徑，從「備份與匯出」取回。只有網站上才有的文章，請用「從網站開啟」，選擇含 index.html 的資料夾。</p></section>
   <section class="library-section"><h3>編輯正文和圖片</h3>
   <p>可貼上純文字、HTML 或巴哈姆特 BBCode。巴哈縮排與影片會自動轉換到預覽和正文。點預覽中的文字直接改字，跨格式合併等結構變更可能將 BBCode 轉成 HTML，原文可先備份。Enter 分段，Shift + Enter 換行。點圖片後可按 Delete 刪除。要加入電腦上的圖片，請在插入位置點「插入圖片」，再選取檔案。</p></section>
   <section class="library-section"><h3>儲存、上架與備份</h3>
-  <p>「批次上架」可依文章標題、區域勾選多篇，確認後一次寫入網站或匯出所選 JSON。</p><p>「儲存到文章庫」和 Ctrl+S 只更新本次分頁。離開前按「存回 JSON」或「下載 JSON」。使用同步資料夾時，先等檔案同步完成再換電腦。同一時間只在一台電腦修改。「上架到本機網站」會先儲存，再讓你確認本機資料夾、文章和圖片。更新公開網址還需部署網站。</p></section>
+  <p>「批次上架」可依文章標題、區域勾選多篇，確認後一次寫入網站或匯出所選 JSON。</p><p>連結資料夾後會自動儲存，Ctrl+S 可立即儲存。請等待顯示已儲存再複製整個根目錄。公開網站須排除 _Azer_Private，內含尚未上架的內容。未連結資料夾時仍需「存回 JSON」或「下載 JSON」。使用同步資料夾時，先等檔案同步完成再換電腦。同一時間只在一台電腦修改。「上架到本機網站」會先儲存，再讓你確認本機資料夾、文章和圖片。更新公開網址還需部署網站。</p></section>
   <section class="library-section"><h3>設定文章顯示位置</h3>
   <p>在標題下方選日期，在「文章設定」選標籤和專案。上架時再確認精選和置頂。「設計與實驗」與「日常與隨筆」各有三個精選置頂名額，橫幅置頂不限篇數，需有封面或正文首圖。列表置頂用於一般列表。篩選時有任一置頂的符合文章優先。若只想改已上架的專案排序，請用「專案文章置頂」。</p></section>
 </dialog>
 <dialog id="site-dialog" class="library-dialog" aria-labelledby="site-dialog-title">
   <div class="controls workspace-heading"><h2 id="site-dialog-title">從本機網站開啟文章</h2><form method="dialog"><button type="submit" class="icon-button" aria-label="關閉"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form></div>
-  <p class="hint">選擇解壓後包含 article-preview.html 和 home.html 的網站根資料夾。可先載入一篇文章，編輯完成後再決定何時寫回。</p>
+  <p class="hint">選擇解壓後包含 article-preview.html 和 index.html 的網站根資料夾。可先載入一篇文章，編輯完成後再決定何時寫回。</p>
   <button id="site-folder" class="primary">選擇網站資料夾</button>
   <div id="site-fields" hidden>
     <label>文章位置<select id="site-target"></select></label>
@@ -255,7 +274,7 @@
     <h2 id="library-title">文章庫</h2>
     <form method="dialog"><button type="submit">關閉清單</button></form>
   </div>
-  <p class="hint">刪除只影響本次文章庫，不會刪除網站文章、圖片或其他備份。變更後記得儲存 JSON。</p>
+  <p class="hint">刪除只影響文章庫，不會刪除網站文章、圖片或其他備份。已連結時自動儲存，臨時模式請另存 JSON。</p>
   <div id="remove-status" class="controls notice" hidden><span role="status" id="removed-name"></span><button id="undo-remove">復原刪除</button></div>
   <label>搜尋文章<input type="search" id="filter-query" placeholder="搜尋標題或網址短名"></label>
   <div class="library-grid">
@@ -524,6 +543,11 @@
   function safeReference(value, image = false) {
     const trimmed = (value || "").trim();
     if (!trimmed || /[\u0000-\u001f\\]/.test(trimmed)) return "";
+    if(!/^(https?:|mailto:|data:)/i.test(trimmed)){
+      let path=trimmed;
+      try{path=decodeURIComponent(path);}catch{}
+      if(/(?:^|[\\/])_azer_private(?:[\\/]|$)/i.test(path))return "";
+    }
     if (image && standardImage.test(trimmed)) return trimmed;
     if (/^\/\//.test(trimmed)) return "";
     if (/^[a-z][a-z\d.+-]*:/i.test(trimmed))
@@ -2033,6 +2057,273 @@
   const filterTagIds = new Set();
   const draftSignature = () => JSON.stringify([draft, get("title").value, sourceInput.value]);
   const changed = () => draftSignature() !== checkpoint;
+  // Only the directory chosen this session may supply the working copy.
+  let folder=null, saving=false, pending=false, paused="", timer=0, lastSave="";
+  let lastLibrary,lastEdit,previousPictures=[];
+  let firstChange=0;
+  function remember() {
+    lastLibrary=library;
+    lastEdit=draftSignature();
+    previousPictures=Array.from(localImages);
+  }
+  function reflectFolder() {
+    if(!folder){
+      if((started||changed()) && !workingFile) {
+        get("save-state").textContent="僅限本分頁";
+        get("save-state").classList.add("dirty");
+        get("json-state").textContent="未自動儲存 · "+library.items.length+" 篇 · 請開啟網站資料夾或下載 JSON";
+      }
+      return;
+    }
+    const state=get("json-state");
+    get("open-folder").textContent=paused?"重試儲存":"已連結資料夾";
+    get("open-folder").disabled=!paused;
+    get("rescan-site").hidden=false;
+    get("rescan-site").disabled=!!paused;
+    state.textContent=folder.root.name+" · "+library.items.length+" 篇 · "+library.tags.length+" 個標籤";
+    if(!paused)state.textContent+=" · "+(pending||saving?"正在儲存…":(changed()?"已保留未完成編輯 ":"已自動儲存 ")+lastSave);
+    state.title=state.textContent;
+    state.classList.toggle("needs-save",!!paused || pending);
+    get("save-state").textContent=paused?"未寫入磁碟":pending||saving?"儲存中…":changed()?"已保留未完成編輯":"已存至資料夾";
+    get("save-state").classList.toggle("dirty",!!paused||pending||saving);
+    get("urgent-copy").hidden=!paused;
+    get("folder-alert").hidden=!paused;
+    get("folder-alert").textContent=paused;
+  }
+  function observeFolder() {
+    if(!draft)return;
+    if(!folder){reflectFolder();return;}
+    if(library!==lastLibrary || lastEdit!==draftSignature() ||
+      localImages.size!==previousPictures.length || previousPictures.some(([n,v])=>localImages.get(n)!==v)) {
+      if (draft.id && library.items.some(i=>i.id===draft.id) && !changed())savedPictures.set(draft.id,new Map(localImages));
+      remember();
+      queueSave();
+    }
+    reflectFolder();
+  }
+  function queueSave(delay=520) {
+    if(!folder)return;
+    pending=true;
+    clearTimeout(timer);
+    firstChange ||= Date.now();
+    const due=Math.max(0,5000-(Date.now()-firstChange));
+    if(!paused)timer=setTimeout(saveFolder,delay===200?delay:Math.min(delay,due));
+    reflectFolder();
+  }
+  // A partially typed title, invalid slug or unfinished placement still survives a restart.
+  function canCommitArticle() {
+    const title=get("title").value.trim(),slug=draft.slug.trim(),group=draft.group;
+    if(!title || !get("article-date").validity.valid || (slug && (!slugPattern.test(slug) ||
+      library.items.some(i=>i.group===group && i.slug===slug && i.id!==draft.id)))) return false;
+    if(isArticleSection(group)) {
+      const display=draft.designDisplay;
+      if(display.cover.trim()&&!safeReference(display.cover,true))return false;
+      if(display.showcase&&library.items.filter(i=>i.group===group&&i.id!==draft.id&&i.id!==draft.replacePin&&i.designDisplay?.showcase).length>=ArticlePins.limit)return false;
+    }
+    return true;
+  }
+  function keepEdit() {
+    if(folder && changed() && canCommitArticle())saveArticle(true);
+  }
+  function snapshot() {
+    const pictures=new Map(savedPictures);
+    const unfinished=changed() || (!draft.id && localImages.size>0);
+    if(unfinished)pictures.set("",new Map(localImages));
+    else if(draft.id)pictures.set(draft.id,new Map(localImages));
+    const current=unfinished?{draft,title:get("title").value,source:sourceInput.value}:null;
+    const contents=JSON.stringify({...library,activeId:draft.id,workspace:{version:1,current}});
+    return {contents,pictures};
+  }
+  async function saveFolder() {
+    if(!folder || saving || paused || !pending)return;
+    if(writingIME || composing || busy) {queueSave(200);return;}
+    saving=true;
+    try {
+      keepEdit();
+      if(draft.id && !changed())savedPictures.set(draft.id,new Map(localImages));
+      const {contents,pictures}=snapshot();
+      remember();
+      pending=false;firstChange=0;
+      await ArticleFolder.commit(folder,contents,pictures);
+      lastSave=new Date().toLocaleTimeString("zh-TW",{hour12:false});
+      if(!pending) needsBackup=false;
+    }catch(err) {
+      pending=true;
+      paused="自動儲存已停止。"+err.message+" 請保持分頁開啟，先保留備份。";
+    }finally{
+      saving=false;
+      if(pending&&!paused)queueSave(100);
+      updateWorkspace();
+    }
+  }
+  let writingIME=false;
+  document.addEventListener("compositionstart",()=>{writingIME=true;});
+  document.addEventListener("compositionend",()=>{writingIME=false;observeFolder();});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)saveFolder();});
+  window.addEventListener("blur",()=>{if(folder&&pending)saveFolder();});
+  function siteLibrary(scan) {
+    const data=emptyLibrary(), ranks=new Map();
+    for(const {key,slug,title,item,ranks:positions} of scan.rows) {
+      const group=isArticleSection(key)?key:"projects";
+      const project=group==="projects" && data.projectHubs.find(h=>h.slug===slug);
+      const old=data.items.find(i=>i.slug===item.slug&&i.group===group);
+      if(old) {
+        if(old.source!==item.body || old.title!==item.title)throw Error("多個專案使用相同網址且內容不同，請分別從網站開啟比對。");
+        if(project && !old.projectIds.includes(project.id))old.projectIds.push(project.id);
+        if(project&&item.featured)project.featuredArticleIds.push(old.id);
+        continue;
+      }
+      const id=newId("article");
+      const names=data.timelineNodes[group];
+      const node=item.node && (names.find(n=>n.name===item.node) || {name:item.node,id:newId("node")});
+      if(node && !names.includes(node))names.push(node);
+      const tags=[];
+      item.tags.forEach((name,i)=>{
+        name=name.trim(); if(!name)return;
+        let tag=data.tags.find(t=>t.group===group&&normalized(t.name)===normalized(name));
+        if(!tag){tag={id:newId("tag"),name,group};data.tags.push(tag);}
+        if(!tags.includes(tag.id))tags.push(tag.id);
+        const rank=Number(positions?.[i]);
+        if(Number.isInteger(rank)&&rank>=0)ranks.set(tag.id,rank);
+      });
+      const entry={id,group,slug:item.slug,title:item.title,source:item.body,body:cleanSource(item.body).body,
+        tags,node:node?.id||"",projectIds:project?[project.id]:[],featured:!project&&!!item.featured,savedAt:""};
+      if(project&&item.featured)project.featuredArticleIds.push(id);
+      if(!project)entry.designDisplay={cover:item.cover||"",...ArticlePins.flags(item.pins)};
+      data.items.push(entry);
+    }
+    data.tags.sort((a,b)=>(ranks.get(a.id)??Infinity)-(ranks.get(b.id)??Infinity));
+    data.activeId=data.items[0]?.id||"";
+    return checkedLibrary(data);
+  }
+  function validEdit(data,current) {
+    const d=current?.draft;
+    return typeof current?.source==="string"&&typeof current?.title==="string"&&d&&
+      d.id===data.activeId && groupIds.includes(d.group) && typeof d.slug==="string" &&
+      typeof d.date==="string" && typeof d.featured==="boolean" && typeof d.replacePin==="string" &&
+      typeof d.designDisplay?.cover==="string" && pinFields.every(k=>typeof d.designDisplay[k]==="boolean") &&
+      Array.isArray(d.tags)&&d.tags.every(id=>data.tags.some(t=>t.id===id&&t.group===d.group))&&
+      Array.isArray(d.projectIds)&&d.projectIds.every(id=>data.projectHubs.some(h=>h.id===id))&&
+      Array.isArray(d.projectFeatures)&&d.projectFeatures.every(id=>d.projectIds.includes(id));
+  }
+  async function connectFolder() {
+    const opened=await ArticleFolder.open();
+    if(opened.text!==null) {
+      if(started||changed())throw Error("資料夾已有文章庫。請先下載這個分頁的備份，在新分頁開啟資料夾後合併。");
+      let raw,next,pictures;
+      try {
+        raw=JSON.parse(opened.text.replace(/^\uFEFF/,""));
+        next=checkedLibrary(raw);
+        if(raw.workspace?.version!==1 || (raw.workspace.current&&!validEdit(next,raw.workspace.current)))throw Error("編輯資料不完整。");
+        pictures=await ArticleFolder.decodeImages(opened,raw.workspace.images);
+      } catch(err) {
+        throw Error("主檔或圖片異常，未覆蓋原檔。請保留整份 _Azer_Private，檢查 previous.json 與 before-session.json。"+err.message);
+      }
+      library=next;
+      savedPictures.clear();
+      for(const [id,images] of pictures)if(id)savedPictures.set(id,images);
+      loadArticle(next.items.find(i=>i.id===next.activeId));
+      const current=raw.workspace.current;
+      if(current) {
+        draft=current.draft;
+        get("title").value=current.title;
+        sourceInput.value=current.source;
+        localImages.clear();
+        for(const [name,data] of pictures.get("")||[])localImages.set(name,data);
+        showMetadata();render();
+      }
+      lastSave=dateLabel(raw.workspace.writtenAt);
+      started=true;needsBackup=false;workingFile=null;
+      remember();folder=opened;
+      message(current?"已接回上次未完成的編輯。":"已讀取資料夾中的文章庫。");
+      return;
+    }
+    const scan=await window.scanSiteArticles(opened.root);
+    const dlg=get("folder-setup");
+    get("folder-lead").textContent="「"+opened.root.name+"」首次開啟，找到 "+scan.rows.length+" 篇本機網站文章。";
+    get("folder-counts").replaceChildren(...scan.totals.map(t=>element("span",t)));
+    get("folder-warnings").textContent=scan.errors.join("、");
+    get("seed-area").hidden=started||changed();
+    get("folder-seed").value="";
+    dlg.returnValue="";
+    const confirmSetup=new Promise(resolve=>dlg.addEventListener("close",()=>resolve(dlg.returnValue==="apply"),{once:true}));
+    dlg.showModal();
+    if(!await confirmSetup)return;
+    const seed=get("folder-seed").files[0];
+    let next=library;
+    let emergency;
+    if(seed){
+      const raw=JSON.parse((await seed.text()).replace(/^\uFEFF/,""));
+      next=checkedLibrary(raw);
+      if(raw.workspace?.emergencyPictures) {
+        emergency=raw.workspace;
+        if(emergency.current&&!validEdit(next,emergency.current)) throw Error("無法辨識緊急備份內未完成的編輯。");
+        for(const [id,entries] of emergency.emergencyPictures) {
+          if(typeof id!=="string"||!Array.isArray(entries)||!entries.every(([name,data])=>typeof name==="string"&&standardImage.test(data)))throw Error("備份的圖片索引有誤。");
+        }
+      }
+    }
+    const site=siteLibrary(scan);
+    if(!started&&!seed&&!changed())next=site;
+    else {
+      const plan=ArticleLibrary.plan(next,site,normalized,newId);
+      // Keep the author's source when the website already has equivalent generated markup.
+      for(const row of plan.conflicts) {
+        if(!row.blocked&&cleanSource(row.old.source).body===row.item.body) row.item.source=row.old.source;
+        if(row.old.id===draft.id && changed())row.blocked=true;
+      }
+      const adjusted=checkedLibrary({...site,items:site.items.map((item,i)=>({...item,source:plan.conflicts.find(r=>r.item.id===item.id&&!r.blocked)?.item.source??item.source}))});
+      const merge=ArticleLibrary.plan(next,adjusted,normalized,newId);
+      for(const row of merge.conflicts) if(row.old.id===draft.id&&changed())row.blocked=true;
+      if(merge.conflicts.length&&!await chooseVersions(merge,"本機網站（未勾選會保留原始碼與備份版本）",next))return;
+      const result=merge.apply();
+      next=result.next;
+      for(const id of result.replaced)savedPictures.delete(id);
+      if(!next.activeId&&!emergency?.current)next.activeId=next.items[0]?.id||"";
+    }
+    next=checkedLibrary(next);
+    for(const item of next.items)item.body=cleanSource(item.source).body;
+    await ArticleFolder.initialize(opened);
+    if(emergency)for(const [id,entries] of emergency.emergencyPictures)if(id)savedPictures.set(id,new Map(entries));
+    if(!changed()) {
+      library=next;loadArticle(next.items.find(i=>i.id===next.activeId));
+    }else library=next;
+    if(emergency?.current){
+      draft=emergency.current.draft;
+      get("title").value=emergency.current.title;
+      sourceInput.value=emergency.current.source;
+      localImages.clear();
+      for(const [name,data] of new Map(emergency.emergencyPictures).get("")||[])localImages.set(name,data);
+      showMetadata();render();
+    }
+    started=true;workingFile=null;needsBackup=true;
+    remember();folder=opened;
+    queueSave(5);
+    message("已載入 "+library.items.length+" 篇。請等候顯示「已存至資料夾」。");
+  }
+  get("urgent-copy").addEventListener("click",()=>{
+    const snap=snapshot();
+    const data=JSON.parse(snap.contents);
+    data.workspace.emergencyPictures=Array.from(snap.pictures,([key,pics])=>[key,Array.from(pics)]);
+    downloadFile("Azer-緊急備份.json",JSON.stringify(data),"application/json");
+    message("已另存本次資料，未改寫原主檔。");
+  });
+  get("open-folder").addEventListener("click",()=>{
+    if(folder){paused="";queueSave(0);return;}
+    task(connectFolder);
+  });
+  get("rescan-site").addEventListener("click",()=>{
+    get("backup-dialog").close();
+    if(!folder)return;
+    task(async()=>{
+      keepEdit();
+      const scan=await window.scanSiteArticles(folder.root);
+      if(!confirm(scan.totals.join("\n")+"\n"+scan.errors.join("\n")+"\n從網站補回缺少的文章？版本不同可逐篇選擇。"))return;
+      await importText(JSON.stringify(siteLibrary(scan)),"本機網站");
+    });
+  });
+
+
   function updateWorkspace() {
     if (!draft) return;
     get("library-count").textContent = library.items.length;
@@ -2044,11 +2335,12 @@
     get("save-json").title = workingFile ? "將本次文章庫寫回 "+primaryName : "下載完整文章庫，另存為 JSON";
     const state=get("json-state");
     state.textContent = started ? (primaryName || "本次文章庫") + " · "+library.items.length+" 篇" +
-      (needsBackup ? " · 尚未存入 JSON" : "") : "每次從空白開始，請選擇最新文章庫";
+      (needsBackup ? " · 尚未存入 JSON" : "") : "尚未自動儲存，請先開啟網站資料夾";
     state.title=state.textContent;
     state.classList.toggle("needs-save",needsBackup);
     get("save-state").textContent = dirty ? "尚未儲存" :
       (openedSite?.justLoaded ? "來自本機網站" : draft.id ? "已儲存到文章庫" : "新文章");
+    observeFolder();
     const labels = [
 
       ...groupTags(draft.group).filter(tag => draft.tags.includes(tag.id)).map(tag => "#" + tag.name),
@@ -2077,6 +2369,7 @@
     needsBackup = true;
     removed = null;
     get("remove-status").hidden=true;
+    if(folder)queueSave(0);
   }
 
   function element(tag, text = "", props = {}) {
@@ -2178,6 +2471,7 @@
   }
 
   function allowSwitch() {
+    keepEdit();
     return !changed() || window.confirm("這篇有尚未儲存的變更。捨棄這些變更並切換文章？");
   }
 
@@ -2232,7 +2526,7 @@
     return { body: output.innerHTML.trim(), inferredTitle };
   }
 
-  function saveArticle() {
+  function saveArticle(automatic=false) {
     const source = sourceInput.value;
     const { body, inferredTitle } = cleanSource(source);
     const title = get("title").value.trim() || inferredTitle;
@@ -2292,7 +2586,15 @@
     persist(next);
     savedPictures.set(id,new Map(localImages));
     if (openedSite) openedSite.justLoaded = false;
+    if(automatic===true) {
+      draft.id=id;
+      draft.replacePin="";
+      checkpoint=draftSignature();
+      if(libDialog.open)showFilters();
+      return entry;
+    }
     loadArticle(entry, false, true);
+    if(folder) { queueSave(0); message(""); return entry; }
     message(localImages.size
       ? "文章已儲存。選取的本機圖片暫存在這個分頁，上架時會將用到的圖片存入 articles/assets/。"
       : "已存到本次文章庫。關閉前請儲存 JSON。");
@@ -2348,7 +2650,7 @@
       open.addEventListener("click", () => {
         if (!allowSwitch()) return;
         libDialog.close();
-        loadArticle(item);
+        loadArticle(library.items.find(i=>i.id===item.id));
         get("title").focus();
       });
       const remove = element("button","刪除",{type:"button",className:"remove-article"});
@@ -2441,7 +2743,7 @@
         changeCollection(kind, group, "add", "", input.value);
       });
       section.append(form);
-      if (kind==="tags") section.append(element("p","拖曳左側把手調整順序。儲存 JSON 後，換電腦也能沿用。",{className:"hint"}));
+      if (kind==="tags") section.append(element("p","拖曳左側把手調整順序。已連結時自動儲存，臨時模式請另存 JSON。",{className:"hint"}));
       const items = visibleEntries(library, kind, group);
       for (const item of items) {
         const row = element("div", "", { className: "library-manager-row" });
@@ -2509,7 +2811,7 @@
     showMetadata();
     showManager();
     updateWorkspace();
-    feedback.textContent = "已更新本次文章庫，請記得儲存 JSON。";
+    feedback.textContent = folder ? "已更新文章庫。" : "已更新本次文章庫，請記得儲存 JSON。";
   }
 
   // Match existing definitions by ID or scoped name and keep the IDs already used in this library.
@@ -2549,7 +2851,7 @@
     return Number.isNaN(date.valueOf()) ? "時間不詳" : date.toLocaleString("zh-TW",{hour12:false});
   }
 
-  function chooseVersions(plan, fileName) {
+  function chooseVersions(plan, fileName, current=library) {
     const box = get("merge-items");
     box.replaceChildren();
     get("merge-note").textContent = fileName+" · 新增 "+plan.added+" 篇，"+plan.conflicts.length+" 篇需核對。未選擇替換的文章會保留目前版本。";
@@ -2576,8 +2878,9 @@
     for (const row of plan.conflicts) {
       const card=element("section","",{className:"merge-item"});
       const pair=element("div","",{className:"version-pair"});
-      const oldFeatures=library.projectHubs.filter(h=>h.featuredArticleIds.includes(row.old.id)).map(h=>h.id);
-      pair.append(preview("目前版本",row.old,oldFeatures),preview("匯入版本",row.item,row.features));
+      const oldFeatures=current.projectHubs.filter(h=>h.featuredArticleIds.includes(row.old.id)).map(h=>h.id);
+      const setup=current!==library;
+      pair.append(preview(setup?"復原檔":"目前版本",row.old,oldFeatures),preview(setup?"本機網站":"匯入版本",row.item,row.features));
       card.append(pair);
       if(row.blocked) {
         card.append(element("p","編號和網址對應到多篇文章，已保留目前版本。請先核對網址短名與文章編號。",{className:"form-error"}));
@@ -2585,7 +2888,7 @@
         const choice=element("input","",{type:"checkbox"});
         choice.addEventListener("change",()=>{row.replace=choice.checked;});
         const label=element("label","",{className:"option"});
-        label.append(choice, "用匯入版本覆蓋這篇文章");
+        label.append(choice, setup ? "改用網站版的正文與設定" : "用匯入版本覆蓋這篇文章");
         card.append(label);
       }
       box.append(card);
@@ -2633,7 +2936,7 @@
     else showMetadata();
     const kept=incoming.items.length-accepted.length;
     message("已新增 "+plan.added+" 篇，覆蓋 "+replaced.size+" 篇，保留 "+kept+" 篇。"+
-      (linked?"已更新 "+linked+" 篇圖片路徑。":"")+(needsBackup?"請儲存新版 JSON。":""));
+      (linked?"已更新 "+linked+" 篇圖片路徑。":"")+(needsBackup&&!folder?"請儲存新版 JSON。":""));
   }
 
   async function task(fn) {
@@ -2730,7 +3033,7 @@
     const failed=[];
     try {
       const root=await window.showDirectoryPicker({mode:"readwrite",id:"personal-site-publisher"});
-      await root.getFileHandle("home.html");
+      await root.getFileHandle("index.html");
       await root.getFileHandle("article-preview.html");
       const hosts=[...new Set(urls.map(url=>new URL(url).hostname))];
       if (!confirm("下載 "+urls.length+" 張圖片到 "+root.name+" 各區的 articles/assets/，並替換文章庫內對應的圖片網址？\n來源網站 "+hosts.join("、"))) return;
@@ -2766,7 +3069,7 @@
       retryButton.textContent="下載剩餘網路圖片（"+failed.length+"）";
       retryButton.hidden=!failed.length;
     } catch(e) {
-      if (e.name!=="AbortError") note.textContent="請確認所選資料夾包含 home.html 與 article-preview.html，並允許寫入。";
+      if (e.name!=="AbortError") note.textContent="請確認所選資料夾包含 index.html 與 article-preview.html，並允許寫入。";
     } finally {
       get("backup-dialog").removeEventListener("cancel",prevent);
       idle.forEach(el=>el.disabled=false);
@@ -2930,7 +3233,7 @@
     if(field==="showcase"&&!event.target.checked)draft.replacePin="";
     showPositions();updateWorkspace();
   });
-  get("save-article").addEventListener("click", saveArticle);
+  get("save-article").addEventListener("click",()=>{ if(folder && !canCommitArticle()){queueSave(0); message("已安排儲存未完成編輯。請補齊標題或檢查文章設定。");}else saveArticle(); });
   get("new-article").addEventListener("click", () => {
     if (allowSwitch()) {
       loadArticle(null);
@@ -2945,6 +3248,7 @@
   options("filter-group", [["", "全部區域"], ...groupOptions], "");
   options("manage-group", groupOptions, "projects");
   get("open-library").addEventListener("click", () => {
+    keepEdit();
     showFilters();
     libDialog.showModal();
   });
@@ -2964,7 +3268,7 @@
 
   get("export-library").addEventListener("click", exportLibrary);
   window.addEventListener("beforeunload", event => {
-    if (changed() || needsBackup || busy) { event.preventDefault();event.returnValue=true; }
+    if ((folder ? saving || pending || paused : changed() || needsBackup) || busy) { event.preventDefault();event.returnValue=true; }
   });
   window.addEventListener("DOMContentLoaded", () => {
     window.bindArticlePublisher(() => {

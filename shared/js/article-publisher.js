@@ -157,7 +157,7 @@
     const url = new URL(src, virtualOrigin + "/" + base + "/");
     const parts = url.pathname.split("/").slice(1).map(decodeURIComponent);
     const filename = parts.pop();
-    if (url.origin !== virtualOrigin || !filename || [...parts, filename].some(part => /[\\/\u0000]/.test(part))) {
+    if (url.origin !== virtualOrigin || !filename || parts.some(p=>p.toLowerCase()==="_azer_private") || [...parts, filename].some(part => /[\\/\u0000]/.test(part))) {
       throw new Error("請使用網站資料夾內的圖片，或選取本機圖片。");
     }
     try {
@@ -257,7 +257,7 @@
       "  <title>" + escape(item.title) + "｜AZER_</title>\n" +
       ["article-reading", "site-chrome", "image-lightbox"].map(name => '  <link rel="stylesheet" href="../../shared/css/' + name + '.css">\n').join("") +
       '  <script src="../../shared/js/image-lightbox.js" defer></script>\n' +
-      '</head>\n<body id="top">\n  <header class="site-header site-header--sticky"><a class="site-brand" href="../../home.html">AZER_</a><a href="../index.html#article-previews">回到專案文章</a></header>\n' +
+      '</head>\n<body id="top">\n  <header class="site-header site-header--sticky"><a class="site-brand" href="../../index.html" aria-label="AZER_，回到首頁">AZER_</a><a href="../index.html#article-previews">回到專案文章</a></header>\n' +
       '  <main class="reading">\n    <header class="article-heading">\n      <p class="article-project"><a href="../index.html">' + escape(target.title) + '</a></p>\n' +
       "      <h1>" + escape(item.title) + "</h1>\n" +
       '      <ul class="article-meta" aria-label="文章資料">' + readingMeta(item) + "</ul>\n    </header>\n" +
@@ -352,9 +352,9 @@
     const selected = await window.showDirectoryPicker({ mode, id: "personal-site-publisher" });
     try {
       await selected.getFileHandle("article-preview.html");
-      await selected.getFileHandle("home.html");
+      await selected.getFileHandle("index.html");
     } catch {
-      throw new Error("請選擇解壓後的網站根資料夾，裡面應有 article-preview.html 與 home.html。");
+      throw new Error("請選擇解壓後的網站根資料夾，裡面應有 article-preview.html 與 index.html。");
     }
     return selected;
   }
@@ -413,6 +413,31 @@
     }
     return previews;
   }
+
+  // Data-only scan, no page scripts run and no change is made to the site's article files.
+  window.scanSiteArticles=async root=>{
+    const rows=[],errors=[],totals=[];
+    for (const target of targets) {
+      const key=target.key;
+      let count=0;
+      try {
+        const state=await readTarget(root,key);
+        for(const article of state.entries) {
+          try {
+            const {item}=await readArticle(state,article);
+            if(!item.title.trim() || !item.body.trim()) throw Error("缺少標題或內容");
+            let ranks=item.tagRanks;
+            if(article.card) ranks=[...article.card.querySelectorAll(".article-meta [data-article-tag]")].map(t=>t.dataset.tagRank);
+            rows.push({key,title:target.title,slug:target.librarySlug||key,item,ranks});
+            count++;
+          } catch(err){errors.push(target.title+" / "+article.slug+" 無法讀取");}
+        }
+      } catch(err) { errors.push(target.title+" 的文章清單無法讀取"); }
+      totals.push(target.title+" "+count+" 篇");
+    }
+    return {rows,errors,totals};
+  };
+
 
   window.bindArticlePublisher = (getDraft, openArticle, getBatch, syncPictures) => {
     const get = id => document.getElementById(id);
@@ -683,7 +708,7 @@
     const siteTarget = get("site-target");
     const siteResult = get("site-result");
     const unsupported = "請用桌面版 Chrome 或 Edge 開啟編輯器，才能選擇網站資料夾。";
-    const folderHelp = "請選擇包含 article-preview.html 和 home.html 的網站根資料夾。";
+    const folderHelp = "請選擇包含 article-preview.html 和 index.html 的網站根資料夾。";
     siteTarget.replaceChildren(...targets.map(target => new Option(target.title, target.key)));
     let siteBusy = false;
     async function runSite(task) {

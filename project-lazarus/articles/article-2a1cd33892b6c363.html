@@ -13,14 +13,14 @@
 </head>
 <body id="top">
   <header class="site-header site-header--sticky">
-    <a class="site-brand" href="../../home.html">AZER_</a>
+    <a class="site-brand" href="../../index.html" aria-label="AZER_，回到首頁">AZER_</a>
     <a href="../index.html#article-previews">回到專案文章</a>
   </header>
   <main class="reading">
     <header class="article-heading">
       <p class="article-project"><a href="../index.html">拉撒路計畫</a></p>
       <h1>轉譯教學系列 —轉譯遊戲專案管理實務</h1>
-      <ul class="article-meta" aria-label="文章資料"><li><time datetime="2022-02-15">2022-02-15</time></li><li>開發紀錄</li></ul>
+      <ul class="article-meta" aria-label="文章資料"><li><time datetime="2022-02-15">2022-02-15</time></li><li>專案管理</li><li>議題轉議</li></ul>
     </header>
     <article class="article-body" aria-label="文章正文">
 <strong><span style="font-family: 微軟正黑體;"><span style="font-size: 32px;">前言</span></span></strong><div>　　2021年9月，受到國家文化記憶庫製作以「漢生病」為主題的歷史議題遊戲《鱗斑症編年史》，與四位東華大學歷史系同學展開三個月的專案開發。雖然專案順利結束了，但其成品卻不忍直視......，所以這也是為什麼文章雖然已經放在「<a href="https://medium.com/memozine">故事再生機</a>」一段時間，卻遲遲沒有在這裡發佈的主要原因。</div><div>　　不過，在2022年1月中至2月初，我彌補了《鱗斑症編年史》專案的缺憾，製作了同樣為「漢生病」為主題的議題遊戲第二代《拉撒路計畫》，應該會在本篇文章發佈後幾週釋出成果，也比較有臉可以發佈這種專案心得文章XD。</div><div>　　總之，本篇的內容是在講述製作《鱗斑症編年史》的一些心得，至於製作《拉撒路計畫》的心得，可能有緣再寫一篇，或是在語音週記中討論。</div><div><div style="text-align: center;"><hr></div><h2 style="text-align: center;"><strong><span style="font-family: 微軟正黑體;">正文</span></strong></h2></div><div><img src="assets/ulavdul.png"></div><div><span style="font-family: 微軟正黑體;">　　2008年，名為RPG製作大師的旋風在網路上迅速竄起，獨立製作的遊戲陸續浮出水面，而做著遊戲之夢的我，眼睛更是瞪得雪亮。雖然一路過來，RPG製作大師的種子並沒有在旅途中發芽茁壯，卻意外促成了2017年時創建《灰燼之火》的機會，也為接下來走向遊戲設計的殿堂之路鋪上磚瓦。</span></div><div><span style="font-family: 微軟正黑體;">　　不管怎麼說，很高興受邀「國文庫議題遊戲」的開發，儘管在兒時有著許多遊戲設計的經驗，《鱗斑症編年史》仍是較為特殊的存在，因此想在這邊分享一下這次開發所獲得的經驗與反思。</span></div><div><span style="font-family: 微軟正黑體;">　　本次「國文庫議題遊戲」的專案議題為「漢生病人權」，以疾病作為遊戲背景，正好配合疫情做一次溫故知新的反思，我負責遊戲程式開發與資料統整。由於礙於一些因素無法進行實體討論，因此本次開會採用「全遠距線上會議」的形式，但個人還是傾向實體討論為佳，因為團隊人員聚在一個空間開會，專注與效率遠比線上開會來的更佳。</span></div><h2 style="text-align: left;"><span style="font-family: 微軟正黑體;"><strong>專案規劃的風險評估－排程擬定</strong></span></h2><div><span style="font-family: 微軟正黑體;"><span style="font-size: 16px;">　　構想階段時，適合成員們盡可能地對遊戲有著天馬行空的想像，談論各種可能性，並將有趣的部份記錄下來，成為未來實作的基礎。有如走到自助餐廳一般，餐廳中有著各式各樣的菜餚，挑看選看後夾走你喜歡的菜餚，但是如果餐廳的菜色不到五樣，而且還都是你不喜歡的菜色，除了留不住客人，恐怕還會附上差評吧。</span></span></div><div><br></div><div><span style="font-family: 微軟正黑體;"><span style="font-size: 16px;">　　夢終究會醒，而現實也存在時限考量，適度的將討論的想法刪減並保留其核心價值，以確保期限內能完成。初步評估時，需要對每個開發項目評估時長並預留足夠裕度，保證整體開發能夠跟著流程前進，才不會落得來日無多時，必須靠二度刪減才能在時間內完成。假設故事得製作五個章節，一章節的劇本需要兩天製作，那就計畫三天能完成，而流程則應安排大於十五天，為細項與大項目保留預備空間，以備意外時能夠靈活調整。</span></span></div><div><div class="table-wrap"><table style="text-align: center;">
