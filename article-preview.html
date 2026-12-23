@@ -1,0 +1,3030 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文章編輯器｜Azer_</title>
+<link rel="stylesheet" href="shared/css/article-editor.css">
+<script src="shared/js/article-images.js"></script>
+<script src="shared/js/article-placements.js"></script>
+<script src="shared/js/article-library.js"></script>
+<script src="shared/js/project-pin-editor.js" defer></script>
+<script src="shared/js/article-publisher.js" defer></script>
+</head>
+<body>
+<aside id="navigation" aria-label="工作區">
+  <div class="brand">Azer<span>_</span><button id="close-nav" aria-label="關閉選單"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+  <button id="new-article"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>新增文章</button>
+  <nav aria-label="文章工具">
+    <h2>寫作</h2>
+    <button aria-current="page" id="focus-editor"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M13 6 18 11M4 20l5-1 12-12-4-4L5 15z"/></svg>文章編輯</button>
+    <button id="open-library"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M6 3h13v18H6a3 3 0 0 1 0-6h13M3 18V6a3 3 0 0 1 3-3M8 8h6"/></svg>文章庫<span id="library-count"></span></button>
+    <button id="open-site"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M2 7V4h7l3 3h10v13H2V7h20"/></svg>從網站開啟</button>
+    <h2>管理</h2>
+    <button id="open-media"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM4 17l5-5 4 4 3-3 5 5M16 8.5a1.5 1.5 0 1 0 0 .1z"/></svg>文章圖片<span id="media-count"></span></button>
+    <button id="manage-terms"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 3h9l10 10-9 9L3 12zM8 8h.1"/></svg>標籤與分類</button>
+    <button id="open-project-pins"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m15 3 6 6-4 1-4 5v4L5 11h4l5-4zM9 15l-6 6"/></svg>專案文章置頂</button>
+    <button id="open-batch"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h8m-8 6h7m-7 6h8m6 1V5m-5 5 5-5 5 5"/></svg>批次上架</button>
+    <button id="open-backup"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 4h18v4H3zM5 8v12h14V8M10 12h4"/></svg>備份與匯出</button>
+  </nav>
+  <button id="open-guide"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2M12 17h.1"/></svg>使用說明</button>
+</aside>
+<button id="nav-shade" aria-label="收合選單" hidden></button>
+<main id="studio">
+  <header class="topbar">
+    <button id="toggle-nav" aria-label="開啟選單" aria-controls="navigation" aria-expanded="false"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <h1>文章編輯器</h1>
+    <span id="save-state"></span>
+    <div class="controls actions">
+      <button id="save-article" title="儲存到本次文章庫 (Ctrl + S)，請另存 JSON"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 3h13l4 4v14H3V3zM8 3v6h8V3M8 21v-7h8v7"/></svg>儲存到文章庫</button>
+      <button class="primary" id="open-publisher"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg>上架到本機網站</button>
+    </div>
+  </header>
+  <div class="file-strip" role="group" aria-label="文章庫檔案">
+    <button type="button" id="open-json">開啟 JSON</button>
+    <span id="json-state" aria-live="polite"></span>
+    <button type="button" id="save-json">下載 JSON</button>
+  </div>
+  <p id="library-status" role="status" hidden></p>
+  <section class="document" aria-label="文章">
+    <div class="title-row">
+      <input id="title" type="text" aria-label="文章標題" placeholder="輸入文章標題…" autocomplete="off">
+      <button type="button" id="settings" aria-haspopup="dialog"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11M12 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0M18 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0M10 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0"/></svg>文章設定</button>
+    </div>
+    <div class="metadata">
+      <label><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M2 7V4h7l3 3h10v13H2V7h20"/></svg><select aria-label="所屬區域" id="article-group"></select></label>
+      <label class="date-field">日期<input type="date" id="article-date" aria-label="文章日期" max="9999-12-31"></label>
+      <span id="legacy-date" hidden></span><button id="clear-date" aria-label="清除日期" title="清除日期" hidden>×</button>
+      <button id="edit-meta">設定標籤與專案</button>
+    </div>
+    <div class="controls format-controls" id="format-controls" role="group" aria-label="文章格式">
+    <button type="button" data-format="heading">小標</button><button type="button" data-format="paragraph">段落</button>
+    <i></i>
+    <button type="button" data-format="bold" aria-label="粗體" title="粗體" class="inline-format"><b>B</b></button><button type="button" data-format="italic" aria-label="斜體" title="斜體" class="inline-format"><em>I</em></button><button type="button" data-format="underline" aria-label="底線" title="底線" class="inline-format"><u>U</u></button><button type="button" data-format="strike" aria-label="刪除線" title="刪除線" class="inline-format"><s>S</s></button>
+    <details class="tools"><summary><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 8V4h16v4M12 4v16m-4 0h8"/></svg>字型<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="tool-options"><select aria-label="字體" data-format="font">
+        <option value="">字體</option><option value="Arial, sans-serif">Arial</option><option value="Microsoft JhengHei, sans-serif">微軟正黑體</option><option value="Noto Sans TC, sans-serif">思源黑體</option><option value="Georgia, serif">Georgia</option><option value="monospace">等寬</option>
+      </select>
+      <select aria-label="字大小" data-format="size">
+        <option value="">字大小</option><option value="12px">12</option><option value="14px">14</option><option value="16px">16</option><option value="18px">18</option><option value="20px">20</option><option value="24px">24</option><option value="28px">28</option><option value="32px">32</option><option value="40px">40</option><option value="48px">48</option>
+      </select>
+      <label class="option">字顏色 <input id="text-color" type="color" value="#d9b77d" aria-label="選擇字顏色"></label>
+      <button type="button" data-format="color">套用字色</button>
+      <label class="option">字背景 <input id="highlight-color" type="color" value="#514921" aria-label="選擇字背景"></label>
+      <button type="button" data-format="highlight">套用底色</button></div></details>
+    <details class="tools"><summary><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 5h18M3 10h11M3 15h18M3 20h11"/></svg>排版<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="tool-options"><button type="button" data-format="left">置左</button><button type="button" data-format="center">置中</button><button type="button" data-format="right">置右</button>
+      <button type="button" data-format="list">項目符號</button><button type="button" data-format="ordered">項目編號</button>
+      <button type="button" data-format="indent">縮排</button><button type="button" data-format="outdent">取消縮排</button></div></details>
+    <i></i>
+    <button type="button" data-format="link"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m10 13 4-4m-5 0 4-4a4.2 4.2 0 1 1 6 6l-3 3m-1 1-4 4a4.2 4.2 0 1 1-6-6l3-3"/></svg>連結</button><button type="button" data-format="image"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM4 17l5-5 4 4 3-3 5 5M16 8.5a1.5 1.5 0 1 0 0 .1z"/></svg>插入圖片</button>
+    <details class="tools"><summary><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>更多<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary><div class="tool-options"><button type="button" data-format="video">影片嵌入</button><button type="button" data-format="table">表格</button>
+      <button type="button" data-format="rule">水平線</button></div></details>
+  </div>
+    <div class="view-tabs" aria-label="編輯模式">
+      <button data-pane="source" aria-pressed="true"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>原始碼</button>
+      <button data-pane="preview" aria-pressed="false"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12 12 28 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg>預覽</button>
+    </div>
+    <div class="panes" data-pane="source">
+      <section class="editor" aria-label="原始碼">
+        <div class="pane-head"><label for="source"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>原始碼</label>
+          <button id="example" type="button">載入範例</button>
+          <button id="show-clean" type="button">清理後的 HTML</button>
+        </div>
+        <textarea id="source" spellcheck="false" aria-label="文章原始碼" placeholder="在這裡寫下正文，或貼上 HTML、巴哈姆特 BBCode…"></textarea>
+        <div class="pane-foot"><span id="source-info"></span><button id="media-shortcut"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM4 17l5-5 4 4 3-3 5 5M16 8.5a1.5 1.5 0 1 0 0 .1z"/></svg>管理圖片</button></div>
+      </section>
+      <section class="workspace" aria-labelledby="preview-title">
+        <div class="pane-head">
+          <h2 id="preview-title"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12 12 28 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg>即時預覽</h2>
+          <div class="controls" role="group" aria-label="預覽寬度">
+            <button type="button" id="desktop" aria-pressed="true" title="桌面版"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M2 4h20v13H2zM8 21h8M12 17v4"/></svg>桌面</button>
+            <button type="button" id="phone" aria-pressed="false" title="手機寬度 390 px"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M7 2h10v20H7zM11 18h2"/></svg>手機</button>
+          </div>
+        </div>
+        <div class="canvas">
+          <iframe id="preview" title="文章預覽" sandbox="allow-same-origin"></iframe>
+        </div>
+        <div class="pane-foot">
+          <p id="status" role="status"></p>
+          <button type="button" id="delete-image" disabled>刪除所選圖片</button>
+          <button type="button" id="undo-image" disabled>復原刪圖</button>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>
+<dialog id="article-metadata" class="library-dialog" aria-labelledby="article-metadata-title">
+  <div class="controls workspace-heading"><h2 id="article-metadata-title">文章設定</h2><form method="dialog"><button type="submit" class="icon-button" aria-label="關閉"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form></div>
+<div class="library-grid">
+ 
+
+        <label>網址短名（選填）<input id="article-slug" type="text" placeholder="留空由系統建立" spellcheck="false"></label>
+        </div>
+      <p class="hint">在文章標題下方直接選日期，不確定時可留空。網址短名留空會自動產生。</p>
+      <div><label class="option"><input id="article-featured" type="checkbox">區域精選<span class="hint" id="area-filter-tip" hidden>（僅供列表篩選）</span></label>
+      </div>
+      <fieldset id="design-display-field" class="library-pick" hidden>
+        <legend id="section-display-label">文章版面</legend>
+        <div class="cover-field"><label>封面圖片<input id="design-cover" type="text" placeholder="圖片網址或路徑，留空採用首圖"></label>
+        <button type="button" id="design-pick">選擇圖片</button></div>
+        <div class="library-chips">
+          <label><input id="pin-showcase" type="checkbox">精選置頂</label>
+          <label><input id="pin-banner" type="checkbox">橫幅置頂</label>
+          <label><input id="pin-list" type="checkbox">列表置頂</label>
+        </div>
+        <div id="pin-bar"><span class="hint">文章庫預覽 · 含本篇設定</span><button type="button" id="inspect-pins">核對本機網站</button></div>
+        <div id="pin-overview" class="pin-overview" aria-live="polite"></div>
+        <p id="pin-advice" role="status" hidden></p>
+        <label id="pin-replace-field" hidden>將本篇換入精選區<select id="pin-replace"></select></label>
+        <div id="site-pin-overview" class="pin-overview" hidden></div>
+        <p class="hint">精選卡片與橫幅可分開勾選。篩選時，符合條件的置頂文章會優先顯示。</p>
+      </fieldset>
+      <fieldset class="library-pick">
+        <legend>標籤</legend>
+        <div id="article-tags" class="library-chips"></div>
+      </fieldset>
+      <fieldset class="library-pick">
+        <legend>所屬專案</legend>
+        <div id="article-projects" class="library-chips"></div>
+      </fieldset>
+      <fieldset id="project-featured-field" class="library-pick" hidden>
+        <legend>專案精選</legend>
+        <div id="article-project-features" class="library-chips"></div>
+      </fieldset>
+      <button type="button" id="open-libraries">新增或管理標籤與專案</button>
+<form method="dialog" class="dialog-actions"><button class="primary">完成設定</button></form>
+</dialog>
+<dialog id="clean-dialog" class="library-dialog" aria-labelledby="clean-dialog-title">
+  <div class="controls workspace-heading"><h2 id="clean-dialog-title">清理後的正文 HTML</h2><form method="dialog"><button type="submit" class="icon-button" aria-label="關閉"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form></div>
+  <p class="hint">這份 HTML 只包含正文，使用原始圖片路徑。要連同標題、圖片和列表一起更新，請使用「上架到本機網站」。</p>
+  <textarea id="clean" readonly spellcheck="false" aria-label="清理後的正文 HTML"></textarea>
+  <div class="controls"><button id="copy" class="primary" disabled>複製正文</button><span id="copy-status" role="status"></span></div>
+</dialog>
+<dialog id="media-dialog" class="library-dialog" aria-labelledby="media-dialog-title">
+  <div class="controls workspace-heading"><h2 id="media-dialog-title">文章圖片</h2><form method="dialog"><button type="submit" class="icon-button" aria-label="關閉"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form></div>
+  <p class="hint">在正文新增圖片，請用工具列的「插入圖片」。貼入原始碼後，可在這裡一次選取多張同名圖片。</p>
+  <div class="controls">
+    <button id="choose-images" class="primary">選擇同名圖片</button>
+    <input type="file" id="images" hidden accept="image/png,image/jpeg,image/gif,image/webp,image/avif" multiple>
+    <label class="option"><input id="imgur" type="checkbox">連線預覽 Imgur</label>
+  </div>
+  <p id="media-feedback" role="status" class="hint"></p>
+  <div id="media-list"></div>
+  <p class="notice">儲存文章後可在同分頁切換文章，重整或關閉分頁會清除選圖暫存。上架時會把正文與封面用到的本機圖片存入所屬區域的 articles/assets/。文章庫及 JSON 備份只記錄這些圖片的路徑，請保留原圖。</p>
+</dialog>
+<dialog class="library-dialog" id="batch-dialog" aria-labelledby="batch-title">
+  <div class="controls workspace-heading"><h2 id="batch-title">批次上架</h2><form method="dialog"><button class="icon-button" aria-label="關閉">×</button></form></div>
+  <p class="hint" id="batch-help">只更新勾選的文章。依區域和網址短名比對，寫入前可確認新增與更新清單。專案的原有置頂和封面會保留。</p>
+  <div id="batch-tools">
+    <div class="batch-search"><input type="search" id="batch-query" placeholder="搜尋標題或網址短名" aria-label="搜尋批次文章"><select id="batch-filter" aria-label="篩選上架位置"></select></div>
+    <div class="controls"><label class="option"><input type="checkbox" id="batch-all">全選顯示中的文章</label><button id="batch-clear">清空選取</button></div>
+  </div>
+  <div id="batch-items"></div>
+  <p role="status" id="batch-status"></p>
+  <label id="batch-warning" class="option" hidden><input type="checkbox" id="batch-replace">我已核對更新項目，同意取代這些網址的原文。</label>
+  <div class="controls batch-actions">
+    <button id="batch-back" hidden>返回選文</button>
+    <button id="batch-download">匯出所選 JSON</button>
+    <button id="batch-review" class="primary">選擇網站資料夾並檢查</button>
+    <button id="batch-write" class="primary" hidden>確認寫入</button>
+    <button id="batch-done" class="primary" hidden>完成</button>
+  </div>
+</dialog>
+<dialog id="merge-dialog" class="library-dialog" aria-labelledby="merge-title">
+  <h2 id="merge-title">選擇要保留的文章版本</h2>
+  <p id="merge-note" class="hint"></p>
+  <div id="merge-items"></div>
+  <form class="controls" method="dialog">
+    <button value="cancel">取消整次匯入</button>
+    <button value="merge" class="primary">確認合併</button>
+  </form>
+</dialog>
+<dialog id="backup-dialog" class="library-dialog" aria-labelledby="backup-dialog-title">
+  <div class="controls workspace-heading"><h2 id="backup-dialog-title">備份與匯出</h2><form method="dialog"><button type="submit" class="icon-button" aria-label="關閉"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form></div>
+  <section class="library-section">
+    <h3>保存或搬移文章庫</h3>
+    <p class="hint">下載本次文章庫的原始碼、正文、標籤和設定。匯入時只新增缺少的文章，內容不同才會詢問是否覆蓋。請另存本機原圖。</p>
+    <div class="controls">
+      <button type="button" class="primary" id="export-library">下載文章庫備份</button>
+      <button type="button" id="import-library">匯入 JSON 備份</button>
+      <input type="file" id="library-file" accept=".json,application/json" hidden>
+    </div>
+    <div id="legacy-cache" class="notice" hidden>
+      <p class="hint">這個瀏覽器有舊版文章庫。可手動合併，原快取會保留。</p>
+      <button type="button" id="recover-library">取回舊版瀏覽器文章</button>
+    </div>
+  </section>
+  <section class="library-section">
+    <div id="retry-row" hidden><button id="retry-images">下載剩餘網路圖片</button><p class="hint" id="retry-note"></p></div>
+    <h3>批次更新本機網站</h3>
+    <p class="hint">可跨專案、「設計與實驗」與「日常與隨筆」勾選文章，確認新增與更新清單後一次寫入。未勾選的文章會保留。</p>
+    <button id="backup-batch">選擇多篇文章</button>
+  </section>
+  <section class="library-section">
+    <h3>只更新一篇文章</h3>
+    <p class="hint">回到編輯器使用「上架到本機網站」。專案會更新閱讀頁和列表。「設計與實驗」與「日常與隨筆」會把這一篇合併到所選區域，保留其他文章。</p>
+  </section>
+  <section class="library-section">
+    <h3>重建單一區域的文章清單</h3>
+    <p class="hint">適合手動替換整份 articles-data.js。替換後列表只會顯示你這次勾選的文章。</p>
+    <button type="button" id="export-design">選擇文章並匯出整份 JS</button>
+  </section>
+</dialog>
+<dialog id="guide-dialog" class="library-dialog" aria-labelledby="guide-dialog-title">
+  <div class="controls workspace-heading"><h2 id="guide-dialog-title">使用說明</h2><form method="dialog"><button type="submit" class="icon-button" aria-label="關閉"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form></div>
+  <section class="library-section"><h3>寫新文章，或接著修改</h3>
+  <p>每次開啟都是空白文章庫。先按「開啟 JSON」選兩台電腦共用的檔案，或直接新增文章。再匯入其他備份可以合併文章。舊版快取可在原本的瀏覽器和檔案路徑，從「備份與匯出」取回。只有網站上才有的文章，請用「從網站開啟」，選擇含 home.html 的資料夾。</p></section>
+  <section class="library-section"><h3>編輯正文和圖片</h3>
+  <p>可貼上純文字、HTML 或巴哈姆特 BBCode。巴哈縮排與影片會自動轉換到預覽和正文。點預覽中的文字直接改字，跨格式合併等結構變更可能將 BBCode 轉成 HTML，原文可先備份。Enter 分段，Shift + Enter 換行。點圖片後可按 Delete 刪除。要加入電腦上的圖片，請在插入位置點「插入圖片」，再選取檔案。</p></section>
+  <section class="library-section"><h3>儲存、上架與備份</h3>
+  <p>「批次上架」可依文章標題、區域勾選多篇，確認後一次寫入網站或匯出所選 JSON。</p><p>「儲存到文章庫」和 Ctrl+S 只更新本次分頁。離開前按「存回 JSON」或「下載 JSON」。使用同步資料夾時，先等檔案同步完成再換電腦。同一時間只在一台電腦修改。「上架到本機網站」會先儲存，再讓你確認本機資料夾、文章和圖片。更新公開網址還需部署網站。</p></section>
+  <section class="library-section"><h3>設定文章顯示位置</h3>
+  <p>在標題下方選日期，在「文章設定」選標籤和專案。上架時再確認精選和置頂。「設計與實驗」與「日常與隨筆」各有三個精選置頂名額，橫幅置頂不限篇數，需有封面或正文首圖。列表置頂用於一般列表。篩選時有任一置頂的符合文章優先。若只想改已上架的專案排序，請用「專案文章置頂」。</p></section>
+</dialog>
+<dialog id="site-dialog" class="library-dialog" aria-labelledby="site-dialog-title">
+  <div class="controls workspace-heading"><h2 id="site-dialog-title">從本機網站開啟文章</h2><form method="dialog"><button type="submit" class="icon-button" aria-label="關閉"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form></div>
+  <p class="hint">選擇解壓後包含 article-preview.html 和 home.html 的網站根資料夾。可先載入一篇文章，編輯完成後再決定何時寫回。</p>
+  <button id="site-folder" class="primary">選擇網站資料夾</button>
+  <div id="site-fields" hidden>
+    <label>文章位置<select id="site-target"></select></label>
+    <div id="site-entries"></div>
+  </div>
+  <p id="site-result" class="hint" role="status"></p>
+</dialog>
+<dialog id="article-library" class="library-dialog" aria-labelledby="library-title">
+  <div class="controls workspace-heading">
+    <h2 id="library-title">文章庫</h2>
+    <form method="dialog"><button type="submit">關閉清單</button></form>
+  </div>
+  <p class="hint">刪除只影響本次文章庫，不會刪除網站文章、圖片或其他備份。變更後記得儲存 JSON。</p>
+  <div id="remove-status" class="controls notice" hidden><span role="status" id="removed-name"></span><button id="undo-remove">復原刪除</button></div>
+  <label>搜尋文章<input type="search" id="filter-query" placeholder="搜尋標題或網址短名"></label>
+  <div class="library-grid">
+    <label>篩選區域<select id="filter-group"></select></label>
+    <label>篩選專案<select id="filter-project"></select></label>
+    <label>篩選日期<select id="filter-node"></select></label>
+    <label>篩選精選<select id="filter-featured">
+      <option value="all">不限精選狀態</option><option value="any">所有精選</option>
+      <option value="area">區域精選</option><option value="project">專案精選</option><option value="none">未列精選</option>
+    </select></label>
+  </div>
+  <fieldset class="library-pick">
+    <legend>篩選標籤（符合所有選取項目）</legend>
+    <div class="library-chips" id="filter-tags"></div>
+  </fieldset>
+  <p class="hint" id="article-count" role="status"></p>
+  <div id="article-list"></div>
+</dialog>
+<dialog id="project-pin-dialog" class="library-dialog" aria-labelledby="project-pin-title">
+  <div class="controls workspace-heading">
+    <h2 id="project-pin-title">專案文章置頂</h2>
+    <form method="dialog"><button type="submit">關閉</button></form>
+  </div>
+  <p class="hint">從專案資料夾選擇 index.html，即可批次調整既有文章的置頂。下載的專案頁只包含列表和展示內容，正文仍放在 articles 資料夾。</p>
+  <button type="button" id="choose-project-page">選擇專案頁</button>
+  <input type="file" id="project-page-file" aria-label="專案頁 HTML" accept=".html,.htm,text/html" hidden>
+  <p class="hint" id="project-pin-status" role="status"></p>
+  <div id="project-counts" class="pin-overview" aria-live="polite" hidden></div>
+  <fieldset id="project-pin-cards" class="library-pick" aria-label="文章與置頂方式" hidden></fieldset>
+  <div id="project-pin-actions" class="controls" hidden>
+    <button type="button" id="save-project-pins" class="primary" disabled hidden>儲存到原檔</button>
+    <button type="button" id="download-project-pins" disabled>下載更新的專案頁</button>
+  </div>
+</dialog>
+<dialog id="publish-dialog" class="library-dialog" aria-labelledby="publish-title">
+  <div class="controls workspace-heading">
+    <h2 id="publish-title">上架到本機網站</h2>
+    <form method="dialog"><button type="submit">關閉</button></form>
+  </div>
+  <p id="publish-article"></p>
+  <p class="hint" id="publish-scope"></p>
+  <button type="button" id="publish-folder">選擇網站資料夾</button>
+  <div id="publish-fields" hidden>
+    <div class="library-grid">
+      <label>上架位置<select id="publish-target"></select></label>
+      <label>新增或更新<select id="publish-entry"></select></label>
+    </div>
+    <fieldset id="publish-project-settings" class="library-pick">
+      <legend>專案文章設定</legend>
+      <div class="cover-field"><label>封面圖片（選填）<input type="text" id="publish-cover" placeholder="留空採用正文第一張圖"></label>
+      <button type="button" id="project-pick">選擇圖片</button>
+      <button type="button" id="default-cover" hidden>改用首圖</button></div>
+      <div class="library-chips">
+        <label><input type="checkbox" id="publish-featured">專案精選</label>
+        <label><input type="checkbox" data-publish-pin="showcase">精選置頂</label>
+        <label><input type="checkbox" data-publish-pin="list">列表置頂</label>
+      </div>
+    </fieldset>
+    <div id="publish-placement">
+      <span class="hint">上架後的本機網站</span>
+      <div id="publish-counts" class="pin-overview" aria-live="polite"></div>
+      <label id="publish-swap-label" hidden>網站的精選置頂已滿。請指定要移出精選區的文章，只會取消該篇的精選置頂。<select id="publish-swap"></select></label>
+      <p class="hint" id="publish-pin-warning" role="status"></p>
+    </div>
+    <div id="publish-review" class="notice">
+      <strong id="publish-effect"></strong>
+      <p class="hint" id="publish-path"></p>
+      <div id="publish-images"></div>
+      <button id="publish-attach" type="button" hidden>補上同名圖片</button>
+      <label class="option" id="replace-warning" hidden><input id="replace-ok" type="checkbox">確認以目前內容取代上述文章</label>
+    </div>
+    <button type="button" id="publish-write" class="primary" disabled>寫入本機網站</button>
+  </div>
+  <p id="publish-result" class="hint" role="status"></p>
+</dialog>
+<dialog id="design-export-dialog" class="library-dialog" aria-labelledby="design-export-title">
+  <div class="controls workspace-heading">
+    <h2 id="design-export-title">匯出區域文章</h2>
+    <form method="dialog"><button type="submit">取消</button></form>
+  </div>
+  <label>匯出區域 <select id="export-section"></select></label>
+  <p class="hint">這份 JS 只收錄勾選的文章，沿用原圖片路徑。手動替換 <code id="export-section-path"></code> 後，未勾選的文章會從該區列表移除。</p>
+  <div id="design-export-items" class="library-chips"></div>
+  <button type="button" class="primary" id="download-design" disabled>下載整份 articles-data.js</button>
+</dialog>
+<dialog id="library-manager" class="library-dialog" aria-labelledby="library-manager-title">
+  <div class="controls workspace-heading">
+    <h2 id="library-manager-title">管理標籤與專案</h2>
+    <form method="dialog"><button type="submit">完成</button></form>
+  </div>
+  <label class="option">管理區域 <select id="manage-group"></select></label>
+  <div id="library-collections"></div>
+  <p id="library-manager-status" class="hint" role="status"></p>
+</dialog>
+<dialog id="insert-dialog" aria-labelledby="insert-title">
+  <form id="insert-form">
+    <h2 id="insert-title"></h2>
+    <div id="insert-local" hidden>
+      <button type="button" id="pick-local">從電腦選擇圖片</button>
+      <input type="file" id="local-picture" accept="image/png,image/jpeg,image/gif,image/webp,image/avif" hidden>
+      <p class="hint" id="insert-image-note">選取後會自動填入檔名，上架時存入所屬區域的 articles/assets/。也可在下方直接填入圖片網址。</p>
+    </div>
+    <div id="insert-fields"></div>
+    <p class="form-error" id="insert-error" role="alert"></p>
+    <div class="controls">
+      <button type="submit" class="primary">插入</button>
+      <button type="button" id="cancel-insert">取消</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="player-dialog" aria-label="影片預覽">
+  <form method="dialog" class="controls">
+    <button type="submit">關閉影片</button>
+    <a id="player-link" target="_blank" rel="noopener noreferrer">到影片網站觀看</a>
+  </form>
+  <div id="player-slot"></div>
+</dialog>
+
+<!-- 編輯器預覽顯示文章內容，網站欄位由閱讀頁呈現。 -->
+<template id="article-style"><style>
+
+      :root {
+        color-scheme: dark;
+        --bg: #111613;
+        --panel: #171d18;
+        --ink: #f0eee5;
+        --muted: #bac0b4;
+        --accent: #d9b77d;
+        --line: #ffffff26;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.85 system-ui,
+          "Microsoft JhengHei",
+          sans-serif;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 3px;
+      }
+      a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+      }
+      main {
+        width: min(100% - 38px, 780px);
+        margin: clamp(33px, 8vw, 82px) auto;
+      }
+      h1 {
+        font-size: clamp(30px, 5vw, 52px);
+        line-height: 1.2;
+        margin: 0 0 15px;
+      }
+      .eyebrow,
+      .note {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .article-body {
+        border-top: 1px solid var(--line);
+        margin-top: 32px;
+        padding-top: 22px;
+        text-align: left;
+      }
+      .article-body > div {
+        margin: 0 0 1.1em;
+      }
+      .article-body p {
+        margin: 0 0 1.1em;
+      }
+      .article-body :is(div, p) + :is(div, p) {
+        margin-block-start: 1.1em;
+      }
+      .article-body img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        margin: 1.5em auto 0.55em;
+      }
+      .center {
+        text-align: center;
+      }
+      .caption {
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+      hr {
+        border: 0;
+        border-top: 1px solid var(--line);
+        margin: 2.2em 0;
+      }
+      .table-wrap {
+        overflow-x: auto;
+        margin: 1.5em 0;
+      }
+      table {
+        width: 100%;
+        min-width: 350px;
+        border-collapse: collapse;
+        background: var(--panel);
+      }
+      th,
+      td {
+        border: 1px solid var(--line);
+        padding: 8px 12px;
+      }
+      th {
+        color: var(--accent);
+      }
+    
+.article-body .image-pending { display: block; border: 1px dashed var(--line); color: var(--muted); padding: 10px; }
+.article-body { outline: none; min-height: 48vh; cursor: text; overflow-wrap: anywhere; caret-color: var(--accent); }
+.article-body:empty::before { content: "點這裡開始寫作，或在左側貼上原始碼…"; color: var(--muted); pointer-events: none; }
+.article-body ::selection { background: #936936; color: white; }
+.article-body [data-edit-image] { cursor: pointer; }
+.article-body [data-edit-image]:is(:hover, :focus-visible) { outline: 1px dashed var(--accent); outline-offset: 2px; }
+.article-body [data-edit-image][aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 3px; }
+.article-body .video-preview { display: block; width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); color: var(--ink); background: var(--panel); cursor: pointer; font: inherit; }
+</style></template>
+
+<script>
+  const get = id => document.getElementById(id);
+  const sourceInput = get("source");
+  const preview = get("preview");
+  const localImages = new Map();
+  let siteImages = new Map();
+  let openedSite = null;
+  let localImageGeneration = 0;
+  const standardImage = /^(?:data:image\/(?:png|jpeg|gif|webp|avif);base64,)[a-z0-9+/=\s]+$/i;
+  const articleTags = new Set((
+    "article section div span font center p br hr h1 h2 h3 h4 h5 h6 ul ol li dl dt dd strong b em i u s del small sub sup mark " +
+    "blockquote pre code kbd samp figure figcaption img a table caption thead tbody tfoot tr th td"
+  ).split(" "));
+  const discard = new Set((
+    "head title style script iframe object embed applet form input button select textarea template noscript svg math " +
+    "audio video source track link meta base canvas"
+  ).split(" "));
+  const articleStyle = get("article-style").content.querySelector("style").textContent;
+  const bbTags = new Map(Object.entries({
+    div: "div", p: "p", b: "strong", i: "em", u: "u", s: "s", quote: "blockquote", indent: "div", tab: "div",
+    left: "div", center: "div", right: "div", align: "div", video: "iframe", movie: "iframe",
+    url: "a", list: "ul", ol: "ol", ul: "ul", li: "li", table: "table", tr: "tr", th: "th", td: "td", br: "br", hr: "hr",
+  }));
+  const blockTags = new Set("article section div center p h1 h2 h3 h4 h5 h6 ul ol li blockquote pre figure figcaption table th td".split(" "));
+  const inlineTags = new Set("a span font mark strong b em i u s del small sub sup code kbd samp".split(" "));
+  const htmlOpening = /<(?:!doctype|!--|\/?[a-z][a-z\d:-]*[\s/>])/i;
+  const textStyleTags = new Set("span font mark strong b em i u s del small".split(" "));
+  const alignments = new Set(["left", "center", "right", "justify"]);
+  const bbSizes = ["", "10px", "12px", "16px", "18px", "24px", "32px", "40px"];
+  const bbStyleTags = new Set(["bgcolor", "color", "font", "size"]);
+  const bbToken = /\[(\/?)([a-z][a-z\d]*)(?:\s*(=)([^\[\]\r\n]*)|\s+([^\[\]\r\n]*))?\]/gi;
+  const sample = `<section style="color: red; background: white">
+  <h2>開發筆記</h2>
+  <p>這是版型範例。<strong>粗體</strong>與<em>斜體</em>會保留，外部指定的紅字和白底會移除。</p>
+  <ul><li>記錄一個設計決定</li><li>附上測試結果</li></ul>
+  <table><thead><tr><th>項目</th><th>狀態</th></tr></thead>
+    <tbody><tr><td>文章預覽</td><td>可閱讀</td></tr></tbody></table>
+</section>`;
+
+  function safeReference(value, image = false) {
+    const trimmed = (value || "").trim();
+    if (!trimmed || /[\u0000-\u001f\\]/.test(trimmed)) return "";
+    if (image && standardImage.test(trimmed)) return trimmed;
+    if (/^\/\//.test(trimmed)) return "";
+    if (/^[a-z][a-z\d.+-]*:/i.test(trimmed))
+      return /^(https?:\/\/|mailto:)/i.test(trimmed) && (!image || /^https?:\/\//i.test(trimmed)) ? trimmed : "";
+    return trimmed.replaceAll(" ", "%20");
+  }
+
+  function videoSource(value) {
+    let url;
+    try { url = new URL(value); } catch { return ""; }
+    if (url.protocol !== "https:" || url.username || url.password || url.port) return "";
+    const host = url.hostname;
+    const parts = url.pathname.split("/").filter(Boolean);
+    const youtube = ["youtube.com", "www.youtube.com", "m.youtube.com", "www.youtube-nocookie.com", "youtube-nocookie.com"].includes(host);
+    if (youtube || host === "youtu.be") {
+      const id = host === "youtu.be" ? parts[0]
+        : ["embed", "shorts", "live"].includes(parts[0]) ? parts[1]
+        : parts[0] === "watch" ? url.searchParams.get("v") : "";
+      return /^[\w-]{11}$/.test(id || "") ? `https://www.youtube-nocookie.com/embed/${id}` : "";
+    }
+    if (["vimeo.com", "www.vimeo.com", "player.vimeo.com"].includes(host)) {
+      const isPlayer = parts[0] === "video";
+      const id = parts[isPlayer ? 1 : 0];
+      const hash = isPlayer ? url.searchParams.get("h") : parts[1];
+      return /^\d{1,12}$/.test(id || "")
+        ? `https://player.vimeo.com/video/${id}${/^[a-f\d]{6,32}$/i.test(hash || "") ? "?h=" + hash : ""}` : "";
+    }
+    return "";
+  }
+
+  function videoFrame(owner, src) {
+    const frame = owner.createElement("iframe");
+    frame.setAttribute("src", src);
+    frame.setAttribute("title", "影片播放");
+    frame.setAttribute("loading", "lazy");
+    frame.setAttribute("width", "640");
+    frame.setAttribute("height", "360");
+    frame.setAttribute("style", "display:block;width:100%;height:auto;aspect-ratio:16/9;border:0");
+    frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-presentation");
+    frame.setAttribute("allow", "fullscreen; picture-in-picture; encrypted-media");
+    frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    return frame;
+  }
+
+  function bbAttribute(attributes, name) {
+    const match = new RegExp(`(?:^|\\s)${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s"']+))`, "i").exec(attributes || "");
+    return match ? match[1] ?? match[2] ?? match[3] : "";
+  }
+
+  function bbcodeTokens(source) {
+    const tokens = [...source.matchAll(bbToken)];
+    const first = tokens.find(([, closing, name]) => {
+      const tag = name.toLowerCase();
+      return !closing && (bbTags.has(tag) || bbStyleTags.has(tag) || tag === "img");
+    });
+    if (!first || htmlOpening.test(source.slice(0, first.index))) return null;
+    return tokens;
+  }
+
+  const decodeBbText = text => text.replace(/&(amp|#91|#93);/g, (_, code) => ({ amp: "&", "#91": "[", "#93": "]" })[code]);
+  const preserveSpaces = text => text.replace(/ {2,}/g, spaces => "\u00a0".repeat(spaces.length - 1) + " ");
+
+  function eachTextLine(source, start, end, visit) {
+    let index = start;
+    for (const match of source.slice(start, end).matchAll(/\n/g)) {
+      const newline = start + match.index;
+      visit(index, newline, true);
+      index = newline + 1;
+    }
+    visit(index, end, false);
+  }
+
+  function fromBbcode(source, tokens, mark = null, caret = null) {
+    const fragment = document.createElement("template");
+    const inertDocument = fragment.content.ownerDocument;
+    const stack = [{ tag: "", node: fragment.content }];
+    const caretContainers = new WeakSet();
+    const tabBlocks = new WeakSet();
+    let offset = 0;
+    function appendText(parent, end) {
+      const rawText = source.slice(offset, end);
+      if (!rawText.trim()) {
+        if (mark && caret !== null && offset <= caret && caret <= end) {
+          parent.append(inertDocument.createComment(mark(caret, caret, "cursor").name));
+          for (let node = parent; node; node = node.parentNode) caretContainers.add(node);
+        }
+        parent.append(inertDocument.createTextNode(rawText));
+        return;
+      }
+      eachTextLine(source, offset, end, (start, finish, newline) => {
+        if (mark && finish > start) parent.append(inertDocument.createComment(mark(start, finish, "text").name));
+        parent.append(inertDocument.createTextNode(preserveSpaces(decodeBbText(source.slice(start, finish)))));
+        if (newline) parent.append(inertDocument.createElement("br"));
+      });
+    }
+    for (const token of tokens) {
+      if (token.index < offset) continue;
+      const [raw, closing, name, equals, value, attributes] = token;
+      const tag = name.toLowerCase();
+      const parent = stack.at(-1).node;
+      appendText(parent, token.index);
+      offset = token.index + raw.length;
+      const parameter = (value || "").trim().replace(/^(?:"([^"]*)"|'([^']*)')$/, "$1$2");
+
+      if (closing) {
+        const index = stack.findLastIndex(entry => entry.tag === tag);
+        if (index > 0) {
+          const range = stack[index].range;
+          if (range) Object.assign(range, { closeStart: token.index, closeEnd: offset });
+          stack.length = index;
+        }
+        else if (!bbTags.has(tag) && !bbStyleTags.has(tag) && tag !== "img") parent.append(raw);
+        continue;
+      }
+      if (tag === "img") {
+        const paired = !equals && /^([^\[\]]+)\[\/img\]/i.exec(source.slice(offset));
+        const img = inertDocument.createElement("img");
+        const src = safeReference(paired ? paired[1] : parameter, true);
+        if (paired) offset += paired[0].length;
+        else if (equals) offset += /^\[\/img\]/i.exec(source.slice(offset))?.[0].length || 0;
+        if (src) img.setAttribute("src", src);
+        if (mark) parent.append(inertDocument.createComment(mark(token.index, offset, "image").name));
+        parent.append(img);
+        continue;
+      }
+      const element = bbStyleTags.has(tag) ? "span" : tag === "list" && /^(1|decimal)$/i.test(parameter) ? "ol" : bbTags.get(tag);
+      if (!element) {
+        parent.append(raw);
+        continue;
+      }
+      const node = inertDocument.createElement(element);
+      if (tag === "tab") tabBlocks.add(node);
+      let range;
+      if (blockTags.has(element)) {
+        const options = attributes ?? value;
+        const align = (bbAttribute(options, "align") || (tag === "align" ? parameter.split(/\s+/)[0] : tag)).toLowerCase();
+        if (alignments.has(align)) node.style.textAlign = align;
+        const indent = bbAttribute(options, "indent") || (tag === "indent" || tag === "tab" ? "1" : "");
+        if (/^[0-8]$/.test(indent)) node.style.marginInlineStart = Number(indent) * 24 + "px";
+        if (mark) {
+          range = mark(token.index, offset, "block", tag);
+          parent.append(inertDocument.createComment(range.name));
+        }
+      } else if (mark && inlineTags.has(element)) {
+        range = mark(token.index, offset, "inline", tag);
+      }
+      if (tag === "size") {
+        node.dataset.bbSize = parameter;
+        node.style.fontSize = bbSizes[Number(parameter)] || parameter;
+      }
+      if (tag === "font") node.style.fontFamily = parameter;
+      if (tag === "color") node.style.color = parameter;
+      if (tag === "bgcolor") node.style.backgroundColor = parameter;
+      if (tag === "url" && equals) node.setAttribute("href", safeReference(parameter));
+      if (tag === "video" || tag === "movie") {
+        // Only parse the URL. Width, height and any extra attributes cannot enter the iframe.
+        const pair = !equals && /^\s*([^\[\]]+?)\s*\[\/(video|movie)\]/i.exec(source.slice(offset));
+        const paired = pair && pair[2].toLowerCase() === tag;
+        const argument = /^\s*(?:"([^"]+)"|'([^']+)'|([^\s"']+))/.exec(value || "");
+        const url = paired ? pair[1] : argument?.[1] || argument?.[2] || argument?.[3] || bbAttribute(attributes,"src");
+        if (paired) offset += pair[0].length;
+        const src = videoSource(url.replace(/&amp;/gi,"&"));
+        if (src) {
+          if (tag === "movie") node.dataset.bbMovie = "";
+          node.setAttribute("src", src);
+          parent.append(node);
+        }
+        continue;
+      }
+      if (tag === "td" || tag === "th") {
+        for (const match of (attributes || "").matchAll(/(?:^|\s)(rowspan|colspan)\s*=\s*["']?([1-9]\d?)["']?(?=\s|$)/gi)) {
+          node.setAttribute(match[1].toLowerCase(), match[2]);
+        }
+      }
+      parent.append(node);
+      if (tag !== "br" && tag !== "hr") stack.push({ tag, node, range });
+    }
+    appendText(stack.at(-1).node, source.length);
+
+    for (const link of fragment.content.querySelectorAll("a:not([href])")) {
+      const href = safeReference(link.textContent);
+      if (href) link.setAttribute("href", href);
+    }
+    // Reuse the article's heading styles for standalone large-text lines.
+    for (const block of [...fragment.content.querySelectorAll("div, p")].reverse()) {
+      const text = block.textContent.trim();
+      if (!text && !block.querySelector("img, iframe[data-bb-movie], hr, table, br")) {
+        if (block.textContent && !tabBlocks.has(block) && !block.querySelector("iframe") && !caretContainers.has(block)) block.remove();
+        else block.append(inertDocument.createElement("br"));
+        continue;
+      }
+      if (!text || text.length > 80 || block.querySelector("div, p, img, iframe, br, hr, table, blockquote, h2, h3")) continue;
+      const size = [...block.querySelectorAll('[data-bb-size="4"], [data-bb-size="5"], [data-bb-size="6"]')]
+        .find(span => span.textContent.trim() === text)?.dataset.bbSize;
+      if (!size) continue;
+      const heading = inertDocument.createElement(size === "4" ? "h3" : "h2");
+      heading.className = block.className;
+      heading.style.cssText = block.style.cssText;
+      heading.append(...block.childNodes);
+      for (const span of heading.querySelectorAll("[data-bb-size]")) span.style.removeProperty("font-size");
+      block.replaceWith(heading);
+    }
+    for (const span of fragment.content.querySelectorAll("span")) {
+      span.removeAttribute("data-bb-size");
+      if (!span.style.cssText) span.replaceWith(...span.childNodes);
+    }
+    return fragment.innerHTML;
+  }
+
+  function markHtml(source, mark, caret) {
+    const tokens = /<!--[\s\S]*?(?:-->|$)|<!\[CDATA\[[\s\S]*?(?:\]\]>|$)|<(\/?)([a-z][\w:.-]*)(?=[\s/>])(?:[^"'<>]|"[^"]*"|'[^']*')*>|<[!?][^>]*(?:>|$)/gi;
+    const rawElements = new Set(["script", "style", "title", "textarea", "iframe", "xmp", "noscript", "noembed", "noframes", "plaintext"]);
+    let offset = 0;
+    let marked = "";
+    const ranges = [];
+    function appendText(end) {
+      const text = source.slice(offset, end);
+      if (!text.trim() || /<\/?[a-z]/i.test(text)) {
+        if (!text.trim() && caret !== null && offset <= caret && caret <= end) {
+          const index = caret - offset;
+          marked += text.slice(0, index) + `<!--${mark(caret, caret, "cursor").name}-->` + text.slice(index);
+          return;
+        }
+        marked += text;
+        return;
+      }
+      const leading = text.startsWith("\n") ? 1 : 0;
+      marked += text.slice(0, leading) + `<!--${mark(offset + leading, end, "text").name}-->` + text.slice(leading);
+    }
+    for (let token = tokens.exec(source); token; token = tokens.exec(source)) {
+      appendText(token.index);
+      const tag = token[2]?.toLowerCase();
+      offset = tokens.lastIndex;
+      if (token[1] && (blockTags.has(tag) || inlineTags.has(tag))) {
+        const index = ranges.findLastIndex(range => range.tag === tag);
+        if (index >= 0) {
+          Object.assign(ranges[index], { closeStart: token.index, closeEnd: offset });
+          ranges.length = index;
+        }
+      } else if (!token[1] && rawElements.has(tag)) {
+        const close = new RegExp(`</${tag}\\s*>`, "gi");
+        close.lastIndex = offset;
+        const end = tag === "plaintext" ? null : close.exec(source);
+        offset = end ? close.lastIndex : source.length;
+        tokens.lastIndex = offset;
+      } else if (!token[1] && tag === "img") {
+        marked += `<!--${mark(token.index, offset, "image").name}-->`;
+      } else if (!token[1] && blockTags.has(tag)) {
+        const block = mark(token.index, offset, "block", tag);
+        ranges.push(block);
+        marked += `<!--${block.name}-->`;
+      } else if (!token[1] && inlineTags.has(tag)) {
+        ranges.push(mark(token.index, offset, "inline", tag));
+      }
+      marked += source.slice(token.index, offset);
+    }
+    appendText(source.length);
+    return marked;
+  }
+
+  function plainMarkup(source, mark, caret) {
+    if (!source.trim() && caret === null) return "";
+    const paragraphs = [];
+    let offset = 0;
+    function addParagraph(end) {
+      let content = "";
+      eachTextLine(source, offset, end, (start, finish, newline) => {
+        if (mark && finish > start) {
+          content += `<!--${mark(start, finish, "text").name}-->`;
+        } else if (mark && start === caret) {
+          content += `<!--${mark(caret, caret, "cursor").name}-->`;
+        }
+        const text = escapeText(preserveSpaces(source.slice(start, finish)))
+          .replace(/&amp;((?:#[xX][\da-f]+|#\d+|[a-z]\w*);)/gi, "&$1");
+        content += text + (newline ? "<br>" : "");
+      });
+      paragraphs.push("<p>" + (content || "<br>") + "</p>");
+    }
+    for (const gap of source.matchAll(/\n[ \t]*\n(?:[ \t]*\n)*/g)) {
+      addParagraph(gap.index);
+      offset = gap.index + gap[0].length;
+    }
+    addParagraph(source.length);
+    return paragraphs.join("\n");
+  }
+
+  function sourceMarkup(source, tokens, mark = null, caret = null) {
+    if (tokens) return fromBbcode(source, tokens, mark, caret);
+    if (!htmlOpening.test(source)) return plainMarkup(source, mark, caret);
+    return mark ? markHtml(source, mark, caret) : source;
+  }
+
+  function cleanup(source, markers = null) {
+    // Template contents are inert while parsing, including pasted media and scripts.
+    const input = document.createElement("template");
+    input.innerHTML = source;
+    const output = document.createElement("template");
+    const targetDocument = output.content.ownerDocument;
+    const editable = new Map();
+    let removed = 0;
+    const inferredTitle = input.content.querySelector("title")?.textContent.trim() || "";
+    const body = input.content.querySelector("article.article-body") || input.content;
+
+    function locate(sourceNode, cleanNode, type) {
+      const before = sourceNode.previousSibling;
+      if (before?.nodeType !== Node.COMMENT_NODE) return;
+      const range = markers?.get(before.data);
+      if (range?.type === type) editable.set(cleanNode, range.index);
+    }
+
+    function visit(node, parent) {
+      if (node.nodeType === Node.COMMENT_NODE) {
+        const range = markers?.get(node.data);
+        if (range?.type === "cursor") {
+          const text = targetDocument.createTextNode("");
+          editable.set(text, range.index);
+          parent.append(text);
+        }
+        return;
+      }
+      if (node.nodeType === Node.TEXT_NODE) {
+        const text = targetDocument.createTextNode(node.textContent);
+        locate(node, text, "text");
+        parent.append(text);
+        return;
+      }
+      if (node.nodeType !== Node.ELEMENT_NODE) return;
+      const tag = node.localName.toLowerCase();
+      if (node.namespaceURI !== "http://www.w3.org/1999/xhtml") {
+        removed++;
+        return;
+      }
+      if (tag === "iframe") {
+        const src = videoSource(node.getAttribute("src"));
+        if (src) parent.append(videoFrame(targetDocument, src));
+        else removed++;
+        return;
+      }
+      if (discard.has(tag)) {
+        removed++;
+        return;
+      }
+      if (!articleTags.has(tag)) {
+        removed++;
+        for (const child of node.childNodes) visit(child, parent);
+        return;
+      }
+      if (tag === "div" && node.classList.contains("table-wrap") && node.children.length === 1 && node.firstElementChild.localName === "table") {
+        removed += node.attributes.length - 1;
+        for (const child of node.childNodes) visit(child, parent);
+        return;
+      }
+      const clean = targetDocument.createElement(tag === "font" ? "span" : tag === "center" ? "div" : tag);
+      let keptAttributes = 0;
+      const keep = (name, value) => {
+        if (value === null || value === "") return;
+        clean.setAttribute(name, value);
+        keptAttributes++;
+      };
+      if (tag === "a") keep("href", safeReference(node.getAttribute("href")));
+      keep("class", (node.getAttribute("class") || "").split(/\s+/).filter(name => name === "center" || name === "caption").join(" "));
+      if (/^[\w-][\w.:-]*$/.test(node.id)) keep("id", node.id);
+      if (textStyleTags.has(tag)) {
+        const family = node.style.fontFamily || node.getAttribute("face") || "";
+        const size = node.style.fontSize || (tag === "font" ? bbSizes[Number(node.getAttribute("size"))] : "") || "";
+        const color = node.style.color || node.getAttribute("color") || "";
+        const highlight = node.style.backgroundColor;
+        if (/^[\p{L}\p{N} ,'"-]{1,140}$/u.test(family)) clean.style.fontFamily = family;
+        if (/^\d+(?:\.\d+)?px$/.test(size) && parseFloat(size) >= 8 && parseFloat(size) <= 96) clean.style.fontSize = size;
+        const safeColor = /^(?:#[\da-f]{3,8}|[a-z]+|rgba?\([\d.,% /]+\))$/i;
+        if (safeColor.test(color) && !["unset", "inherit", "initial", "revert"].includes(color)) clean.style.color = color;
+        if (safeColor.test(highlight) && !["unset", "inherit", "initial", "revert", "transparent"].includes(highlight)) clean.style.backgroundColor = highlight;
+      }
+      if (blockTags.has(tag)) {
+        const align = node.style.textAlign || node.getAttribute("align")?.toLowerCase() || (tag === "center" ? "center" : "");
+        const indent = node.style.marginInlineStart || node.style.marginLeft;
+        if (alignments.has(align)) clean.style.textAlign = align;
+        if (/^\d+px$/.test(indent) && parseFloat(indent) <= 192) clean.style.marginInlineStart = indent;
+        locate(node, clean, "block");
+      }
+      if (node.hasAttribute("style") && clean.hasAttribute("style")) keptAttributes++;
+      if (tag === "img") {
+        keep("src", safeReference(node.getAttribute("src"), true));
+        keep("alt", node.getAttribute("alt"));
+        locate(node, clean, "image");
+      }
+      if (tag === "td" || tag === "th") {
+        for (const key of ["colspan", "rowspan"]) {
+          const value = node.getAttribute(key);
+          if (/^[1-9]\d?$/.test(value || "")) keep(key, value);
+        }
+      }
+      if (tag === "th" && /^(col|row|colgroup|rowgroup)$/.test(node.getAttribute("scope") || ""))
+        keep("scope", node.getAttribute("scope"));
+      if (tag === "ol" && /^-?\d{1,5}$/.test(node.getAttribute("start") || ""))
+        keep("start", node.getAttribute("start"));
+      removed += node.attributes.length - keptAttributes;
+      for (const child of node.childNodes) visit(child, clean);
+      if (tag === "table") {
+        const tableWrap = targetDocument.createElement("div");
+        tableWrap.className = "table-wrap";
+        tableWrap.append(clean);
+        parent.append(tableWrap);
+      } else {
+        parent.append(clean);
+      }
+    }
+
+    for (const node of body.childNodes) visit(node, output.content);
+    return { output, removed, inferredTitle, editable };
+  }
+
+  const escapeText = value => value.replace(/[&<>]/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;"})[char]);
+  const escapeBbcode = value => value.replace(/[&\[\]]/g, char => ({ "&": "&amp;", "[": "&#91;", "]": "&#93;" })[char]);
+  let previewState = null;
+
+  let selectedImage = null;
+  let deletedImage = null;
+  let previewSelection = null;
+
+  function setClean(output) {
+    const clean = output.innerHTML.trim();
+    get("clean").value = clean;
+    get("copy").disabled = !clean;
+
+    const count = output.content.querySelectorAll("img[src]").length;
+    get("media-count").textContent = count || "";
+    const characters = output.content.textContent.replace(/\s+/g, "").length;
+    get("source-info").textContent = characters.toLocaleString() + " 字  ·  " + count + " 張圖片";
+    document.dispatchEvent(new Event("editor-content"));
+    return clean;
+  }
+
+  function selectImage(image) {
+    selectedImage?.setAttribute("aria-pressed", "false");
+    selectedImage = image;
+    image?.setAttribute("aria-pressed", "true");
+    get("delete-image").disabled = !image;
+  }
+
+  function refreshUndo() {
+    get("undo-image").disabled = deletedImage?.after !== sourceInput.value;
+  }
+
+  function analyzeSource(source, caret = null) {
+    const tokens = bbcodeTokens(source);
+    const markers = new Map();
+    const ranges = [];
+    let prefix = "article-preview-range";
+    while (source.includes(prefix)) prefix += "x";
+    function mark(start, end, type, tag = "") {
+      const index = ranges.length;
+      const name = `${prefix}-${index}`;
+      const range = { start, end, index, type, tag, name };
+      ranges.push(range);
+      markers.set(name, range);
+      return range;
+    }
+    const marked = sourceMarkup(source, tokens, mark, caret);
+    const { output, removed, inferredTitle, editable } = cleanup(marked, markers);
+    for (const [node, index] of editable) {
+      if (ranges[index].type !== "block") continue;
+      ranges[index].indent = parseFloat(node.style.marginInlineStart) || 0;
+    }
+    for (const [node, index] of editable) {
+      for (let parent = node.parentElement; parent; parent = parent.parentElement) {
+        const block = editable.get(parent);
+        if (ranges[block]?.type === "block") {
+          ranges[index].block = block;
+          break;
+        }
+      }
+    }
+    return { output, removed, inferredTitle, editable, ranges, bbcode: !!tokens, plain: !tokens && !htmlOpening.test(source) };
+  }
+
+  // A single editing host keeps the browser's caret, native undo and IME intact.
+  // The sandbox is loaded once. Only source edits replace the article contents.
+  let previewRoot;
+  let previewBase = "";
+  let resetScroll = false;
+  let observer;
+  const mediaSources = new Map();
+  let mediaId = 0;
+  function localPreviewPath(src) {
+    const shared = /^(?:\.\.\/){1,2}(shared\/article-images\/[a-f0-9]{20}\.(?:jpg|png|gif|webp|avif))$/i.exec(src);
+    if (shared) return shared[1];
+    const assigned = /^(?:\.\.\/){2}((?:8am|project-lazarus|ash-of-fire-zero)\/articles\/assets\/[\w.-]+\.(?:jpe?g|png|gif|webp|avif))$/i.exec(src);
+    if (assigned) return assigned[1];
+    if (previewBase && /^(?:\.\.\/|articles\/)?assets\/[a-zA-Z0-9_.-]+\.(?:jpe?g|png|gif|webp|avif)$/i.test(src)) {
+      return previewBase + "/" + src;
+    }
+    return "";
+  }
+
+  function displayMedia(output, editable) {
+    const doc = output.content.ownerDocument;
+    let missing = 0;
+    mediaSources.clear();
+    for (const link of output.content.querySelectorAll("a[href]")) {
+      link.dataset.previewHref = link.getAttribute("href");
+      link.removeAttribute("href");
+    }
+    for (const original of output.content.querySelectorAll("img,iframe")) {
+      const id = String(++mediaId);
+      mediaSources.set(id, original.cloneNode(true));
+      let target = original;
+      if (original.localName === "iframe") {
+        target = doc.createElement("button");
+        target.type = "button";
+        target.className = "video-preview";
+        target.dataset.previewVideo = original.getAttribute("src");
+        target.textContent = "預覽影片";
+      } else {
+        const src = original.getAttribute("src") || "";
+        const ref = imageReference(src, localImages);
+        const data = ref.data || siteImages.get(src) || localPreviewPath(src);
+        if (data) original.setAttribute("src", data);
+        else if (get("imgur").checked && /^https:\/\/i\.imgur\.com\//i.test(src)) {
+          original.setAttribute("referrerpolicy", "no-referrer");
+          original.setAttribute("loading", "lazy");
+        } else {
+          target = doc.createElement("span");
+          target.className = "image-pending";
+          target.textContent = "未載入圖片：" + (original.alt || ref.name || "未提供路徑");
+          missing++;
+        }
+        target.dataset.editImage = editable.get(original) ?? "";
+        target.setAttribute("role","button");
+        target.setAttribute("aria-pressed","false");
+        target.setAttribute("aria-label",original.alt || ref.name || "文章圖片");
+        target.tabIndex = 0;
+      }
+      target.dataset.media = id;
+      target.setAttribute("contenteditable","false");
+      target.draggable = false;
+      if (target !== original) original.replaceWith(target);
+    }
+    return missing;
+  }
+
+  function render() {
+    if (!previewRoot) return;
+    const frame = previewRoot.ownerDocument;
+    const view = frame.defaultView;
+    const top = resetScroll ? 0 : view.scrollY;
+    const source = sourceInput.value;
+    const analysis = analyzeSource(source);
+    const { output, removed, inferredTitle, editable, bbcode } = analysis;
+    const clean = setClean(output);
+    const missing = displayMedia(output, editable);
+    // Patch matching live nodes without detaching already decoded pictures.
+    function reconcile(parent,fresh) {
+      let live = parent.firstChild;
+      for (const next of [...fresh.childNodes]) {
+        if (!live) {parent.append(next);continue;}
+        const following = live.nextSibling;
+        if (live.nodeType !== next.nodeType || live.nodeName !== next.nodeName) live.replaceWith(next);
+        else {
+          if (editable.has(next)) {
+            editable.set(live,editable.get(next));
+            editable.delete(next);
+          }
+          if (live.nodeType === 3) {
+            if (live.data !== next.data) live.data = next.data;
+          } else {
+            for (const attr of [...live.attributes]) if (!next.hasAttribute(attr.name)) live.removeAttribute(attr.name);
+            for (const attr of next.attributes) if (live.getAttribute(attr.name)!==attr.value) live.setAttribute(attr.name,attr.value);
+            reconcile(live,next);
+          }
+        }
+        live = following;
+      }
+      while (live) {
+        const following = live.nextSibling;
+        live.remove();
+        live = following;
+      }
+    }
+    frame.querySelector("h1").textContent = get("title").value.trim() || inferredTitle || "文章預覽";
+    previewState = { ...analysis, source };
+    if (resetScroll) previewRoot.replaceChildren(output.content);
+    else reconcile(previewRoot,output.content);
+    previewState.output = null;
+    observer.takeRecords();
+    selectImage(null);
+    previewSelection = null;
+    refreshUndo();
+    view.scrollTo(0,top);
+    resetScroll = false;
+    get("status").textContent = clean
+      ? (bbcode ? "BBCode" : analysis.plain ? "純文字" : "HTML") + " · 點正文直接編輯" +
+        (removed ? " · 已過濾 " + removed + " 項" : "") +
+        (missing ? " · " + missing + " 張圖片待載入" : "")
+      : "可直接在預覽區撰寫正文";
+  }
+
+  function visualHTML() {
+    // Clone into an inert template, restoring source URLs (never preview data or UI).
+    const template = document.createElement("template");
+    for (const child of previewRoot.childNodes) template.content.append(template.content.ownerDocument.importNode(child,true));
+    for (const item of template.content.querySelectorAll("[data-media]")) {
+      const original = mediaSources.get(item.dataset.media);
+      if (original) item.replaceWith(original.cloneNode(true));
+      else item.remove();
+    }
+    for (const link of template.content.querySelectorAll("[data-preview-href]")) {
+      link.setAttribute("href",link.dataset.previewHref);
+      link.removeAttribute("data-preview-href");
+    }
+    return cleanup(template.innerHTML).output.innerHTML;
+  }
+
+  // Keep an unchanged document envelope, comments and untouched sibling blocks
+  // verbatim. Only use normalized markup for the portion structurally edited.
+  function patchStructure(html) {
+    const { source, bbcode, plain } = previewState;
+    if (bbcode || plain || !source) return html;
+    const old = analyzeSource(source);
+    const previous = [...old.output.content.childNodes];
+    const next = document.createElement("template");
+    next.innerHTML = html;
+    const current = [...next.content.childNodes];
+    let start = 0, end = source.length;
+    const article = old.ranges.find(r => r.tag === "article" && r.closeStart &&
+      /\bclass\s*=\s*["'][^"']*\barticle-body\b/i.test(source.slice(r.start,r.end)));
+    const body = /<body\b[^>]*>/i.exec(source);
+    if (article) {
+      start = article.end;
+      end = article.closeStart;
+    } else if (body && source.toLowerCase().lastIndexOf("</body") >= body.index + body[0].length) {
+      start = body.index + body[0].length;
+      end = source.toLowerCase().lastIndexOf("</body");
+    }
+    const serialize = node => node.outerHTML ?? escapeText(node.textContent);
+    let left = 0, right = 0;
+    const count = Math.min(previous.length,current.length);
+    while (left < count && previous[left].isEqualNode(current[left])) left++;
+    while (right < count-left && previous.at(-1-right).isEqualNode(current.at(-1-right))) right++;
+    const first = old.ranges[old.editable.get(previous[left])];
+    const last = old.ranges[old.editable.get(previous[previous.length-1-right])];
+    const lastEnd = last?.closeEnd ?? last?.end;
+    if (left+right < previous.length && first && first.start >= start && lastEnd <= end &&
+        lastEnd >= first.start && (last.type !== "block" || last.closeEnd)) {
+      const patch = current.slice(left,current.length-right).map(serialize).join("");
+      const candidate = source.slice(0,first.start) + patch + source.slice(lastEnd);
+      if (cleanup(candidate).output.innerHTML.trim() === html.trim()) return candidate;
+    }
+    return source.slice(0,start) + html + source.slice(end);
+  }
+
+  function reindexVisual() {
+    const source = sourceInput.value;
+    const analysis = analyzeSource(source);
+    const {output,editable} = analysis;
+    const live = new Map();
+    const walker = document.createTreeWalker(previewRoot, NodeFilter.SHOW_TEXT);
+    const text = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (!node.parentElement.closest("[data-media]") && node.data.trim()) text.push(node);
+    }
+    const runs = [...editable].filter(([node]) => node.nodeType === 3 && node.data.trim());
+    if (text.length === runs.length) runs.forEach(([node,index],i) => {
+      if (node.data === text[i].data) live.set(text[i],index);
+    });
+    const images = [...output.content.querySelectorAll("img")];
+    previewRoot.querySelectorAll("[data-edit-image]").forEach((image,i) => {
+      image.dataset.editImage = editable.get(images[i]) ?? "";
+    });
+    previewState = {...analysis,source,editable:live};
+    setClean(output);
+    refreshUndo();
+    previewSelection = null;
+  }
+
+  let intendedSplit = null;
+  function rememberBreak(event) {
+    intendedSplit=null;
+    if (!previewState.bbcode || !["insertParagraph","insertLineBreak"].includes(event.inputType)) return;
+    const frame=previewRoot.ownerDocument;
+    const selection=frame.getSelection();
+    if (!selection.rangeCount) return;
+    const region=selection.getRangeAt(0);
+    const from=previewBoundary(frame,region.startContainer,region.startOffset);
+    const to=previewBoundary(frame,region.endContainer,region.endOffset);
+    if (!from || !to || from.index!==to.index) return;
+    const {ranges,source}=previewState;
+    const block=ranges[ranges[from.index].block];
+    let gap="[br]";
+    if (event.inputType==="insertParagraph") {
+      if (!block?.closeEnd || !/^(p|div|li|quote|center|align|left|right|indent|tab)$/.test(block.tag)) return;
+      const wrappers=ranges.filter(r=>r.type==="inline" && r.start>=block.end && r.end<=from.offset &&
+        r.closeStart>=to.offset && r.closeEnd<=block.closeStart);
+      const chain=[block,...wrappers];
+      gap=[...chain].reverse().map(r=>source.slice(r.closeStart,r.closeEnd)).join("")+
+        chain.map(r=>source.slice(r.start,r.end)).join("");
+    }
+    intendedSplit=source.slice(0,from.offset)+gap+source.slice(to.offset);
+  }
+  function syncVisual(event) {
+    if (event?.isComposing || !previewState) return;
+    const mutations = observer.takeRecords();
+    if (!mutations.length && event?.type === "compositionend" && !composing) return;
+    const scrollTop = sourceInput.scrollTop;
+    const { editable, ranges, bbcode, plain, source } = previewState;
+    const node = mutations[0]?.target;
+    const index = editable.get(node);
+    const simple = !composing && node && ranges[index]?.type === "text" &&
+      mutations.every(m => m.type === "characterData" && m.target === node);
+    deletedImage = null;
+    if (simple && !(plain && htmlOpening.test(node.data))) {
+      updateRange(index,(bbcode ? escapeBbcode : escapeText)(node.data),"text");
+      get("status").textContent = "已同步原始碼";
+    } else {
+      const html = visualHTML();
+      let value = patchStructure(html);
+      // A native replacement or an IME commit may replace the text node itself.
+      // Recover the precise range whenever the rendered structure still matches.
+      const before = get("clean").value;
+      if (before === html.trim()) value = source;
+      else if (bbcode || plain || mutations.length) {
+        const original = analyzeSource(source);
+        const after = document.createElement("template");
+        after.innerHTML = html;
+        const one = document.createTreeWalker(original.output.content,NodeFilter.SHOW_TEXT);
+        const two = document.createTreeWalker(after.content,NodeFilter.SHOW_TEXT);
+        const patches = [];
+        while (one.nextNode() && two.nextNode()) {
+          if (one.currentNode.data === two.currentNode.data) continue;
+          const r = original.ranges[original.editable.get(one.currentNode)];
+          if (!r) break;
+          patches.push({...r,body:(bbcode ? escapeBbcode : escapeText)(two.currentNode.data)});
+          one.currentNode.data = two.currentNode.data;
+        }
+        if (patches.length && original.output.innerHTML === html) {
+          let precise = source;
+          for (const r of patches.reverse()) precise = precise.slice(0,r.start)+r.body+precise.slice(r.end);
+          if (analyzeSource(precise).output.innerHTML === html) value = precise;
+        }
+      }
+      if (intendedSplit && analyzeSource(intendedSplit).output.innerHTML === html) value=intendedSplit;
+      intendedSplit=null;
+      if (value !== source) sourceInput.setRangeText(value,0,source.length,"preserve");
+      reindexVisual();
+      get("status").textContent = bbcode && !previewState.bbcode ? "已同步為 HTML，保留文章版面。" : "已同步原始碼";
+    }
+    composing = false;
+    sourceInput.scrollTop = scrollTop;
+  }
+
+  let composing = false;
+  preview.addEventListener("load", () => {
+    const frame = preview.contentDocument;
+    const article = frame?.querySelector(".article-body");
+    if (!article) return;
+    previewRoot = article;
+    observer = new MutationObserver(() => {});
+    observer.observe(article,{subtree:true,childList:true,characterData:true});
+    frame.execCommand("defaultParagraphSeparator",false,"p");
+    article.addEventListener("click", event => {
+      selectImage(event.target.closest("[data-edit-image]"));
+      const opener = event.target.closest("[data-preview-video]");
+      if (opener) openPlayer(opener.dataset.previewVideo);
+    });
+    frame.addEventListener("selectionchange", () => {
+      if (document.activeElement !== preview) return;
+      const selection = frame.getSelection();
+      previewSelection = null;
+      if (!selection.rangeCount) return;
+      const range = selection.getRangeAt(0);
+      const start = previewBoundary(frame,range.startContainer,range.startOffset);
+      const end = previewBoundary(frame,range.endContainer,range.endOffset);
+      if (start && end) previewSelection = {start:start.offset,end:end.offset,visual:true,crossesRuns:start.index !== end.index};
+    });
+    article.addEventListener("focusin",event => selectImage(event.target.closest("[data-edit-image]")));
+    article.addEventListener("keydown",event => {
+      if (event.isComposing) return;
+      const image = event.target.closest("[data-edit-image]") || selectedImage;
+      if (image && ["Delete","Backspace"].includes(event.key)) {
+        event.preventDefault();
+        selectImage(image);
+        deleteImage();
+      } else if (image && ["Enter"," "].includes(event.key)) {
+        event.preventDefault();
+        selectImage(image);
+      } else if (!event.ctrlKey && !event.metaKey) selectImage(null);
+    });
+    frame.addEventListener("dragover", event => event.preventDefault());
+    frame.addEventListener("drop", event => event.preventDefault());
+    article.addEventListener("paste",event => {
+      event.preventDefault();
+      const text = event.clipboardData.getData("text/plain").replace(/\r\n?|\u2028/g,"\n").replace(/\u2029/g,"\n\n");
+      if (text) frame.execCommand("insertText",false,text);
+    });
+    article.addEventListener("compositionstart",() => {composing=true;});
+    article.addEventListener("compositionend",syncVisual);
+    article.addEventListener("beforeinput",rememberBreak);
+    article.addEventListener("input",syncVisual);
+    render();
+  });
+  preview.srcdoc = '<!doctype html><html lang="zh-Hant"><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1">' +
+    '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src data: \'self\' file: https://i.imgur.com">' +
+    '<style>'+articleStyle+'</style><body><main><h1></h1>' +
+    '<article class="article-body" role="textbox" aria-label="文章正文" aria-multiline="true" contenteditable="true"></article></main></body></html>';
+
+  function updateRange(index, replacement, type) {
+    if (sourceInput.value !== previewState.source) {
+      render();
+      return false;
+    }
+    const range = previewState.ranges[index];
+    if (!range || (range.type !== type && !(range.type === "cursor" && type === "text"))) return false;
+    range.type = type;
+    const delta = replacement.length - (range.end - range.start);
+    sourceInput.setRangeText(replacement, range.start, range.end, "preserve");
+    range.end += delta;
+    for (const following of previewState.ranges.slice(index + 1)) {
+      following.start += delta;
+      following.end += delta;
+    }
+    for (const block of previewState.ranges) {
+      if (block.closeStart >= range.end - delta) {
+        block.closeStart += delta;
+        block.closeEnd += delta;
+      }
+    }
+    previewState.source = sourceInput.value;
+    const tokens = bbcodeTokens(previewState.source);
+    const html = sourceMarkup(previewState.source, tokens);
+    setClean(cleanup(html).output);
+    refreshUndo();
+    return true;
+  }
+
+  function deleteImage() {
+    if (!selectedImage) return;
+    const image = selectedImage;
+    if (image.dataset.editImage === "") {
+      image.remove();
+      selectImage(null);
+      syncVisual();
+      return;
+    }
+    const index = Number(image.dataset.editImage);
+    const { start, end } = previewState.ranges[index];
+    const original = previewState.source.slice(start, end);
+    if (!updateRange(index, "", "image")) return;
+    image.remove();
+    selectImage(null);
+    deletedImage = { start, original, after: sourceInput.value };
+    refreshUndo();
+    get("status").textContent = "已刪除圖片並更新原始碼。";
+  }
+
+  function previewBoundary(frame, node, offset) {
+    if (node.nodeType !== Node.TEXT_NODE) {
+      const after = node.childNodes[offset];
+      const before = node.childNodes[offset-1];
+      if (after?.nodeType === 3) { node = after; offset = 0; }
+      else if (before?.nodeType === 3) { node = before; offset = node.length; }
+      else return null;
+    }
+    const index = previewState.editable.get(node);
+    const sourceRange = previewState.ranges[index];
+    if (!sourceRange) return null;
+    const length = offset;
+    const source = previewState.source.slice(sourceRange.start, sourceRange.end);
+    const entity = previewState.bbcode ? /&(amp|#91|#93);/g : /&(?:#[xX][\da-f]+|#\d+|[a-z]\w*);/gi;
+    const decoder = document.createElement("textarea");
+    let delta = 0;
+    for (const match of source.matchAll(entity)) {
+      decoder.innerHTML = match[0];
+      const decoded = decoder.value;
+      if (length <= match.index - delta) break;
+      if (length < match.index - delta + decoded.length) return null;
+      delta += match[0].length - decoded.length;
+    }
+    const exactOffset = length + delta;
+    if (exactOffset > source.length) return null;
+    return { index, offset: sourceRange.start + exactOffset };
+  }
+
+  function formatSelection() {
+    const source = sourceInput.value;
+    const current = previewState?.source === source;
+    const view = current ? previewState : analyzeSource(source);
+    const selection = current && previewSelection
+      ? previewSelection : { start: sourceInput.selectionStart, end: sourceInput.selectionEnd };
+    const { start, end } = selection;
+    const ranges = view.ranges;
+    const located = new Set();
+    for (const item of ranges) {
+      const within = start === end ? item.start <= start && start <= item.end : item.start < end && item.end > start;
+      if (within && item.type !== "block" && item.block !== undefined) located.add(ranges[item.block]);
+    }
+    if (!located.size) {
+      const closest = ranges.findLast(item => item.type === "block" && item.end <= start && item.closeStart >= end);
+      if (closest) located.add(closest);
+    }
+    return { ...selection, source, bbcode: view.bbcode, ranges, blocks: [...located] };
+  }
+
+  function writeSource(start, end, insertion, selectAt = insertion.length, selectionLength = 0) {
+    sourceInput.focus();
+    sourceInput.setSelectionRange(start, end);
+    if (!document.execCommand("insertText", false, insertion)) sourceInput.setRangeText(insertion, start, end);
+    sourceInput.setSelectionRange(start + selectAt, start + selectAt + selectionLength);
+    deletedImage = null;
+    render();
+  }
+
+  const attributeText = value => escapeText(value).replaceAll('"', '&quot;');
+  const bbParameter = value => value.replaceAll("[", "%5B").replaceAll("]", "%5D");
+
+  function styleBlock(raw, property, value, bbcode) {
+    if (bbcode) {
+      const name = property === "text-align" ? "align" : "indent";
+      if (name === "align" && /^\[align\s*=/i.test(raw)) return "[align=" + value + "]";
+      const setting = name + "=" + (name === "indent" ? parseFloat(value) / 24 : value);
+      const existing = new RegExp("\\s" + name + "\\s*=\\s*(?:\"[^\"]*\"|'[^']*'|[^\\s\\]]+)", "i");
+      return existing.test(raw) ? raw.replace(existing, " " + setting) : raw.slice(0, -1) + " " + setting + "]";
+    }
+    const attributes = /\s+([^\s"'<>/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>]+)))?/g;
+    const style = [...raw.matchAll(attributes)].find(match => match[1].toLowerCase() === "style");
+    const declarations = document.createElement("span").style;
+    if (style) {
+      const decoder = document.createElement("textarea");
+      decoder.innerHTML = style[2] ?? style[3] ?? style[4] ?? "";
+      declarations.cssText = decoder.value;
+    }
+    declarations.setProperty(property, value);
+    const valueAttribute = ' style="' + attributeText(declarations.cssText) + '"';
+    if (style) return raw.slice(0, style.index) + valueAttribute + raw.slice(style.index + style[0].length);
+    const end = raw.search(/\s*\/?>$/);
+    return raw.slice(0, end) + valueAttribute + raw.slice(end);
+  }
+
+  function paragraphStyle(format, selection) {
+    const { start, end, source, bbcode, blocks } = selection;
+    const aligned = alignments.has(format);
+    const property = aligned ? "text-align" : "margin-inline-start";
+    const amount = format === "outdent" ? -24 : 24;
+    if (!blocks.length) {
+      if (format === "outdent") return;
+      const open = styleBlock(bbcode ? "[div]" : "<p>", property, aligned ? format : "24px", bbcode);
+      const text = source.slice(start, end) || "段落文字";
+      writeSource(start, end, open + text + (bbcode ? "[/div]" : "</p>"), open.length, text.length);
+      return;
+    }
+    const first = blocks[0].start;
+    let last = first;
+    let markup = "";
+    for (const block of [...blocks].sort((a, b) => a.start - b.start)) {
+      markup += source.slice(last, block.start);
+      const value = aligned ? format : Math.max(0, Math.min(192, block.indent + amount)) + "px";
+      markup += styleBlock(source.slice(block.start, block.end), property, value, bbcode);
+      last = block.end;
+    }
+    writeSource(first, last, markup);
+  }
+
+  function blockInsertion(selection, insertion) {
+    let { start, end } = selection;
+    if (selection.blocks.length) {
+      const ends = selection.blocks.map(block => {
+        if (["li", "th", "td"].includes(block.tag) && selection.ranges[block.block]?.closeEnd) return selection.ranges[block.block].closeEnd;
+        return block.closeEnd || end;
+      });
+      start = end = Math.max(end, ...ends);
+    }
+    writeSource(start, end, "\n" + insertion + "\n");
+  }
+
+  function listMarkup(ordered, bbcode, items) {
+    const tag = ordered ? "ol" : "ul";
+    const open = bbcode ? (ordered ? "[list=1]" : "[list]") : "<" + tag + ">";
+    const close = bbcode ? "[/list]" : "</" + tag + ">";
+    const item = bbcode ? "[li]" : "<li>";
+    const endItem = bbcode ? "[/li]" : "</li>";
+    return open + "\n" + items.map(text => item + text + endItem).join("\n") + "\n" + close;
+  }
+
+  function paragraphStructure(format, selection) {
+    let { start, end } = selection;
+    const { source, bbcode, ranges, blocks } = selection;
+    const list = format === "list" || format === "ordered";
+    const ordered = format === "ordered";
+    const ownBlocks = blocks.filter(block => block.closeEnd && start >= block.start && end <= block.closeEnd);
+    if (blocks.length && blocks.every(block => block.tag === "li")) {
+      const parent = ranges[blocks[0].block];
+      if (list && parent?.closeEnd && blocks.every(block => block.block === parent.index)) {
+        const tag = ordered ? "ol" : "ul";
+        const open = bbcode ? (ordered ? "[list=1]" : "[list]") : source.slice(parent.start, parent.end).replace(/^<\w+/, "<" + tag);
+        const close = bbcode ? "[/list]" : "</" + tag + ">";
+        writeSource(parent.start, parent.closeEnd, open + source.slice(parent.end, parent.closeStart) + close);
+        return;
+      }
+    }
+    const block = ownBlocks.length === 1 && /^(?:p|div|h[1-6])$/.test(ownBlocks[0].tag) ? ownBlocks[0] : null;
+    let text = source.slice(start, end);
+    if (block) {
+      start = block.start;
+      end = block.closeEnd;
+      text = source.slice(block.end, block.closeStart);
+      if (bbcode) text = text.replace(/^\[b\]\[size=5\]([\s\S]*)\[\/size\]\[\/b\]$/i, "$1");
+    } else if (blocks.length > 1) {
+      if (list && blocks.every(item => /^(?:p|div|h[1-6])$/.test(item.tag) && item.closeEnd && start <= item.end && end >= item.closeStart)) {
+        const items = blocks.map(item => source.slice(item.end, item.closeStart));
+        writeSource(blocks[0].start, blocks.at(-1).closeEnd, listMarkup(ordered, bbcode, items));
+      } else {
+        get("status").textContent = "請選取一個段落，或選取完整段落後建立清單。";
+      }
+      return;
+    }
+    if (list) {
+      const items = (block ? [text] : text.split("\n")).filter(line => line.trim());
+      if (!items.length) items.push("項目");
+      const insertion = listMarkup(ordered, bbcode, items);
+      writeSource(start, end, insertion, insertion.indexOf(items[0]), items[0].length);
+      return;
+    }
+    const tag = format === "heading" ? "h2" : "p";
+    const bbOpen = block ? source.slice(block.start, block.end).replace(/^\[\w+/, "[div") : "[div]";
+    const open = bbcode ? bbOpen + (format === "heading" ? "[b][size=5]" : "")
+      : block ? source.slice(block.start, block.end).replace(/^<\w+/, "<" + tag) : "<" + tag + ">";
+    const close = bbcode ? (format === "heading" ? "[/size][/b][/div]" : "[/div]") : "</" + tag + ">";
+    text ||= format === "heading" ? "小標" : "段落文字";
+    writeSource(start, end, open + text + close, open.length, text.length);
+  }
+
+  const insertDialog = get("insert-dialog");
+  let pendingInsert = null;
+  const insertForms = {
+    link: { title: "插入超連結", fields: [["path", "網址", "https://"], ["label", "連結文字", "連結文字"]] },
+    image: { title: "插入圖片", fields: [["path", "圖片網址或相對路徑", "assets/圖片.png"], ["label", "圖片說明", "圖片說明", true]] },
+    video: { title: "嵌入影片", fields: [["path", "YouTube 或 Vimeo 網址", "https://"]] },
+    table: { title: "插入表格", fields: [["rows", "列數（含表頭）", 3], ["columns", "欄數", 2]] },
+  };
+
+  function showInsert(format, selection) {
+    const config = insertForms[format];
+    get("insert-title").textContent = config.title;
+    const fields = get("insert-fields");
+    fields.replaceChildren();
+    const currentText = selection.source.slice(selection.start, selection.end);
+    for (const [name, labelText, initial, optional] of config.fields) {
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      input.name = name;
+      input.required = !optional;
+      if (typeof initial === "number") {
+        input.type = "number";
+        input.min = "1";
+        input.max = "20";
+        input.value = initial;
+      } else {
+        input.type = "text";
+        input.placeholder = initial;
+        if (name === "label") input.value = currentText || (optional ? "" : initial);
+      }
+      label.append(labelText, input);
+      fields.append(label);
+    }
+    get("insert-local").hidden = format !== "image";
+    pendingInsert = { format, selection };
+    get("insert-error").textContent = "";
+    insertDialog.showModal();
+  }
+
+  get("pick-local").addEventListener("click", () => get("local-picture").click());
+  get("local-picture").addEventListener("change", async event => {
+    const input = event.currentTarget;
+    const file = input.files[0];
+    input.value = "";
+    if (!file) return;
+    const request = pendingInsert;
+    const submit = get("insert-form").querySelector("button[type=submit]");
+    submit.disabled = true;
+    try {
+      const data = await readPicture(file);
+      if (request !== pendingInsert || !insertDialog.open) return;
+      const path = encodeURIComponent(file.name);
+      get("insert-form").elements.path.value = path;
+      request.picture = { name: file.name, path, data };
+      get("insert-error").textContent = "";
+      get("insert-form").elements.label.focus();
+    } catch (error) {
+      get("insert-error").textContent = error.message;
+    } finally {
+      submit.disabled = false;
+    }
+  });
+  get("cancel-insert").addEventListener("click", () => insertDialog.close());
+  get("insert-form").addEventListener("submit", event => {
+    event.preventDefault();
+    if (!pendingInsert) return;
+    const { format, selection } = pendingInsert;
+    if (sourceInput.value !== selection.source) {
+      insertDialog.close();
+      return;
+    }
+    const values = new FormData(event.currentTarget);
+    const { start, end, bbcode } = selection;
+    if (format === "table") {
+      const rows = Number(values.get("rows"));
+      const columns = Number(values.get("columns"));
+      if (![rows, columns].every(n => Number.isInteger(n) && n >= 1 && n <= 20)) return;
+      const brackets = bbcode ? ["[", "]"] : ["<", ">"];
+      const wrap = (tag, body) => brackets[0] + tag + brackets[1] + body + brackets[0] + "/" + tag + brackets[1];
+      const table = wrap("table", "\n" + Array.from({ length: rows }, (_, row) => wrap("tr",
+        Array.from({ length: columns }, (_, column) => wrap(row ? "td" : "th", row ? "內容" : "欄位 " + (column + 1))).join(""),
+      )).join("\n") + "\n");
+      insertDialog.close();
+      blockInsertion(selection, table);
+      return;
+    }
+    const path = values.get("path");
+    const src = format === "video" ? videoSource(path) : safeReference(path, format === "image");
+    if (!src) {
+      get("insert-error").textContent = format === "video" ? "請輸入可嵌入的 YouTube 或 Vimeo 影片網址。" : "請輸入有效的網址或相對路徑。";
+      return;
+    }
+    const picture = pendingInsert.picture;
+    if (picture && src === picture.path) {
+      if (localImages.has(picture.name) && localImages.get(picture.name) !== picture.data &&
+          !confirm("這篇文章使用了同名圖片。要將所有同名圖片換成這一張嗎？")) return;
+      localImages.set(picture.name, picture.data);
+    }
+    insertDialog.close();
+    if (format === "video") {
+      blockInsertion(selection, bbcode ? "[video=" + src + "]" : videoFrame(document.createElement("template").content.ownerDocument, src).outerHTML);
+      return;
+    }
+    const label = values.get("label");
+    const selected = selection.source.slice(start, end);
+    const linkLabel = selected && label === selected ? selected : (bbcode ? escapeBbcode(label) : escapeText(label));
+    const markup = format === "link"
+      ? bbcode ? "[url=" + bbParameter(src) + "]" + linkLabel + "[/url]"
+        : '<a href="' + attributeText(src) + '">' + linkLabel + "</a>"
+      : bbcode ? "[img=" + bbParameter(src) + "]"
+        : '<img src="' + attributeText(src) + '" alt="' + attributeText(label) + '">';
+    writeSource(start, end, markup);
+  });
+
+  function openPlayer(value) {
+    const src = videoSource(value);
+    if (!src) return;
+    const url = new URL(src);
+    const id = url.pathname.split("/").at(-1);
+    get("player-link").href = url.hostname === "www.youtube-nocookie.com"
+      ? "https://www.youtube.com/watch?v=" + id
+      : "https://vimeo.com/" + id + (url.searchParams.has("h") ? "/" + url.searchParams.get("h") : "");
+    const frame = videoFrame(document, src);
+    frame.loading = "eager";
+    get("player-dialog").showModal();
+    get("player-slot").replaceChildren(frame);
+  }
+
+  get("player-dialog").addEventListener("close", () => get("player-slot").replaceChildren());
+
+  function insertFormat(format, value = "") {
+    const selection = formatSelection();
+    const { start, end, source, bbcode, crossesRuns } = selection;
+    if (alignments.has(format) || format === "indent" || format === "outdent") {
+      paragraphStyle(format, selection);
+      return;
+    }
+    if (["heading", "paragraph", "list", "ordered"].includes(format)) {
+      paragraphStructure(format, selection);
+      return;
+    }
+    if (format === "rule") {
+      blockInsertion(selection, bbcode ? "[hr]" : "<hr>");
+      return;
+    }
+    if (crossesRuns && ["bold","italic","underline","strike"].includes(format)) {
+      previewRoot.focus({preventScroll:true});
+      previewRoot.ownerDocument.execCommand(format === "strike" ? "strikeThrough" : format,false);
+      return;
+    }
+    if (crossesRuns && !["table", "video"].includes(format)) {
+      get("status").textContent = "請在同一段文字內選取格式範圍。跨段可使用左側原始碼。";
+      return;
+    }
+    if (Object.hasOwn(insertForms, format)) {
+      showInsert(format, selection);
+      return;
+    }
+    const inline = { bold: ["strong", "b"], italic: ["em", "i"], underline: ["u", "u"], strike: ["s", "s"] };
+    const styles = {
+      font: ["font-family", "font", value],
+      size: ["font-size", "size", value],
+      color: ["color", "color", get("text-color").value],
+      highlight: ["background-color", "bgcolor", get("highlight-color").value],
+    };
+    let open;
+    let close;
+    if (inline[format]) {
+      const [html, bb] = inline[format];
+      [open, close] = bbcode ? ["[" + bb + "]", "[/" + bb + "]"] : ["<" + html + ">", "</" + html + ">"];
+      if (end > start && source.slice(start - open.length, start).toLowerCase() === open && source.slice(end, end + close.length).toLowerCase() === close) {
+        writeSource(start - open.length, end + close.length, source.slice(start, end), 0, end - start);
+        return;
+      }
+    } else {
+      const [property, tag, colorOrFont] = styles[format];
+      [open, close] = bbcode
+        ? ["[" + tag + "=" + colorOrFont + "]", "[/" + tag + "]"]
+        : ['<span style="' + property + ": " + attributeText(colorOrFont) + ';">', "</span>"];
+    }
+    const text = source.slice(start, end) || "文字";
+    writeSource(start, end, open + text + close, open.length, text.length);
+  }
+
+  const toolbar = get("format-controls");
+  toolbar.addEventListener("click", event => {
+    const format = event.target.closest("button[data-format]")?.dataset.format;
+    if (format) insertFormat(format);
+  });
+  toolbar.addEventListener("change", event => {
+    if (!event.target.matches("select[data-format]") || !event.target.value) return;
+    insertFormat(event.target.dataset.format, event.target.value);
+    event.target.value = "";
+  });
+  sourceInput.addEventListener("focus", () => { previewSelection = null; });
+  sourceInput.addEventListener("input", () => {
+    deletedImage = null;
+    refreshUndo();
+    selectImage(null);
+    render();
+  });
+  get("title").addEventListener("input", () => {
+    if (!previewRoot) return;
+    const frame = previewRoot.ownerDocument;
+    const top = frame.defaultView.scrollY;
+    frame.querySelector("h1").textContent = get("title").value.trim() || previewState.inferredTitle || "文章預覽";
+    frame.defaultView.scrollTo(0,top);
+  });
+  get("delete-image").addEventListener("click", deleteImage);
+  get("undo-image").addEventListener("click", () => {
+    if (deletedImage?.after !== sourceInput.value) return;
+    sourceInput.setRangeText(deletedImage.original, deletedImage.start, deletedImage.start, "preserve");
+    deletedImage = null;
+    render();
+    get("status").textContent = "已復原圖片及對應原始碼。";
+  });
+
+  function showPictures() {
+    const cover = isArticleSection(get("article-group").value) ? get("design-cover").value.trim() : "";
+    describePictures(get("media-list"), get("clean").value, cover, localImages, name => {
+      localImages.delete(name);
+      render();
+      showPictures();
+    }, siteImages);
+  }
+
+  get("imgur").addEventListener("change", render);
+  for (const [buttonId, fieldId] of [["design-pick", "design-cover"], ["project-pick", "publish-cover"]]) {
+    const picker = document.createElement("input");
+    picker.type = "file";
+    picker.accept = get("images").accept;
+    picker.hidden = true;
+    const button = get(buttonId);
+    button.after(picker);
+    button.addEventListener("click", () => picker.click());
+    picker.addEventListener("change", async () => {
+      const file = picker.files[0];
+      picker.value = "";
+      if (!file) return;
+      const generation = localImageGeneration;
+      const dialog = button.closest("dialog");
+      button.disabled = true;
+      get("publish-write").disabled = true;
+      try {
+        const data = await readPicture(file);
+        if (generation !== localImageGeneration || !dialog.open) return;
+        if (localImages.has(file.name) && localImages.get(file.name) !== data &&
+            !confirm("選取的封面會換掉正文內同名的圖片。要繼續嗎？")) return;
+        localImages.set(file.name, data);
+        get(fieldId).value = encodeURIComponent(file.name);
+        get(fieldId).dispatchEvent(new Event("input", { bubbles: true }));
+        render();
+      } catch (error) {
+        window.alert(error.message);
+      } finally {
+        button.disabled = false;
+        document.dispatchEvent(new Event("editor-images"));
+      }
+    });
+  }
+  get("choose-images").addEventListener("click", () => get("images").click());
+  get("images").addEventListener("change", async event => {
+    const input = event.currentTarget;
+    const files = [...input.files];
+    input.value = "";
+    const generation = localImageGeneration;
+    const feedback = get("publish-dialog").open ? get("publish-result") : get("media-feedback");
+    get("choose-images").disabled = true;
+    get("publish-write").disabled = true;
+    get("publish-attach").disabled = true;
+    try {
+      const entries = await Promise.all(files.map(async file => [file.name, await readPicture(file)]));
+      if (generation !== localImageGeneration) return;
+      if (new Set(entries.map(([name]) => name)).size !== files.length) throw new Error("同名圖片請一次選一張。");
+      if (entries.some(([name, data]) => localImages.has(name) && localImages.get(name) !== data) &&
+          !confirm("已有同名圖片。要換成本次選擇的檔案嗎？")) return;
+      for (const [name, data] of entries) localImages.set(name, data);
+      feedback.textContent = "已選取 " + entries.length + " 張本機圖片。";
+      render();
+      showPictures();
+    } catch (error) {
+      feedback.textContent = error.message;
+    } finally {
+      get("choose-images").disabled = false;
+      get("publish-attach").disabled = false;
+      document.dispatchEvent(new Event("editor-images"));
+    }
+  });
+  get("open-media").addEventListener("click", () => {
+    render();
+    get("media-feedback").textContent = "";
+    showPictures();
+    get("media-dialog").showModal();
+  });
+  get("media-shortcut").addEventListener("click", () => get("open-media").click());
+  get("show-clean").addEventListener("click", () => {
+    render();
+    get("copy-status").textContent = "";
+    get("clean-dialog").showModal();
+  });
+  for (const tab of document.querySelectorAll(".view-tabs button")) {
+    tab.addEventListener("click", () => {
+      document.querySelector(".panes").dataset.pane = tab.dataset.pane;
+      for (const peer of tab.parentNode.children) peer.setAttribute("aria-pressed", String(peer === tab));
+    });
+  }
+  function closeTools(except) {
+    for (const menu of document.querySelectorAll(".tools[open]")) {
+      if (menu !== except) menu.open = false;
+    }
+  }
+  document.addEventListener("click", event => closeTools(event.target.closest("button[data-format]") ? null : event.target.closest(".tools")));
+  toolbar.addEventListener("change", event => {
+    if (event.target.matches("select")) closeTools();
+  });
+  preview.addEventListener("focus", () => closeTools());
+  function showNavigation(open) {
+    get("navigation").classList.toggle("open", open);
+    get("toggle-nav").setAttribute("aria-expanded", String(open));
+    get("nav-shade").hidden = !open;
+  }
+  get("toggle-nav").addEventListener("click", () => showNavigation(true));
+  get("navigation").addEventListener("click", event => {
+    if (event.target.closest("button")) showNavigation(false);
+  });
+  get("nav-shade").addEventListener("click", () => showNavigation(false));
+  get("focus-editor").addEventListener("click", () => get("title").focus());
+  get("edit-meta").addEventListener("click", () => get("settings").click());
+  get("manage-terms").addEventListener("click", () => get("open-libraries").click());
+  window.matchMedia("(max-width: 1080px)").addEventListener("change", () => showNavigation(false));
+  get("open-guide").addEventListener("click", () => get("guide-dialog").showModal());
+  get("open-backup").addEventListener("click", () => get("backup-dialog").showModal());
+  for (const id of ["export-library", "import-library", "export-design"]) {
+    get(id).addEventListener("click", () => get("backup-dialog").close());
+  }
+  function editorShortcut(event) {
+    if (event.key === "Escape") {
+      closeTools();
+      showNavigation(false);
+    }
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s" && !document.querySelector("dialog[open]")) {
+      event.preventDefault();
+      get("save-article").click();
+    }
+  }
+  document.addEventListener("keydown", editorShortcut);
+  preview.addEventListener("load", () => preview.contentDocument?.addEventListener("keydown", editorShortcut));
+  for (const mode of ["phone", "desktop"]) {
+    get(mode).addEventListener("click", () => {
+      const isPhone = mode === "phone";
+      get("preview").classList.toggle("phone", isPhone);
+      get("phone").setAttribute("aria-pressed", String(isPhone));
+      get("desktop").setAttribute("aria-pressed", String(!isPhone));
+    });
+  }
+  get("copy").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(get("clean").value);
+      get("copy-status").textContent = "已複製清理後的正文。";
+    } catch {
+      get("clean").focus();
+      get("clean").select();
+      get("copy-status").textContent = "正文已選取，請按 Ctrl+C 或 ⌘C 複製。";
+    }
+  });
+</script>
+<script>
+(() => {
+  const groups = { projects: "作品與專案", design: ArticleSections.design.title, journal: ArticleSections.journal.title, about: "關於我" };
+  const groupIds = Object.keys(groups);
+  const format = "personal-site-article-library";
+  const storageKey = "personal-site-article-library-v1";
+  const libDialog = get("article-library");
+  const manager = get("library-manager");
+  const libraryStatus = get("library-status");
+  const groupOptions = Object.entries(groups);
+  const newId = prefix => prefix + "-" + Array.from(crypto.getRandomValues(new Uint8Array(8)), byte => byte.toString(16).padStart(2, "0")).join("");
+  const normalized = text => text.trim().normalize("NFKC").toLocaleLowerCase();
+  const idPattern = /^[\w-]+$/;
+  const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  const unique = values => new Set(values).size === values.length;
+  const pinFields = ArticlePins.fields;
+  const defaultDesignDisplay = () => ({ cover: "", ...ArticlePins.flags() });
+
+  const emptyLibrary = () => ({
+    format, version: 1, activeId: "", items: [], tags: [],
+    timelineNodes: Object.fromEntries(groupIds.map(group => [group, []])),
+    projectHubs: [
+      { id: "hub-ash-of-fire-zero", slug: "ash-of-fire-zero", title: "灰燼之火：零", featuredArticleIds: [] },
+      { id: "hub-beast-farm", slug: "beast-farm", title: "歡迎來到～奇獸牧場", featuredArticleIds: [] },
+      { id: "hub-project-lazarus", slug: "project-lazarus", title: "拉撒路計畫", featuredArticleIds: [] },
+      { id: "hub-8am-still-morning", slug: "8am-still-morning", title: "8:00 AM – Still Morning", featuredArticleIds: [] },
+    ],
+  });
+
+  function checkedLibrary(data) {
+    function require(condition) {
+      if (!condition) throw new Error("備份格式或資料引用不正確。");
+    }
+    const entriesValid = (items, name) => Array.isArray(items)
+      && items.every(item => item && idPattern.test(item.id || "") && typeof item.id === "string" && typeof item[name] === "string" && item[name].trim())
+      && unique(items.map(item => item.id));
+
+    require(data?.format === format && data.version === 1 && typeof data.activeId === "string");
+    require(entriesValid(data.tags, "name") && data.tags.every(tag => groupIds.includes(tag.group)));
+    require(unique(data.tags.map(tag => tag.group + "/" + normalized(tag.name))));
+    for (const group of groupIds) {
+      const nodes = data.timelineNodes?.[group];
+      require(entriesValid(nodes, "name") && unique(nodes.map(node => normalized(node.name))));
+    }
+    require(entriesValid(data.projectHubs, "title") && data.projectHubs.every(project =>
+      typeof project.slug === "string" && slugPattern.test(project.slug) && Array.isArray(project.featuredArticleIds) && unique(project.featuredArticleIds),
+    ));
+    require(unique(data.projectHubs.map(project => project.slug)) && unique(data.projectHubs.map(project => normalized(project.title))));
+    require(entriesValid(data.items, "title") && data.items.every(item =>
+      groupIds.includes(item.group) && typeof item.slug === "string" && slugPattern.test(item.slug) &&
+      typeof item.source === "string" && typeof item.body === "string" && typeof item.savedAt === "string" &&
+      typeof item.featured === "boolean" &&
+      (item.designDisplay === undefined || (item.designDisplay && typeof item.designDisplay.cover === "string" &&
+        ["list","showcase"].every(field => typeof item.designDisplay[field] === "boolean") &&
+        (item.designDisplay.banner === undefined || typeof item.designDisplay.banner === "boolean"))) &&
+      (item.node === "" || data.timelineNodes[item.group].some(node => node.id === item.node)) &&
+      Array.isArray(item.tags) && unique(item.tags) && item.tags.every(id => data.tags.some(tag => tag.group === item.group && tag.id === id)) &&
+      Array.isArray(item.projectIds) && unique(item.projectIds) && item.projectIds.every(id => data.projectHubs.some(project => project.id === id)),
+    ));
+    require(unique(data.items.map(item => item.group + "/" + item.slug)));
+    require(!data.activeId || data.items.some(item => item.id === data.activeId));
+    require(data.projectHubs.every(project =>
+      project.featuredArticleIds.every(id => data.items.some(item => item.id === id && item.projectIds.includes(project.id))),
+    ));
+    // Run the legacy pin migration within its area. An old journal favourite
+    // had no placement settings, so keep it as a filter flag only.
+    const positions = new Map(Object.keys(ArticleSections).flatMap(group =>
+      ArticlePins.normalize(data.items.filter(i=>i.group===group).map(i=>({
+      id:i.id,pins:i.designDisplay ?? (group==="journal" ? ArticlePins.flags() : undefined),featured:i.featured,node:data.timelineNodes[group].find(t=>t.id===i.node)?.name,
+      cover:i.designDisplay?.cover||/<img\b[^>]*\ssrc=/i.test(i.body)
+    }))).map(i=>[i.id,ArticlePins.flags(i.pins)])));
+    const result = {
+      format, version: 1, activeId: data.activeId,
+      tags: data.tags.map(({ id, name, group }) => ({ id, name, group })),
+      timelineNodes: Object.fromEntries(groupIds.map(group => [group, data.timelineNodes[group].map(({ id, name }) => ({ id, name }))])),
+      projectHubs: data.projectHubs.map(({ id, slug, title, featuredArticleIds }) => ({ id, slug, title, featuredArticleIds })),
+      items: data.items.map(({ id, slug, group, title, source, body, savedAt, node, tags, featured, projectIds, designDisplay }) => ({
+        id, slug, group, title, source, body, savedAt, node, tags, featured, projectIds,
+        ...(isArticleSection(group) ? { designDisplay: {
+          ...positions.get(id),
+          cover: safeReference(designDisplay?.cover, true),
+        } } : {}),
+      })),
+    };
+    for(const item of result.items) {
+      const key=articleArea(item,result.projectHubs);
+      if(!key) continue;
+      const convert=url=>previousPicture(key,url);
+      item.source=mapPictureSources(item.source,convert);
+      item.body=mapPictureSources(item.body,convert);
+      if(item.designDisplay) item.designDisplay.cover=convert(item.designDisplay.cover);
+    }
+    return result;
+  }
+
+  let library = emptyLibrary();
+  let primaryName = "";
+  let workingFile = null;
+  let started = false;
+  let needsBackup = false;
+  let removed = null;
+  try {
+    get("legacy-cache").hidden = !localStorage.getItem(storageKey);
+  } catch { /* Optional, read-only recovery. File editing does not rely on local storage. */ }
+
+  const savedPictures = new Map();
+  let draft;
+  let checkpoint;
+  const filterTagIds = new Set();
+  const draftSignature = () => JSON.stringify([draft, get("title").value, sourceInput.value]);
+  const changed = () => draftSignature() !== checkpoint;
+  function updateWorkspace() {
+    if (!draft) return;
+    get("library-count").textContent = library.items.length;
+    const dirty = changed();
+    get("save-state").classList.toggle("dirty", dirty || needsBackup);
+    get("open-json").textContent = started ? "合併 JSON" : "開啟 JSON";
+    get("save-json").textContent = workingFile ? "存回 JSON" : "下載 JSON";
+    get("save-json").disabled = !started && !dirty;
+    get("save-json").title = workingFile ? "將本次文章庫寫回 "+primaryName : "下載完整文章庫，另存為 JSON";
+    const state=get("json-state");
+    state.textContent = started ? (primaryName || "本次文章庫") + " · "+library.items.length+" 篇" +
+      (needsBackup ? " · 尚未存入 JSON" : "") : "每次從空白開始，請選擇最新文章庫";
+    state.title=state.textContent;
+    state.classList.toggle("needs-save",needsBackup);
+    get("save-state").textContent = dirty ? "尚未儲存" :
+      (openedSite?.justLoaded ? "來自本機網站" : draft.id ? "已儲存到文章庫" : "新文章");
+    const labels = [
+
+      ...groupTags(draft.group).filter(tag => draft.tags.includes(tag.id)).map(tag => "#" + tag.name),
+      ...library.projectHubs.filter(hub => draft.projectIds.includes(hub.id)).map(hub => hub.title),
+    ].filter(Boolean);
+    get("edit-meta").textContent = labels.join(" · ") || "設定標籤與專案";
+    get("edit-meta").title = get("edit-meta").textContent;
+  }
+  document.addEventListener("editor-content", updateWorkspace);
+  document.addEventListener("change", updateWorkspace);
+  document.addEventListener("input", event => {
+    if (event.target.matches("#source, #title, #article-slug, #design-cover")) updateWorkspace();
+  });
+  let messageTimer;
+  const message = text => {
+    clearTimeout(messageTimer);
+    libraryStatus.textContent = text;
+    libraryStatus.hidden = !libraryStatus.textContent;
+    messageTimer = setTimeout(() => { libraryStatus.hidden = true; }, 4200);
+    updateWorkspace();
+  };
+
+  function persist(next) {
+    library = next;
+    started = true;
+    needsBackup = true;
+    removed = null;
+    get("remove-status").hidden=true;
+  }
+
+  function element(tag, text = "", props = {}) {
+    const node = Object.assign(document.createElement(tag), props);
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function options(id, choices, value) {
+    const select = get(id);
+    select.replaceChildren(...choices.map(([key, label]) => new Option(label, key)));
+    if (choices.some(([key]) => key === value)) select.value = value;
+  }
+
+  function checkList(id, choices, selected, change, empty) {
+    const host = get(id);
+    host.replaceChildren();
+    if (!choices.length) {
+      host.append(element("p", empty, { className: "hint" }));
+      return;
+    }
+    for (const [key, name] of choices) {
+      const input = element("input", "", { type: "checkbox", checked: selected.has(key) });
+      const label = element("label");
+      label.append(input, name);
+      input.addEventListener("change", () => change(key, input.checked));
+      host.append(label);
+    }
+  }
+
+  const groupTags = group => library.tags.filter(tag => tag.group === group);
+  const publishingTags = item => groupTags(item.group).map((tag,rank)=>({...tag,rank})).filter(tag=>item.tags.includes(tag.id));
+  const setMembership = (values, value, enabled) => enabled ? [...new Set([...values, value])] : values.filter(item => item !== value);
+
+  function showMetadata() {
+    options("article-group", groupOptions, draft.group);
+    const input = get("article-date");
+    input.value = draft.date;
+    const legacy = get("legacy-date");
+    legacy.hidden = !draft.date || !!input.value;
+    legacy.textContent = legacy.hidden ? "" : "原日期 " + draft.date;
+    get("clear-date").hidden = !draft.date;
+    const hub = library.projectHubs.find(h => draft.projectIds.includes(h.id));
+    const key = hub?.slug === "8am-still-morning" ? "8am" : hub?.title === "拉撒路計畫" ? "project-lazarus" : hub?.slug;
+    previewBase = isArticleSection(draft.group) ? draft.group :
+      ["8am","ash-of-fire-zero","project-lazarus"].includes(key) ? key+"/articles" : "";
+    get("article-slug").value = draft.slug;
+    get("article-featured").checked = draft.featured;
+    get("area-filter-tip").hidden = get("design-display-field").hidden = !isArticleSection(draft.group);
+    get("section-display-label").textContent = groups[draft.group] + "版面";
+    get("site-pin-overview").hidden=true;
+    const cover = draft.designDisplay.cover;
+    get("design-cover").value = standardImage.test(cover) ? "" : cover;
+    get("design-cover").placeholder = standardImage.test(cover) ? "沿用已內嵌的封面" : "圖片網址或路徑，留空採用首圖";
+    for (const field of pinFields) get("pin-" + field).checked = draft.designDisplay[field];
+    showPositions();
+    checkList("article-tags", groupTags(draft.group).map(tag => [tag.id, tag.name]), new Set(draft.tags),
+      (id, on) => { draft.tags = setMembership(draft.tags, id, on); }, "可在管理區新增此區標籤。");
+    checkList("article-projects", library.projectHubs.map(project => [project.id, project.title]), new Set(draft.projectIds),
+      (id, on) => {
+        draft.projectIds = setMembership(draft.projectIds, id, on);
+        if (!on) draft.projectFeatures = setMembership(draft.projectFeatures, id, false);
+        showProjectFeatures();
+      }, "可在管理區新增專案。");
+    showProjectFeatures();
+  }
+
+  function showProjectFeatures() {
+    const related = library.projectHubs.filter(project => draft.projectIds.includes(project.id));
+    get("project-featured-field").hidden = !related.length;
+    checkList("article-project-features", related.map(project => [project.id, project.title]), new Set(draft.projectFeatures),
+      (id, on) => { draft.projectFeatures = setMembership(draft.projectFeatures, id, on); }, "");
+  }
+
+  function loadArticle(article, example = false, keepImages = false) {
+    if (!keepImages) {
+      resetScroll = true;
+      localImageGeneration++;
+      localImages.clear();
+      for (const [name,data] of savedPictures.get(article?.id) || []) localImages.set(name,data);
+      openedSite = null;
+      siteImages.clear();
+      get("images").value = "";
+    }
+    draft = {
+      id: article?.id || "", slug: article?.slug || "", group: article?.group || "projects",
+      date: library.timelineNodes[article?.group || "projects"].find(n => n.id === article?.node)?.name || "", featured: article?.featured || false,
+      designDisplay: { ...defaultDesignDisplay(), ...article?.designDisplay }, replacePin:"",
+      tags: [...(article?.tags || [])], projectIds: [...(article?.projectIds || [])],
+      projectFeatures: article ? library.projectHubs.filter(project => project.featuredArticleIds.includes(article.id)).map(project => project.id) : [],
+    };
+    sourceInput.value = article?.source ?? (example ? sample : "");
+    get("title").value = article?.title || "";
+    deletedImage = null;
+    checkpoint = draftSignature();
+    showMetadata();
+    render();
+    message("");
+  }
+
+  function allowSwitch() {
+    return !changed() || window.confirm("這篇有尚未儲存的變更。捨棄這些變更並切換文章？");
+  }
+
+  function openWebsiteArticle(item, target, images, origin) {
+    if (!allowSwitch()) return false;
+    const group = isArticleSection(target.key) ? target.key : "projects";
+    const previous = library.items.find(article => article.group === group && article.slug === item.slug);
+    if (previous && previous.source !== item.body &&
+        !confirm("文章庫已有相同網址的「" + previous.title + "」。載入網站版後，按下儲存才會取代文章庫中的內容。要載入嗎？")) return false;
+    // Match existing scoped definitions so editing a site-only article keeps its labels.
+    function resolveName(list, name, type) {
+      const match = list.find(entry => (type !== "tag" || entry.group === group) && normalized(entry.name) === normalized(name));
+      if (match) return match.id;
+      const id = newId(type);
+      list.push(type === "tag" ? { name, id, group } : { name, id });
+      return id;
+    }
+    const article = {
+      id: previous?.id || "", slug: item.slug, title: item.title, source: item.body, group,
+      node: item.node ? resolveName(library.timelineNodes[group], item.node, "node") : "",
+      tags: [...new Set(item.tags.map(name => resolveName(library.tags, name, "tag")))],
+      featured: previous?.featured || false, projectIds: [...(previous?.projectIds || [])],
+    };
+    let hub;
+    if (group === "projects") {
+      const slug = target.librarySlug || target.key;
+      hub = library.projectHubs.find(project => project.slug === slug || normalized(project.title) === normalized(target.title));
+      if (!hub) {
+        hub = { id: newId("hub"), title: target.title, slug, featuredArticleIds: [] };
+        library.projectHubs.push(hub);
+      }
+      article.projectIds = setMembership(article.projectIds, hub.id, true);
+    } else {
+      article.featured = item.featured;
+      article.designDisplay = { cover: item.cover || "", ...ArticlePins.flags(item.pins) };
+    }
+    loadArticle(article);
+    openedSite = origin;
+    siteImages = images;
+    if (hub) draft.projectFeatures = setMembership(draft.projectFeatures, hub.id, item.featured);
+    checkpoint = draftSignature();
+    openedSite.justLoaded = true;
+    showMetadata();
+    render();
+    message("已從網站載入文章。編輯完成後可上架到原位置。");
+    return true;
+  }
+
+  function cleanSource(source) {
+    const tokens = bbcodeTokens(source);
+    const { output, inferredTitle } = cleanup(sourceMarkup(source, tokens));
+    return { body: output.innerHTML.trim(), inferredTitle };
+  }
+
+  function saveArticle() {
+    const source = sourceInput.value;
+    const { body, inferredTitle } = cleanSource(source);
+    const title = get("title").value.trim() || inferredTitle;
+    if (!title) {
+      message("請輸入文章標題。");
+      get("title").focus();
+      return;
+    }
+    const id = draft.id || newId("article");
+    const slug = draft.slug.trim() || id;
+    if (!slugPattern.test(slug) || library.items.some(item => item.id !== id && item.group === draft.group && item.slug === slug)) {
+      message("請填入此區未使用的網址短名，使用小寫英文字母、數字或連字號。");
+      get("article-metadata").showModal();
+      get("article-slug").setCustomValidity("請使用未重複的小寫英文、數字或連字號。");
+      get("article-slug").reportValidity();
+      get("article-slug").setCustomValidity("");
+      get("article-slug").focus();
+      return;
+    }
+    const next = structuredClone(library);
+    const { group, tags, featured, projectIds, projectFeatures, date } = draft;
+    if (!get("article-date").reportValidity()) return;
+    const nodes = next.timelineNodes[group];
+    let node = "";
+    if (date) {
+      node = nodes.find(n => n.name === date)?.id || newId("node");
+      if (!nodes.some(n => n.id === node)) nodes.push({id:node,name:date});
+    }
+    const entry = { id, group, node, tags: [...tags], featured, projectIds: [...projectIds], slug, title, source, body, savedAt: new Date().toISOString() };
+    if (isArticleSection(group)) {
+      const cover = safeReference(draft.designDisplay.cover, true);
+      if (draft.designDisplay.cover.trim() && !cover) {
+        message("預覽圖片請使用有效的圖片網址或相對路徑。");
+        get("article-metadata").showModal();
+        get("design-cover").focus();
+        return;
+      }
+      entry.designDisplay = { ...draft.designDisplay, cover };
+      const displaced=next.items.find(other=>other.group===group&&other.id===draft.replacePin&&other.id!==id);
+      if(displaced && entry.designDisplay.showcase)displaced.designDisplay.showcase=false;
+      const others=next.items.filter(other=>other.id!==id&&other.group===group&&other.designDisplay?.showcase);
+      if(entry.designDisplay.showcase && others.length>=ArticlePins.limit){
+        showPositions();
+        if(!get("article-metadata").open)get("article-metadata").showModal();
+        get("pin-advice").textContent="精選置頂已滿。請先選擇替換文章或取消本篇置頂。";
+        get("pin-replace").focus();
+        return;
+      }
+    }
+    const index = next.items.findIndex(item => item.id === id);
+    if (index < 0) next.items.push(entry);
+    else next.items[index] = entry;
+    for (const project of next.projectHubs) {
+      project.featuredArticleIds = setMembership(project.featuredArticleIds, id, projectFeatures.includes(project.id));
+    }
+    next.activeId = id;
+    persist(next);
+    savedPictures.set(id,new Map(localImages));
+    if (openedSite) openedSite.justLoaded = false;
+    loadArticle(entry, false, true);
+    message(localImages.size
+      ? "文章已儲存。選取的本機圖片暫存在這個分頁，上架時會將用到的圖片存入 articles/assets/。"
+      : "已存到本次文章庫。關閉前請儲存 JSON。");
+    return entry;
+  }
+
+  function articleList() {
+    const group = get("filter-group").value;
+    const project = get("filter-project").value;
+    const node = get("filter-node").value;
+    const mode = get("filter-featured").value;
+    const query = normalized(get("filter-query").value);
+    const hubsByArticle = new Map();
+    for (const hub of library.projectHubs) {
+      for (const id of hub.featuredArticleIds) {
+        const hubs = hubsByArticle.get(id) || [];
+        hubs.push(hub);
+        hubsByArticle.set(id, hubs);
+      }
+    }
+    const rows = library.items.filter(item => {
+      const featuredHubs = hubsByArticle.get(item.id) || [];
+      const inFeaturedProject = featuredHubs.some(hub => !project || hub.id === project);
+      return (!group || item.group === group)
+        && (!project || item.projectIds.includes(project))
+        && (!node || (node === "*" ? !item.node : item.group + ":" + item.node === node))
+        && [...filterTagIds].every(tag => item.tags.includes(tag))
+        && (!query || normalized(item.title + " " + item.slug).includes(query))
+        && (mode === "all"
+          || (mode === "area" && item.featured)
+          || (mode === "project" && inFeaturedProject)
+          || (mode === "any" && (item.featured || inFeaturedProject))
+          || (mode === "none" && !item.featured && !inFeaturedProject));
+    }).sort((a, b) => b.savedAt.localeCompare(a.savedAt) || a.title.localeCompare(b.title, "zh-Hant"));
+    get("article-count").textContent = rows.length + " 篇文章";
+    const host = get("article-list");
+    host.replaceChildren();
+    if (!rows.length) {
+      host.append(element("p", library.items.length ? "沒有符合篩選的文章。" : "儲存文章後，就能在這裡搜尋和編輯。", { className: "hint" }));
+      return;
+    }
+    for (const item of rows) {
+      const row = element("div", "", { className: "library-row" });
+      const nodeName = library.timelineNodes[item.group].find(itemNode => itemNode.id === item.node)?.name || "未指定日期";
+      const labels = [
+        groups[item.group], nodeName, "儲存於 "+dateLabel(item.savedAt), ...library.tags.filter(tag => item.tags.includes(tag.id)).map(tag => tag.name),
+        ...(item.featured ? ["區域精選"] : []), ...(hubsByArticle.get(item.id) || []).map(hub => hub.title + "精選"),
+      ];
+      const summary = element("div");
+      summary.append(element("strong", item.title), element("small", labels.join(" · "), { className: "hint" }));
+      const open = element("button", "編輯", { type: "button" });
+      open.setAttribute("aria-label", "編輯 " + item.title);
+      open.addEventListener("click", () => {
+        if (!allowSwitch()) return;
+        libDialog.close();
+        loadArticle(item);
+        get("title").focus();
+      });
+      const remove = element("button","刪除",{type:"button",className:"remove-article"});
+      remove.setAttribute("aria-label","刪除 "+item.title);
+      remove.addEventListener("click",()=>removeArticle(item));
+      const controls = element("div","",{className:"row-actions"});
+      controls.append(open,remove);
+      row.append(summary, controls);
+      host.append(row);
+    }
+  }
+
+  function removeArticle(item) {
+    const current=draft.id===item.id;
+    const warning=current && changed() ? "這篇尚未儲存的修改也會捨棄。\n" : "";
+    if (!confirm("從文章庫刪除「"+item.title+"」？\n"+warning+"不會刪除網站文章、圖片或其他備份。")) return;
+    const previous={data:library, pictures:savedPictures.get(item.id), current, id:item.id};
+    const next=structuredClone(library);
+    next.items=next.items.filter(r=>r.id!==item.id);
+    for(const hub of next.projectHubs) hub.featuredArticleIds=hub.featuredArticleIds.filter(id=>id!==item.id);
+    if(next.activeId===item.id) next.activeId="";
+    savedPictures.delete(item.id);
+    persist(next);
+    removed=previous;
+    if(current)loadArticle(null);
+    else {showPositions();updateWorkspace();}
+    get("removed-name").textContent="已刪除「"+item.title+"」";
+    get("remove-status").hidden=false;
+    showFilters();
+    get("undo-remove").focus();
+  }
+  get("undo-remove").addEventListener("click",()=>{
+    if(!removed)return;
+    const {data,pictures,id,current}=removed;
+    persist(data);
+    if(pictures)savedPictures.set(id,pictures);
+    if(current&&!draft.id&&!changed()&&!sourceInput.value)loadArticle(data.items.find(r=>r.id===id));
+    else {showPositions();updateWorkspace();}
+    showFilters();
+  });
+
+  function showFilters() {
+    const group = get("filter-group").value;
+    const nodes = (group ? [group] : groupIds).flatMap(id => library.timelineNodes[id].filter(node => library.items.some(item=>item.group===id && item.node===node.id)).sort((a,b) => b.name.localeCompare(a.name)).map(node => [id + ":" + node.id, group ? node.name : groups[id] + " · " + node.name]));
+    options("filter-node", [["", "全部日期"], ["*", "未指定日期"], ...nodes], get("filter-node").value);
+    options("filter-project", [["", "全部專案"], ...library.projectHubs.map(project => [project.id, project.title])], get("filter-project").value);
+    checkList("filter-tags", groupTags(group).map(tag => [tag.id, tag.name]), filterTagIds, (id, on) => {
+      if (on) filterTagIds.add(id);
+      else filterTagIds.delete(id);
+      articleList();
+    }, group ? "此區尚無標籤。" : "先選區域，再選要篩選的標籤。");
+    articleList();
+  }
+
+  function entries(data, kind, group) {
+    if (kind === "tags") return data.tags;
+    if (kind === "nodes") return data.timelineNodes[group];
+    return data.projectHubs;
+  }
+
+  const collections = [
+    { kind: "tags", title: "標籤庫", singular: "標籤" },
+
+    { kind: "projects", title: "專案庫", singular: "專案" },
+  ];
+  const visibleEntries = (data, kind, group) => kind === "tags" ? entries(data, kind, group).filter(item => item.group === group) : entries(data, kind, group);
+  const labelOf = item => item.name ?? item.title;
+
+  function referenced(kind, group, id) {
+    return [...library.items, draft].some(item => (
+      kind === "tags" ? item.tags.includes(id) :
+      kind === "projects" ? item.projectIds.includes(id) :
+      item.group === group && item.node === id
+    ));
+  }
+
+  function showManager() {
+    const group = get("manage-group").value;
+    const host = get("library-collections");
+    host.replaceChildren();
+    for (const { kind, title, singular } of collections) {
+      const section = element("section", "", { className: "library-section" });
+      section.append(element("h2", title));
+      const form = element("form", "", { className: "controls" });
+      const input = element("input", "", { type: "text", required: true, maxLength: 100, placeholder: "新增" + singular, className: "library-input" });
+      input.setAttribute("aria-label", "新增" + singular + "名稱");
+      form.append(input, element("button", "新增" + singular, { type: "submit" }));
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        changeCollection(kind, group, "add", "", input.value);
+      });
+      section.append(form);
+      if (kind==="tags") section.append(element("p","拖曳左側把手調整順序。儲存 JSON 後，換電腦也能沿用。",{className:"hint"}));
+      const items = visibleEntries(library, kind, group);
+      for (const item of items) {
+        const row = element("div", "", { className: "library-manager-row" });
+        const name = element("input", "", { type: "text", value: labelOf(item), maxLength: 100, className: "library-input" });
+        name.setAttribute("aria-label", labelOf(item) + "名稱");
+        const action = (text, type, disabled = false) => {
+          const button = element("button", text, { type: "button", disabled });
+          button.setAttribute("aria-label", text + " " + labelOf(item));
+          button.addEventListener("click", () => changeCollection(kind, group, type, item.id, name.value));
+          return button;
+        };
+        if (kind==="tags") {
+          row.classList.add("tag-row");
+          const grip=element("span","",{className:"tag-grip",tabIndex:0,title:"拖曳排序，也可用上下方向鍵"});
+          grip.setAttribute("role","slider");
+          grip.setAttribute("aria-label","調整順序 "+item.name);
+          grip.setAttribute("aria-orientation","vertical");
+          row.append(grip);
+        }
+        row.append(name, action("改名", "rename"));
+        row.append(action("刪除", "remove", referenced(kind, group, item.id)));
+        section.append(row);
+      }
+      host.append(section);
+      if (kind==="tags") ArticleLibrary.sortTags(section,manager,(from,to)=>{
+        const next=structuredClone(library);
+        const ordered=visibleEntries(next,"tags",group);
+        const [moved]=ordered.splice(from,1);
+        ordered.splice(to,0,moved);
+        let index=0;
+        next.tags=next.tags.map(tag=>tag.group===group?ordered[index++]:tag);
+        persist(next);
+        showMetadata();
+        updateWorkspace();
+        get("library-manager-status").textContent="「"+moved.name+"」已移至第 "+(to+1)+" 個位置。";
+      });
+    }
+  }
+
+  function changeCollection(kind, group, action, id, input) {
+    const next = structuredClone(library);
+    const list = entries(next, kind, group);
+    const index = list.findIndex(item => item.id === id);
+    const name = input.trim();
+    const feedback = get("library-manager-status");
+    if (["add", "rename"].includes(action)) {
+      const duplicate = visibleEntries(next, kind, group).some(item => item.id !== id && normalized(labelOf(item)) === normalized(name));
+      if (!name || duplicate) {
+        feedback.textContent = "請輸入此清單未使用的名稱。";
+        return;
+      }
+    }
+    if (action === "add") {
+      const freshId = newId(kind === "tags" ? "tag" : kind === "nodes" ? "node" : "hub");
+      list.push(kind === "projects" ? { id: freshId, slug: freshId, title: name, featuredArticleIds: [] } :
+        kind === "tags" ? { id: freshId, group, name } : { id: freshId, name });
+    } else if (action === "rename") {
+      list[index][kind === "projects" ? "title" : "name"] = name;
+    } else if (action === "remove") {
+      if (referenced(kind, group, id)) return;
+      list.splice(index, 1);
+      filterTagIds.delete(id);
+    } else return;
+    persist(next);
+    showMetadata();
+    showManager();
+    updateWorkspace();
+    feedback.textContent = "已更新本次文章庫，請記得儲存 JSON。";
+  }
+
+  // Match existing definitions by ID or scoped name and keep the IDs already used in this library.
+  function useOfflineImages(next, incoming, mapping, approved=false) {
+    if (!mapping || typeof mapping !== "object" || Array.isArray(mapping)) return 0;
+    const replacements = [];
+    for (const item of next.items) {
+      if (!incoming.items.some(other => other.group === item.group && other.slug === item.slug && other.id === item.id)) continue;
+      const replaceURL = url => {
+        const filename = mapping[url];
+        if (!/^https:\/\//i.test(url) || typeof filename !== "string" || !/^[0-9a-f]{20}\.(png|jpg|gif|avif|webp)$/.test(filename)) return url;
+        const key=articleArea(item,next.projectHubs);
+        if(!key) return url;
+        if(approved) return articlePicturePath(key,previousImages[filename]?.startsWith(key+"/") ? previousImages[filename].split("/")[1] : filename);
+        const migrated=previousPicture(key,"../shared/article-images/"+filename);
+        return migrated.startsWith("../") ? url : migrated;
+      };
+      const source = item.source.replace(/(\[img(?:=|\])|<img\b[^>]*?\bsrc\s*=\s*["'])(https:\/\/[^"'\[\]\s<>]+)/gi,
+        (_,prefix,url) => prefix + replaceURL(url));
+      const cover = replaceURL(item.designDisplay?.cover || "");
+      if (item.source !== source || cover !== (item.designDisplay?.cover || "")) replacements.push({item,source,cover});
+    }
+    if (!replacements.length || !approved && !confirm("找到 " + replacements.length + " 篇已存在的文章可使用離線圖片。已完成本機圖片整理嗎？按確定只替換相符的圖片網址，保留目前文字與設定。取消可保留原網址。")) return 0;
+    for (const {item,source,cover} of replacements) {
+      item.source = source;
+      item.body = cleanSource(source).body;
+      if (item.designDisplay) item.designDisplay.cover = cover;
+    }
+    return replacements.length;
+  }
+  // Open a working JSON explicitly. Imports are additive and never redirect the Save button.
+  const mergeDialog = get("merge-dialog");
+  let busy = false;
+  const jsonText = () => JSON.stringify({...library, items:library.items.map(item=>({...item,body:cleanSource(item.source).body}))},null,2)+"\n";
+  function dateLabel(value) {
+    const date = new Date(value);
+    return Number.isNaN(date.valueOf()) ? "時間不詳" : date.toLocaleString("zh-TW",{hour12:false});
+  }
+
+  function chooseVersions(plan, fileName) {
+    const box = get("merge-items");
+    box.replaceChildren();
+    get("merge-note").textContent = fileName+" · 新增 "+plan.added+" 篇，"+plan.conflicts.length+" 篇需核對。未選擇替換的文章會保留目前版本。";
+    const preview = (name, item, featured) => {
+      const panel=element("div","",{className:"version-preview"});
+      const group = item.group;
+      const labels = [
+        groups[group], item.slug,
+        plan.base.timelineNodes[group].find(n=>n.id===item.node)?.name || "無日期",
+        ...plan.base.tags.filter(t=>item.tags.includes(t.id)).map(t=>"#"+t.name),
+        ...plan.base.projectHubs.filter(h=>item.projectIds.includes(h.id)).map(h=>h.title+(featured.includes(h.id)?"（專案精選）":"")),
+        item.featured?"區域精選":"",item.designDisplay?.showcase?"精選置頂":"",
+        item.designDisplay?.list?"列表置頂":"",item.designDisplay?.banner?"橫幅置頂":""
+      ].filter(Boolean);
+      panel.append(element("strong",name),element("small",dateLabel(item.savedAt)),
+        element("p",item.title),element("small",labels.join(" · ")));
+      const details=element("details");
+      const cover=item.designDisplay?.cover;
+      details.append(element("summary","查看原始碼 · "+item.source.length+" 字"),
+        element("pre",(cover?"封面 "+(cover.startsWith("data:")?"內嵌圖片":cover)+"\n\n":"")+item.source));
+      panel.append(details);
+      return panel;
+    };
+    for (const row of plan.conflicts) {
+      const card=element("section","",{className:"merge-item"});
+      const pair=element("div","",{className:"version-pair"});
+      const oldFeatures=library.projectHubs.filter(h=>h.featuredArticleIds.includes(row.old.id)).map(h=>h.id);
+      pair.append(preview("目前版本",row.old,oldFeatures),preview("匯入版本",row.item,row.features));
+      card.append(pair);
+      if(row.blocked) {
+        card.append(element("p","編號和網址對應到多篇文章，已保留目前版本。請先核對網址短名與文章編號。",{className:"form-error"}));
+      } else {
+        const choice=element("input","",{type:"checkbox"});
+        choice.addEventListener("change",()=>{row.replace=choice.checked;});
+        const label=element("label","",{className:"option"});
+        label.append(choice, "用匯入版本覆蓋這篇文章");
+        card.append(label);
+      }
+      box.append(card);
+    }
+    return new Promise(resolve=>{
+      mergeDialog.returnValue="";
+      mergeDialog.addEventListener("close",()=>{
+        box.replaceChildren();
+        resolve(mergeDialog.returnValue==="merge");
+      },{once:true});
+      mergeDialog.showModal();
+      mergeDialog.scrollTop=0;
+    });
+  }
+
+  async function importText(text, name, handle=null, recovery=false) {
+    if(changed()) throw Error("請先將編輯中的文章儲存到文章庫，再匯入。");
+    const raw=JSON.parse(text.replace(/^\uFEFF/,""));
+    const incoming=checkedLibrary(raw);
+    const first=!started && !library.items.length && !needsBackup;
+    // A fresh session adopts the file's original IDs, hub definitions and tag ordering.
+    const original=first ? {...emptyLibrary(),projectHubs:[]} : library;
+    const plan=ArticleLibrary.plan(original,incoming,normalized,newId);
+    if (plan.conflicts.length && !await chooseVersions(plan,name)) {
+      message("已取消匯入，文章庫未變更。");
+      return;
+    }
+    const {next,accepted,replaced,activeId}=plan.apply();
+    for(const entry of accepted) entry.body=cleanSource(entry.source).body;
+    const linked=useOfflineImages(next,{items:accepted},raw.offlineImages);
+    if (first || !draft.id && !sourceInput.value) next.activeId=activeId || accepted[0]?.id || next.activeId;
+    const validated=checkedLibrary(next);
+    const modified=JSON.stringify(validated)!==JSON.stringify(library);
+    if(first) {
+      primaryName=name;
+      workingFile=handle ? {handle, text} : null;
+    }
+    if (modified || first) {
+      persist(validated);
+      if(first && !recovery && !linked && !incoming.items.some((r,i)=>r.body!==validated.items[i].body)) needsBackup=false;
+    }
+    for(const id of replaced) savedPictures.delete(id);
+    if (draft.id && replaced.has(draft.id)) loadArticle(library.items.find(r=>r.id===draft.id));
+    else if (!draft.id && !sourceInput.value) loadArticle(library.items.find(r=>r.id===next.activeId));
+    else showMetadata();
+    const kept=incoming.items.length-accepted.length;
+    message("已新增 "+plan.added+" 篇，覆蓋 "+replaced.size+" 篇，保留 "+kept+" 篇。"+
+      (linked?"已更新 "+linked+" 篇圖片路徑。":"")+(needsBackup?"請儲存新版 JSON。":""));
+  }
+
+  async function task(fn) {
+    if(busy)return;
+    busy=true;
+    const studio=get("studio");
+    studio.inert=get("navigation").inert=true;
+    try { await fn(); }
+    catch (error) {
+      if (error.name!=="AbortError") message(error instanceof SyntaxError ? "無法讀取 JSON，原文章庫未變更。" :
+        error.name==="NotAllowedError" ? "沒有檔案存取權限，請改用「備份與匯出」。" : error.message);
+    } finally {
+      busy=false;
+      studio.inert=get("navigation").inert=false;
+      updateWorkspace();
+    }
+  }
+
+  function openJSON() {
+    if(changed()){message("請先將編輯中的文章儲存到文章庫，再匯入。");return;}
+    if (started || !window.showOpenFilePicker) return get("library-file").click();
+    task(async()=>{
+      const [handle]=await window.showOpenFilePicker({multiple:false,types:[{description:"文章庫 JSON",accept:{"application/json":[".json"]}}]});
+      const file=await handle.getFile();
+      await importText(await file.text(),file.name,handle);
+    });
+  }
+  get("open-json").addEventListener("click",openJSON);
+  get("import-library").addEventListener("click",()=>get("library-file").click());
+  get("library-file").addEventListener("change",event=>{
+    const file=event.currentTarget.files[0];
+    event.currentTarget.value="";
+    if(file)task(async()=>importText(await file.text(),file.name));
+  });
+  get("recover-library").addEventListener("click",()=>{
+    get("backup-dialog").close();
+    task(()=>importText(localStorage.getItem(storageKey) || "","舊版瀏覽器文章庫",null,true));
+  });
+  get("save-json").addEventListener("click",()=>{
+    if (changed() && !saveArticle()) return;
+    if (!workingFile) {exportLibrary();return;}
+    task(async()=>{
+      const data=jsonText();
+      const file=workingFile;
+      if (file.handle.requestPermission && await file.handle.requestPermission({mode:"readwrite"})!=="granted")
+        throw Error("未取得寫入權限，請到「備份與匯出」下載新版 JSON。");
+      await ArticleLibrary.write(file.handle,file.text,data);
+      file.text=data;
+      needsBackup=false;
+      message("已儲存並核對 "+primaryName+"。換電腦前請確認檔案已完成同步。");
+    });
+  });
+
+
+  document.addEventListener("export-selection",event => {
+    const ids = new Set(event.detail);
+    const items = library.items.filter(item => ids.has(item.id)).map(item=>({...item,body:cleanSource(item.source).body}));
+    if (!items.length) return;
+    const tags = library.tags.filter(tag=>items.some(item=>item.tags.includes(tag.id)));
+    const timelineNodes = Object.fromEntries(groupIds.map(group=>[group,library.timelineNodes[group].filter(n=>items.some(i=>i.group===group && i.node===n.id))]));
+    const projectHubs = library.projectHubs.filter(h=>items.some(i=>i.projectIds.includes(h.id)))
+      .map(h=>({...h,featuredArticleIds:h.featuredArticleIds.filter(id=>ids.has(id))}));
+    const data=checkedLibrary({format,version:1,activeId:items[0].id,items,tags,timelineNodes,projectHubs});
+    downloadFile("個人網站-所選文章.json",JSON.stringify(data,null,2)+"\n","application/json");
+  });
+  // Retry only explicitly selected image hosts. Do not fetch arbitrary URLs from pasted markup.
+  const retryButton = get("retry-images");
+  const remoteImages = items => {
+    const urls = new Set();
+    const template = document.createElement("template");
+    for (const entry of items) {
+      if (!articleArea(entry,library.projectHubs)) continue;
+      template.innerHTML = cleanSource(entry.source).body;
+      for (const url of [...template.content.querySelectorAll("img[src]")].map(i=>i.getAttribute("src")).concat(entry.designDisplay?.cover || "")) {
+        if (/^https:\/\/(?:i\.ytimg\.com|i\.imgur\.com|duk\.tw|upload\.wikimedia\.org|img\.itch\.zone|cdn\.(?:akamai|cloudflare)\.steamstatic\.com)\/[\w.\/=-]+\.(?:png|jpe?g|gif|webp|avif)$/i.test(url)) urls.add(url);
+      }
+    }
+    return [...urls];
+  };
+  get("open-backup").addEventListener("click",()=>{
+    const count=remoteImages(library.items).length;
+    get("retry-row").hidden=!count;retryButton.hidden=false;
+    retryButton.textContent="下載剩餘網路圖片（"+count+"）";
+    get("retry-note").textContent="選擇網站根資料夾。只在圖片下載成功後更新文章庫路徑，網站文章需另行上架。";
+  });
+  retryButton.addEventListener("click",async()=>{
+    const note=get("retry-note");
+    if (changed()) {note.textContent="請先儲存目前的編輯。";return;}
+    if (!window.showDirectoryPicker) {note.textContent="請使用桌面版 Chrome 或 Edge。";return;}
+    const idle=[...get("backup-dialog").querySelectorAll("button:not(:disabled)")];
+    const urls=remoteImages(library.items);
+    const prevent=event=>event.preventDefault();
+    const success=Object.create(null);
+    const failed=[];
+    try {
+      const root=await window.showDirectoryPicker({mode:"readwrite",id:"personal-site-publisher"});
+      await root.getFileHandle("home.html");
+      await root.getFileHandle("article-preview.html");
+      const hosts=[...new Set(urls.map(url=>new URL(url).hostname))];
+      if (!confirm("下載 "+urls.length+" 張圖片到 "+root.name+" 各區的 articles/assets/，並替換文章庫內對應的圖片網址？\n來源網站 "+hosts.join("、"))) return;
+      idle.forEach(el=>el.disabled=true);
+      get("backup-dialog").addEventListener("cancel",prevent);
+      const owners=new Map();
+      for (const item of library.items) for (const url of remoteImages([item])) {
+        if (!owners.has(url)) owners.set(url,new Set());
+        owners.get(url).add(articleArea(item,library.projectHubs));
+      }
+      for (const [i,url] of urls.entries()) {
+        note.textContent="正在下載 "+(i+1)+" / "+urls.length+" …";
+        try {
+          const response=await fetch(url,{credentials:"omit",redirect:"error",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(45000)});
+          if (!response.ok || !/^image\/(png|jpeg|gif|webp|avif)$/.test(response.headers.get("content-type")) || Number(response.headers.get("content-length"))>35000000) throw Error();
+          const blob=await response.blob();
+          if (!blob.size || blob.size>35000000) throw Error();
+          const picture=await createImageBitmap(blob);
+          picture.close();
+          const digest=await pictureHash(blob);
+          const name=digest.slice(0,20)+"."+blob.type.split("/")[1].replace("jpeg","jpg");
+          for (const key of owners.get(url)) await savePictureFile(root,await localPicture(key,blob));
+          success[url]=name;
+        } catch {failed.push(url);}
+      }
+      const next=structuredClone(library);
+      const linked=useOfflineImages(next,library,success,true);
+      if (linked) {
+        persist(next);
+        if (draft.id) loadArticle(library.items.find(item=>item.id===draft.id),false,true);
+      }
+      note.textContent="已儲存 "+Object.keys(success).length+" 張。"+(failed.length ? "連線或跨站讀取受限，保留原網址 "+failed.join("、"):"請重新下載文章庫備份。");
+      retryButton.textContent="下載剩餘網路圖片（"+failed.length+"）";
+      retryButton.hidden=!failed.length;
+    } catch(e) {
+      if (e.name!=="AbortError") note.textContent="請確認所選資料夾包含 home.html 與 article-preview.html，並允許寫入。";
+    } finally {
+      get("backup-dialog").removeEventListener("cancel",prevent);
+      idle.forEach(el=>el.disabled=false);
+    }
+  });
+  function exportLibrary() {
+    if (changed() && !saveArticle()) return;
+    downloadFile("個人網站-文章備份.json", jsonText(), "application/json");
+    needsBackup = false;
+    message("已請瀏覽器下載完整文章庫，請確認檔案已保存。");
+  }
+
+  function downloadFile(name, contents, type) {
+    const blob = new Blob([contents], { type });
+    const url = URL.createObjectURL(blob);
+    const link = element("a", "", { href: url, download: name });
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  const exportDialog = get("design-export-dialog");
+  const selectedDesign = new Set();
+  const exportSection = get("export-section");
+  for (const entry of Object.values(ArticleSections)) exportSection.add(new Option(entry.title,entry.key));
+  function showExportItems() {
+    const group = exportSection.value;
+    get("export-section-path").textContent = group+"/articles/articles-data.js";
+    selectedDesign.clear();
+    get("download-design").disabled = true;
+    checkList("design-export-items", library.items.filter(item => item.group === group).map(item => [item.id, item.title]), selectedDesign,
+      (id, on) => {
+        if (on) selectedDesign.add(id);
+        else selectedDesign.delete(id);
+        get("download-design").disabled = !selectedDesign.size;
+      }, "目前沒有已儲存的「"+groups[group]+"」文章。");
+  }
+  exportSection.addEventListener("change",showExportItems);
+  get("export-design").addEventListener("click", () => {
+    exportSection.value=isArticleSection(draft.group) ? draft.group : "design";
+    showExportItems();
+    exportDialog.showModal();
+  });
+  get("download-design").addEventListener("click", () => {
+    const group = exportSection.value;
+    const nodes = library.timelineNodes[group];
+    const rank = new Map(nodes.map((node, index) => [node.id, index]));
+    const selected = library.items.filter(item => item.group === group && selectedDesign.has(item.id));
+    selected.sort((a, b) => (rank.get(a.node) ?? nodes.length) - (rank.get(b.node) ?? nodes.length));
+    const articles = selected.map(item => {
+      const { body } = cleanSource(item.source);
+      const content = document.createElement("template");
+      content.innerHTML = body;
+      const search = [...content.content.childNodes].map(part => part.textContent).join(" ").replace(/\s+/g, " ").trim();
+      const summary = search.length <= 110 ? search : search.slice(0, 109) + "…";
+      const { cover, ...pins } = item.designDisplay;
+      return { slug: item.slug, title: item.title, node: nodes.find(node => node.id === item.node)?.name || "",
+        tags: publishingTags(item).map(tag => tag.name), tagRanks: publishingTags(item).map(tag=>tag.rank),
+        featured: item.featured, pins, cover: cover || content.content.querySelector("img[src]")?.getAttribute("src") || "",
+        summary, search, body };
+    });
+    try { ArticlePins.validate(articles); }
+    catch(error) { window.alert(error.message); return; }
+    downloadFile("articles-data.js", "window." + ArticleSections[group].dataName + " = " + JSON.stringify(articles, null, 2) + ";\n", "text/javascript");
+    exportDialog.close();
+    message("已匯出 " + articles.length + " 篇「" + groups[group] + "」文章的網頁資料。");
+  });
+
+  get("article-group").addEventListener("change", event => {
+    draft.group = event.target.value;
+
+    draft.tags = [];
+    draft.featured = false;
+    draft.replacePin="";
+    draft.designDisplay = defaultDesignDisplay();
+    showMetadata();
+    message("已切換區域，請選擇此區的標籤及精選設定。");
+  });
+  function setDate(value) {
+    draft.date = value;
+    get("legacy-date").hidden = true;
+    get("clear-date").hidden = !value;
+    updateWorkspace();
+  }
+  get("article-date").addEventListener("input", event => {
+    if (!event.target.validity.badInput) setDate(event.target.value);
+  });
+  get("clear-date").addEventListener("click", () => {get("article-date").value = ""; setDate("");});
+  get("article-slug").addEventListener("input", event => { draft.slug = event.target.value; });
+  get("article-featured").addEventListener("change", event => { draft.featured = event.target.checked; });
+  get("design-cover").addEventListener("input", event => {
+    draft.designDisplay.cover = event.target.value;
+    showPositions();
+    event.target.placeholder = "圖片網址或路徑，留空採用首圖";
+  });
+  get("settings").addEventListener("click", () => {
+    get("site-pin-overview").hidden=true;
+    showPositions();
+    get("article-metadata").showModal();
+  });
+  function placementRows() {
+    const others=library.items.filter(item=>item.group===draft.group && item.id!==draft.id);
+    return others.map(item=>({
+      id:item.id, slug:item.slug, title:item.title,
+      pins:item.designDisplay, cover:item.designDisplay?.cover || /<img\b[^>]*\ssrc=/i.test(item.body)
+    }));
+  }
+  function showPositions() {
+    if(!isArticleSection(draft.group))return;
+    const rows=placementRows();
+    const swap=get("pin-replace");
+    const {cards}=ArticlePins.counts(rows);
+    const input=get("pin-showcase");
+    const full=cards.length>=ArticlePins.limit;
+    const replacing=cards.find(r=>r.id===draft.replacePin);
+    if(!replacing)draft.replacePin="";
+    input.disabled=full && !draft.designDisplay.showcase;
+    input.checked=draft.designDisplay.showcase;
+    swap.parentElement.hidden=!full;
+    swap.replaceChildren(new Option("選擇要移出精選區的文章",""), ...cards.map(r=>new Option(r.title,r.id)));
+    swap.value=draft.replacePin;
+    const displayed=rows.map(r=>r===replacing?{...r,pins:{...r.pins,showcase:false}}:r);
+    const picture=draft.designDisplay.cover.trim() || /<img\b[^>]*\ssrc=/i.test(get("clean").value);
+    displayed.push({title:get("title").value.trim()||"目前文章",pins:draft.designDisplay,active:true,cover:picture});
+    ArticlePins.preview(get("pin-overview"),displayed);
+    const alert=[];
+    if(full)alert.push(replacing?"儲存後會取消「"+replacing.title+"」在文章庫的精選置頂，其他設定不變。":"精選已滿。選一篇替換，或只加入橫幅。");
+    if(draft.designDisplay.banner&&!picture)alert.push("橫幅需要圖片。請在上架前設定封面或加入正文圖片。");
+    get("pin-advice").textContent=alert.join(" ");
+    get("pin-advice").hidden=!alert.length;
+  }
+  get("pin-replace").addEventListener("change",event=>{
+    draft.replacePin=event.target.value;
+    draft.designDisplay.showcase=!!draft.replacePin;
+    showPositions();updateWorkspace();
+  });
+
+  get("inspect-pins").addEventListener("click",async()=>{
+    const button=get("inspect-pins"), host=get("site-pin-overview");
+    button.disabled=true;host.hidden=false;host.textContent="正在核對…";
+    try {
+      const group=draft.group;
+      const entries=await window.readWebsitePins(group);
+      if (draft.group!==group) return;
+      ArticlePins.preview(host,entries);
+      host.prepend(element("p","已上架的「"+groups[group]+"」文章", {className:"hint"}));
+    } catch(e) {
+      host.textContent=e.name==="AbortError"?"已取消核對。":e.message;
+    } finally {button.disabled=false;}
+  });
+  document.addEventListener("site-pin-removed",event=>{
+    const item=library.items.find(r=>r.group===event.detail.key&&r.slug===event.detail.slug);
+    if(!item?.designDisplay?.showcase || item.id===draft.id)return;
+    const next=structuredClone(library);
+    next.items.find(r=>r.id===item.id).designDisplay.showcase=false;
+    persist(next);
+  });
+  for (const field of pinFields) get("pin-" + field).addEventListener("change", event => {
+    draft.designDisplay[field] = event.target.checked;
+    if(field==="showcase"&&!event.target.checked)draft.replacePin="";
+    showPositions();updateWorkspace();
+  });
+  get("save-article").addEventListener("click", saveArticle);
+  get("new-article").addEventListener("click", () => {
+    if (allowSwitch()) {
+      loadArticle(null);
+      document.querySelector('.view-tabs [data-pane="source"]').click();
+      get("title").focus();
+    }
+  });
+  get("example").addEventListener("click", () => {
+    if (allowSwitch()) loadArticle(null, true);
+  });
+
+  options("filter-group", [["", "全部區域"], ...groupOptions], "");
+  options("manage-group", groupOptions, "projects");
+  get("open-library").addEventListener("click", () => {
+    showFilters();
+    libDialog.showModal();
+  });
+  get("filter-group").addEventListener("change", () => {
+    filterTagIds.clear();
+    get("filter-node").value = "";
+    showFilters();
+  });
+  for (const id of ["filter-query", "filter-project", "filter-node", "filter-featured"]) get(id).addEventListener("input", articleList);
+  get("open-libraries").addEventListener("click", () => {
+    get("manage-group").value = draft.group;
+    get("library-manager-status").textContent = "";
+    showManager();
+    manager.showModal();
+  });
+  get("manage-group").addEventListener("change", showManager);
+
+  get("export-library").addEventListener("click", exportLibrary);
+  window.addEventListener("beforeunload", event => {
+    if (changed() || needsBackup || busy) { event.preventDefault();event.returnValue=true; }
+  });
+  window.addEventListener("DOMContentLoaded", () => {
+    window.bindArticlePublisher(() => {
+      if (!sourceInput.value.trim()) {
+        message("請先輸入正文，再上架到本機網站。");
+        sourceInput.focus();
+        return;
+      }
+      if (!isArticleSection(draft.group) && draft.group!=="projects") {
+        message("目前可上架「設計與實驗」、「日常與隨筆」及三個專案頁的文章。");
+        return;
+      }
+      const entry = saveArticle();
+      if (!entry) return;
+      const node = library.timelineNodes[entry.group].find(item => item.id === entry.node)?.name || "";
+      const tags = publishingTags(entry);
+      return {
+        entry, node, tags, images: localImages, safeReference, openedSite,
+        hubs: library.projectHubs.filter(hub => entry.projectIds.includes(hub.id)),
+      };
+    }, openWebsiteArticle, () => {
+      if (changed()) {
+        message("請先儲存目前的修改，再進行批次上架。");
+        return;
+      }
+      return library.items.map(item => ({
+        entry:item, safeReference, cleanSource,
+        node:library.timelineNodes[item.group].find(node => node.id === item.node)?.name || "",
+        tags:publishingTags(item),
+        images:savedPictures.get(item.id) || new Map(),
+        hubs:library.projectHubs.filter(hub => item.projectIds.includes(hub.id)),
+        openedSite:draft.id === item.id ? openedSite : null,
+      }));
+    }, references => {
+      if (!references.length) return;
+      const next = structuredClone(library);
+      const updated = new Set();
+      for(const item of next.items) {
+        const replacements = new Map();
+        const key=articleArea(item,next.projectHubs);
+        for (const ref of references) {
+          if(ref.entry.id===item.id && ref.entry.source===item.source) {
+            const target = key===ref.key ? ref.url : "../../"+ref.key+"/articles/"+ref.url;
+            replacements.set(ref.src,target);
+          }
+        }
+        if(!replacements.size) continue;
+        const map = src=>replacements.get(src) || replacements.get(safeReference(src,true)) || src;
+        item.source=mapPictureSources(item.source,map);
+        item.body=mapPictureSources(item.body,map);
+        if(item.designDisplay) item.designDisplay.cover=map(item.designDisplay.cover);
+        updated.add(item.id);
+      }
+      if(!updated.size) return;
+      persist(next);
+      if (updated.has(draft.id) && !changed()) loadArticle(library.items.find(item=>item.id===draft.id),false,true);
+    });
+  });
+  loadArticle(library.items.find(item => item.id === library.activeId));
+})();
+</script>
+</body>
+</html>

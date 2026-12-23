@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; script-src &#39;self&#39; file:; style-src &#39;self&#39; file: &#39;unsafe-inline&#39;; img-src &#39;self&#39; file: data: https:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; object-src &#39;none&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;">
+  <title>轉譯教學系列 —轉譯遊戲專案管理實務｜AZER_</title>
+  <link rel="stylesheet" href="../../shared/css/article-reading.css">
+  <link rel="stylesheet" href="../../shared/css/site-chrome.css">
+  <link rel="stylesheet" href="../../shared/css/image-lightbox.css">
+  <script src="../../shared/js/image-lightbox.js" defer></script>
+</head>
+<body id="top">
+  <header class="site-header site-header--sticky">
+    <a class="site-brand" href="../../home.html">AZER_</a>
+    <a href="../index.html#article-previews">回到專案文章</a>
+  </header>
+  <main class="reading">
+    <header class="article-heading">
+      <p class="article-project"><a href="../index.html">拉撒路計畫</a></p>
+      <h1>轉譯教學系列 —轉譯遊戲專案管理實務</h1>
+      <ul class="article-meta" aria-label="文章資料"><li><time datetime="2022-02-15">2022-02-15</time></li><li>開發紀錄</li></ul>
+    </header>
+    <article class="article-body" aria-label="文章正文">
+<strong><span style="font-family: 微軟正黑體;"><span style="font-size: 32px;">前言</span></span></strong><div>　　2021年9月，受到國家文化記憶庫製作以「漢生病」為主題的歷史議題遊戲《鱗斑症編年史》，與四位東華大學歷史系同學展開三個月的專案開發。雖然專案順利結束了，但其成品卻不忍直視......，所以這也是為什麼文章雖然已經放在「<a href="https://medium.com/memozine">故事再生機</a>」一段時間，卻遲遲沒有在這裡發佈的主要原因。</div><div>　　不過，在2022年1月中至2月初，我彌補了《鱗斑症編年史》專案的缺憾，製作了同樣為「漢生病」為主題的議題遊戲第二代《拉撒路計畫》，應該會在本篇文章發佈後幾週釋出成果，也比較有臉可以發佈這種專案心得文章XD。</div><div>　　總之，本篇的內容是在講述製作《鱗斑症編年史》的一些心得，至於製作《拉撒路計畫》的心得，可能有緣再寫一篇，或是在語音週記中討論。</div><div><div style="text-align: center;"><hr></div><h2 style="text-align: center;"><strong><span style="font-family: 微軟正黑體;">正文</span></strong></h2></div><div><img src="assets/ulavdul.png"></div><div><span style="font-family: 微軟正黑體;">　　2008年，名為RPG製作大師的旋風在網路上迅速竄起，獨立製作的遊戲陸續浮出水面，而做著遊戲之夢的我，眼睛更是瞪得雪亮。雖然一路過來，RPG製作大師的種子並沒有在旅途中發芽茁壯，卻意外促成了2017年時創建《灰燼之火》的機會，也為接下來走向遊戲設計的殿堂之路鋪上磚瓦。</span></div><div><span style="font-family: 微軟正黑體;">　　不管怎麼說，很高興受邀「國文庫議題遊戲」的開發，儘管在兒時有著許多遊戲設計的經驗，《鱗斑症編年史》仍是較為特殊的存在，因此想在這邊分享一下這次開發所獲得的經驗與反思。</span></div><div><span style="font-family: 微軟正黑體;">　　本次「國文庫議題遊戲」的專案議題為「漢生病人權」，以疾病作為遊戲背景，正好配合疫情做一次溫故知新的反思，我負責遊戲程式開發與資料統整。由於礙於一些因素無法進行實體討論，因此本次開會採用「全遠距線上會議」的形式，但個人還是傾向實體討論為佳，因為團隊人員聚在一個空間開會，專注與效率遠比線上開會來的更佳。</span></div><h2 style="text-align: left;"><span style="font-family: 微軟正黑體;"><strong>專案規劃的風險評估－排程擬定</strong></span></h2><div><span style="font-family: 微軟正黑體;"><span style="font-size: 16px;">　　構想階段時，適合成員們盡可能地對遊戲有著天馬行空的想像，談論各種可能性，並將有趣的部份記錄下來，成為未來實作的基礎。有如走到自助餐廳一般，餐廳中有著各式各樣的菜餚，挑看選看後夾走你喜歡的菜餚，但是如果餐廳的菜色不到五樣，而且還都是你不喜歡的菜色，除了留不住客人，恐怕還會附上差評吧。</span></span></div><div><br></div><div><span style="font-family: 微軟正黑體;"><span style="font-size: 16px;">　　夢終究會醒，而現實也存在時限考量，適度的將討論的想法刪減並保留其核心價值，以確保期限內能完成。初步評估時，需要對每個開發項目評估時長並預留足夠裕度，保證整體開發能夠跟著流程前進，才不會落得來日無多時，必須靠二度刪減才能在時間內完成。假設故事得製作五個章節，一章節的劇本需要兩天製作，那就計畫三天能完成，而流程則應安排大於十五天，為細項與大項目保留預備空間，以備意外時能夠靈活調整。</span></span></div><div><div class="table-wrap"><table style="text-align: center;">
+<tbody><tr>
+<td rowspan="2"><strong>工作 / 周次</strong></td>
+<td style="text-align: center;">1 </td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">12</td>
+</tr>
+<tr>
+<td style="text-align: center;">09/06~</td>
+<td style="text-align: center;">09/13~</td>
+<td style="text-align: center;">09/20~</td>
+<td style="text-align: center;">09/27~</td>
+<td style="text-align: center;">10/04~</td>
+<td style="text-align: center;">10/11~</td>
+<td style="text-align: center;">10/18~</td>
+<td style="text-align: center;">10/25~</td>
+<td style="text-align: center;">11/01~</td>
+<td style="text-align: center;">11/08~</td>
+<td style="text-align: center;">11/15~</td>
+<td style="text-align: center;">11/22~</td>
+</tr>
+<tr>
+<td style="text-align: left;">A1.議題消化</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">A2.Twine基本</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">B.企劃規格</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">C.腳本 / 系統</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;">○</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">D.部落格文章</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>○</td>
+<td>○</td>
+<td>○</td>
+<td></td>
+</tr>
+</tbody></table></div><div style="text-align: center;"><span style="font-size: 12px;"><span style="color: rgb(153, 153, 153);"><span style="font-family: Arial;">排程保留預備時間，方便在工作時間超出預期時仍能按照計畫前進。</span></span></span></div><div style="text-align: center;"><span style="font-size: 12px;"><span style="color: rgb(153, 153, 153);"><span style="font-family: Arial;">（引用自《鱗斑症編年史》企劃文件。）</span></span></span></div><span style="font-family: 微軟正黑體;"><span style="font-size: 24px;"><strong>會議發表與職責劃分－「責任分散」與「團體迷思」</strong></span></span></div><div><div><span style="font-family: 微軟正黑體;">　　排程完成了，剩下輪到安排工作內容的回合。請確保每個人都有適當的職務，就算重複職位也請劃分小組長與小組員，如場景美術設計、人物美術設計、故事企劃組員、遊戲程式組長。這麼做除了更方便追討進度外，更重要的是避免「責任分散」，當開發中不抱有責任感或成員興致缺缺時，就是專案分崩離析的前兆。為此，請避免「責任分散」的情形發生。</span></div><div><span style="font-family: 微軟正黑體;">　　雖然劃分了組長與組員的職權，但請保證開會時，發表意見的權力均等。方案選擇越多，調整空間越寬裕；既使廢案也可能成為未來的備案。沒有任何人是不被需要的，也沒有任何意見是無意義的，勇於發聲才是健康的表現，質疑的聲音也必須存在，否則只會一步步陷入「團體迷思」的泥沼中。</span></div></div><h2><span style="font-family: 微軟正黑體;"><strong>資訊傳達的溝通渠道－文件歸檔的重要性</strong></span></h2><div><span style="font-family: 微軟正黑體;">　　會議通常會留下紀錄，節錄討論的重點，但實際配合時，仍倚重一份又一份由想法化做文字的統整資料。語意雜亂、冗詞贅字的資料是難以被認同的，請務必每份文件做好明確清晰的整理，並且標註明確、做好分類，以方便各組員容易瀏覽。尤其跨項目的溝通（如故事對美術、企劃對程式）更應如此。</span></div><div><img src="assets/o1yGg0w.png"></div><div><div style="text-align: center;"><span style="font-size: 12px;"><span style="font-family: Arial;"><span style="color: rgb(153, 153, 153);">每個資料夾按照編號排序，文件也做好日期管理方便版本更迭的紀錄。</span></span></span></div><div style="text-align: center;"><span style="font-size: 12px;"><span style="font-family: Arial;"><span style="color: rgb(153, 153, 153);">（引用自《鱗斑症編年史》企劃文件。）</span></span></span></div></div><h2><span style="font-family: 微軟正黑體;"><strong>物件構成的必要條件－格式要求</strong></span></h2><div><div><span style="font-family: 微軟正黑體;">　　開發中，故事劇本中場景與角色數量相當豐富，類型更是包羅萬象，從未來科技實驗室到50年代的漢生病院，從嚴肅看診的醫生到玩世不恭的神秘人，各個角色與場景充滿著屬於自己的活力，在腦中想像尤其容易，但是要轉化為真實則十分困難。</span></div><div><span style="font-family: 微軟正黑體;">　　存在於你心中的想像並不存在於他人的腦袋。例如：對美術來說，交出的成果是否偏離你的想像，取決於當初提供的「形容具體程度」以及「參考的豐富量」，因此你必須竭盡所能的把這些想象轉化為文字，輸入在搜尋列中，將想像具現為真實的圖片供給美術參考，形容更要盡可能地描述精確，如臉頰左側有灼燒傷疤、右手戴手錶、穿著紅色襯衫與淺藍色西裝褲。被你放過的任何細節將不會出現在成品上，畢竟美術是照著你的描述呈現角色形象。</span></div></div><div><img src="assets/sw4RCJn.png"></div><div><div style="text-align: center;"><span style="font-size: 12px;"><span style="font-family: Arial;"><span style="color: rgb(153, 153, 153);">根據想像的關鍵字搜尋圖片，你心目中的時光機屬於哪一種？</span></span></span></div><div style="text-align: center;"><span style="font-size: 12px;"><span style="font-family: Arial;"><span style="color: rgb(153, 153, 153);">（引用自Google圖片搜尋。）</span></span></span></div><div><span style="font-family: 微軟正黑體;">　　文件並不存在著「既定形式」，只要足夠清晰、彼此能夠認同，就能按圖施工，不足之處再倚靠討論來取得共識，一步步將雙方的思想同調，或者更激進的說，將整個小組的思想同調，就距離理想的專案完成又接近了。</span></div><div><div class="table-wrap"><table>
+<tbody><tr>
+<td style="text-align: left;">名字</td>
+<td style="text-align: left;">博士</td>
+</tr>
+<tr>
+<td style="text-align: left;">年齡</td>
+<td style="text-align: left;">43</td>
+</tr>
+<tr>
+<td style="text-align: left;">職業</td>
+<td style="text-align: left;">醫學博士</td>
+</tr>
+<tr>
+<td style="text-align: left;">臉部</td>
+<td style="text-align: left;">瘦長臉型、略為消瘦</td>
+</tr>
+<tr>
+<td style="text-align: left;">頭髮</td>
+<td style="text-align: left;">短黑髮</td>
+</tr>
+<tr>
+<td style="text-align: left;">體型</td>
+<td style="text-align: left;">瘦高體型</td>
+</tr>
+<tr>
+<td style="text-align: left;">服裝</td>
+<td style="text-align: left;">素色襯衫、西裝褲</td>
+</tr>
+<tr>
+<td style="text-align: left;">個性</td>
+<td style="text-align: left;">沉默寡言對於自己在意的人會用行動去表示</td>
+</tr>
+<tr>
+<td style="text-align: left;">特技</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">弱點</td>
+<td style="text-align: left;">話少、不善溝通</td>
+</tr>
+<tr>
+<td style="text-align: left;">語調</td>
+<td style="text-align: left;">平緩</td>
+</tr>
+<tr>
+<td style="text-align: left;">劇本設定</td>
+<td>在妻子去世之後獨自扶養女兒，但女兒卻不幸罹患新型疾病，導致淪為在社會上被排斥的一群人，為了讓女兒重新融入社會決定回到過去，改變。</td>
+</tr>
+</tbody></table></div><div style="text-align: center;"><span style="font-size: 12px;"><span style="font-family: Arial;"><span style="color: rgb(153, 153, 153);">與美術討論時，整理角色大致形象的表格，不足之處再靠溝通彌補。</span></span></span></div><div style="text-align: center;"><span style="font-size: 12px;"><span style="font-family: Arial;"><span style="color: rgb(153, 153, 153);">（引用自《鱗斑症編年史》企劃文件，曾泓翔製作。）</span></span></span></div><h2><span style="font-family: 微軟正黑體;"><strong>結語</strong></span></h2><div><span style="font-family: 微軟正黑體;">　　議題遊戲的精髓在於如何讓「議題」溶入遊戲中。因此，要如何將艱澀難懂的歷史熔煉、重鑄、最終打造成民眾能夠買單的主題，正是本次專案的重要課題之一，也是我未曾擁有的經驗，這次讓我的視野寬廣許多。藉著這次機會，將啟發與反思轉換成文字記錄下來，希望可以對閱讀這篇的各位有所幫助，也希望未來面對更多狀況時可以更處變不驚，臨危不亂。</span></div></div></div><div><div style="text-align: center;"><br></div></div>
+    </article>
+  </main>
+  <footer class="site-footer"><span class="site-brand">AZER_</span><a href="#top">返回頂部 ↑</a></footer>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: https: data:; base-uri 'none'">
+  <title>設計與實驗｜AZER_</title>
+  <link rel="stylesheet" href="../shared/css/site-chrome.css">
+  <link rel="stylesheet" href="../shared/css/article-list.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="articles/articles-data.js" defer></script>
+  <script src="../shared/js/article-placements.js" defer></script>
+  <script src="../shared/js/article-section.js" defer></script>
+  <script src="js/design.js" defer></script>
+  <script src="../shared/js/project-articles.js" defer></script>
+</head>
+<body id="top">
+  <header class="site-header site-header--sticky">
+    <a class="site-brand" href="../home.html">AZER_</a>
+    <a href="#article-previews">文章列表</a>
+  </header>
+  <main>
+    <section class="design-banner" aria-labelledby="design-title">
+      <a class="design-banner-art" data-banner-link hidden><img alt="" data-banner-image></a>
+      <div class="design-banner-copy">
+        <h1 id="design-title">設計與實驗</h1>
+        <a data-banner-title hidden></a>
+      </div>
+      <button type="button" data-banner-step="-1" aria-label="上一張橫幅" hidden></button>
+      <button type="button" data-banner-step="1" aria-label="下一張橫幅" hidden></button>
+    </section>
+    <div class="design-wrap article-previews" id="article-previews" data-project-key="design">
+      <section class="article-featured" aria-labelledby="featured-title" hidden>
+        <h2 class="article-featured-title" id="featured-title">精選文章</h2>
+        <div class="article-featured-grid" data-featured-grid>
+          <article class="article-featured-card" aria-hidden="true"></article>
+          <article class="article-featured-card" aria-hidden="true"></article>
+          <article class="article-featured-card" aria-hidden="true"></article>
+        </div>
+      </section>
+      <section aria-labelledby="articles-title">
+        <h2 id="articles-title">文章列表</h2>
+        <div class="article-filters" id="article-filters" role="group" aria-label="文章篩選" hidden>
+          <div class="article-filter-grid">
+            <label class="article-filter-text">搜尋文章
+              <input id="article-filter-query" type="search" placeholder="標題、摘要或正文" autocomplete="off">
+            </label>
+            <label>年份
+              <select id="article-filter-year"><option value="">全部年份</option></select>
+            </label>
+            <label>月份
+              <select id="article-filter-month"><option value="">全部月份</option></select>
+            </label>
+            <label>排序
+              <select id="article-filter-order"><option value="new">較新優先</option><option value="old">較舊優先</option></select>
+            </label>
+            <label>文章範圍
+              <select id="article-filter-featured"><option value="all">全部文章</option><option value="featured">區域精選</option></select>
+            </label>
+          </div>
+          <div class="article-filter-tags" id="article-filter-tags" role="group" aria-label="標籤篩選" hidden><span>標籤</span></div>
+        </div>
+        <p id="article-filter-results" role="status" hidden></p>
+        <ul class="article-preview-list" id="article-preview-list"></ul>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><span class="site-brand">AZER_</span><a href="#top">返回頂部 ↑</a></footer>
+  <script type="application/json" id="article-search-text">{}</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+/* Shared bars use the site's fixed palette. Section colors live in each page. */
+:root {
+  --site-bar-height: 64px;
+  --site-bar-padding: clamp(16px, 5vw, 76px);
+}
+
+.site-header,
+.site-footer {
+  color-scheme: dark;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-inline: var(--site-bar-padding);
+  background: #101413;
+  color: #f3f1eb;
+  font: 14px/1.4 system-ui, "Microsoft JhengHei", sans-serif;
+}
+
+.site-header {
+  position: fixed;
+  z-index: 40;
+  inset: 0 0 auto;
+  height: var(--site-bar-height);
+  border-bottom: 1px solid #3c423f;
+}
+
+.site-header--sticky {
+  position: sticky;
+}
+
+.site-footer {
+  min-height: var(--site-bar-height);
+  border-top: 1px solid #3c423f;
+}
+
+:is(.site-header, .site-footer) a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+:is(.site-header, .site-footer) a:hover {
+  text-decoration: underline;
+  text-underline-offset: .27em;
+}
+
+:is(.site-header, .site-footer) a:focus-visible {
+  outline: 2px solid #f3f1eb;
+  outline-offset: 3px;
+}
+
+.site-brand {
+  font-weight: 750;
+  letter-spacing: .14em;
+}
+
+.site-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(9px, 2vw, 24px);
+}
+
+@media (max-width: 720px) {
+  :root { --site-bar-height: 56px; }
+  .site-header, .site-footer { font-size: 12px; }
+}

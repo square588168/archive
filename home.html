@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AZER_ | 首頁</title>
+<style>
+
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-snap-type:y proximity}body{margin:0;background:#101413;color:#f3f1eb;font:16px/1.65 system-ui,'Microsoft JhengHei',sans-serif}button,select,input{font:inherit}button,a,select{cursor:pointer}a{color:inherit;text-decoration:none}button{color:inherit;background:transparent;border:1px solid #ffffff50;padding:10px 18px;border-radius:3px}button:hover,a.cta:hover{background:#ffffff22}button:focus-visible,a:focus-visible{outline:2px solid #e8ca91;outline-offset:4px}section{min-height:100svh;scroll-snap-align:start;position:relative;display:flex;flex-direction:column;justify-content:center;padding:100px 8vw 65px}#hero{padding:100px 12vw 65px;overflow:hidden;isolation:isolate}.media{position:absolute;inset:0;z-index:-3;opacity:0;transition:opacity 1.2s;overflow:hidden}.media.active{opacity:1}.media svg,.media img,.media video{width:100%;height:100%;object-fit:cover;display:block}.shade{position:absolute;inset:0;background:rgba(0,0,0,.6);z-index:-1}.hero-copy{max-width:760px;position:relative}.eyebrow{font-size:12px;letter-spacing:.23em;text-transform:uppercase;color:#c2c4b9}h1{font-size:clamp(42px,7vw,100px);line-height:1.05;margin:22px 0;letter-spacing:-.04em}h2{font-size:clamp(32px,4vw,64px);line-height:1.15;margin:10px 0 28px}p{color:#c5c8c2;max-width:65ch}.cta{display:inline-block;border:1px solid #fff9;padding:13px 25px;margin-top:20px}.arrow{position:absolute;top:50%;transform:translateY(-50%);border:0;font-size:40px;padding:15px;z-index:2}.prev{left:1vw}.next{right:1vw}.hero-bottom{position:absolute;bottom:24px;left:8vw;right:8vw;display:flex;align-items:center;justify-content:space-between;gap:10px}.dots{display:flex;gap:8px}.dots button{padding:0;width:9px;height:9px;border-radius:50%;background:#fff5;border:0}.dots button.on{background:white;width:26px;border-radius:8px}.muted{font-size:12px;color:#b8bdb5}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.card{border-top:1px solid #ffffff30;display:block;padding-bottom:12px}.thumb{aspect-ratio:16/9;overflow:hidden;background:#34443d}.thumb svg{width:100%;height:100%;object-fit:cover;display:block}.card h3{margin:15px 0 4px;font-size:21px}.card p{font-size:14px;margin:4px 0}.card:hover .thumb{filter:brightness(1.15)}#projects{background:#171c19}#design{background:#202923}#updates{background:#151a18}#explore{background:#1b211e}.research{display:grid;grid-template-columns:1.3fr 1fr;gap:35px}.research .thumb{aspect-ratio:16/9}.entries{display:grid;gap:0}.entry{display:block;padding:20px 0;border-bottom:1px solid #ffffff30}.entry strong{font-size:20px}.entry:hover{color:#e4c491}.cols{display:grid;grid-template-columns:1fr 1fr;gap:7vw}.categories{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.category{padding:28px;border:1px solid #ffffff30}.category.major{background:#314238}.category h3{font-size:24px;margin:6px 0}.category p{font-size:14px}.settings-toggle{position:fixed;bottom:18px;right:18px;z-index:30;background:#252d28;border:1px solid #859188;box-shadow:0 4px 20px #0005}.panel{position:fixed;z-index:40;right:0;top:0;bottom:0;width:min(440px,100%);background:#f1f2ed;color:#202923;padding:24px;overflow:auto;box-shadow:-12px 0 40px #0008}.panel[hidden],dialog[hidden]{display:none}.panel h2{font-size:24px;margin:0}.panel p{color:#47544b;font-size:13px}.panel label{display:block;font-size:13px;font-weight:700;margin:16px 0 5px}.panel select,.panel input[type=number]{width:100%;padding:8px;background:white;color:#222;border:1px solid #a9b5ab;border-radius:4px}.panel button{border-color:#849188}.panel .primary{background:#263e31;color:white}.panel .check{display:flex;align-items:center;gap:8px;font-weight:400;margin:8px 0}.panel .check input{accent-color:#395b47}.panel .top{display:flex;justify-content:space-between;align-items:center}.panel hr{border:0;border-top:1px solid #ccd3ca;margin:20px 0}.panel .order-row{display:flex;align-items:center;gap:6px;margin:5px 0}.order-row span{flex:1}.order-row button{padding:3px 9px}.panel small{display:block;color:#627067}dialog{background:#202923;color:white;border:1px solid #89978c;padding:30px;max-width:min(600px,90vw)}dialog::backdrop{background:#000a}dialog p{color:#d3d9d2}.notice{position:fixed;top:80px;right:16px;background:#202923;padding:10px;z-index:20;font-size:12px}html.normal{scroll-snap-type:none}html.hard{scroll-snap-type:y mandatory}html.hard section{scroll-snap-stop:always}body.center .hero-copy{text-align:center;margin:auto}body.center .hero-copy p{margin-inline:auto}body.nodots .dots{display:none}body.nohint .down{visibility:hidden}body.compact section:not(#hero){min-height:0;padding-top:100px;padding-bottom:100px}body.single .cards{grid-template-columns:repeat(2,minmax(0,1fr))}body.paused .media{transition:none}@media(max-width:720px){section{padding:85px 6vw 65px}#hero{padding:80px 12vw 90px}.cards{grid-template-columns:1fr 1fr;gap:12px}.card h3{font-size:16px}.research,.cols{grid-template-columns:1fr;gap:16px}.category{padding:16px}.category h3{font-size:17px}.hero-bottom{bottom:70px;left:5vw;right:5vw}.arrow{font-size:28px;padding:5px}.section-head{align-items:start}.settings-toggle{font-size:12px}.entry strong{font-size:16px}html.hard{scroll-snap-type:y proximity}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.media{transition:none!important}}
+
+@media(min-width:721px) and (prefers-reduced-motion:no-preference){html.hard{scroll-snap-type:none;scroll-behavior:auto}}
+.section-intro{margin:-12px 0 22px}.project-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.work-tab{font-size:13px;padding:9px 15px;color:#c5cec5}.work-tab.chosen{background:#b7c9b6;color:#17241b;border-color:#b7c9b6}.project-deep{display:grid;grid-template-columns: .8fr 2fr;gap:32px;align-items:start}.work-context{padding:22px 0;border-top:2px solid #91a88e}.work-context h3{font-size:clamp(24px,3vw,42px);line-height:1.2;margin:15px 0}.story-grid{display:grid;gap:10px}.story{display:grid;grid-template-columns:118px 1fr;gap:18px;align-items:center;padding:12px;border:1px solid #ffffff19;background:#ffffff03;transition:background .25s,border-color .25s,transform .25s}.story-art,.small-art{overflow:hidden;aspect-ratio:16/9;background:#27342e}.story-art svg,.small-art svg{width:100%;height:100%;display:block;object-fit:cover}.story h3,.feature-note h3,.update-line h3{margin:4px 0;font-size:18px;line-height:1.3}.story p,.feature-note p,.update-line p{font-size:13px;margin:4px 0}.readmore{font-size:11px;color:#a8c5ad}.research .entry{display:grid;grid-template-columns:108px 1fr;gap:16px;align-items:center;padding:18px 8px;transition:background .25s}.research .small-art{opacity:.75}.research .entry:hover .small-art{opacity:1}.research .entry p{font-size:13px;margin:4px 0}.research .entry strong{font-size:17px}.research .entry:hover{background:#ffffff08}.cols{gap:4vw}.cols>div{min-width:0}.cols>div>h3{font-size:15px;letter-spacing:.12em;border-bottom:1px solid #8ca18b;padding-bottom:13px;color:#c3d3be}.update-line{display:grid;grid-template-columns:42px 1fr 20px;gap:14px;align-items:center;padding:18px 9px;border-bottom:1px solid #ffffff20;transition:background .25s}.update-num{font-size:27px;color:#9aab96;font-weight:300}.feature-note{display:grid;grid-template-columns:92px 1fr 15px;gap:14px;align-items:center;padding:13px;border:1px solid #ffffff20;margin-bottom:9px;transition:background .25s,border-color .25s}.feature-note.lead-note{background:#2b382e;border-left:3px solid #a9c19e}.feature-note.lead-note .small-art{aspect-ratio:4/3}.story:hover,.feature-note:hover,.update-line:hover{background:#ffffff0d;border-color:#9eb49b}.story:hover{transform:translateX(4px)}.category{position:relative;transition:background .25s,border-color .25s,transform .25s,box-shadow .25s}.category:hover,.category:focus-visible{background:#3f5847;border-color:#b7d1ad;transform:translateY(-4px);box-shadow:0 10px 24px #0004}.category:hover h3,.category:focus-visible h3{color:#e0edca}.category:active{transform:translateY(0);background:#526b54}.cta,.section-head>a,.arrow{transition:background .2s,color .2s,box-shadow .2s}.cta:hover,.cta:focus-visible{background:#d5e0ca!important;color:#17231b;border-color:#d5e0ca}.section-head>a:hover,.down:hover{color:#d9e8c4;text-decoration:underline;text-underline-offset:6px}.arrow:hover{background:#ffffff20}.work-tab:hover{border-color:#d3e2ca}.work-tab.chosen:hover{background:#d3e2ca}.panel button:hover{background:#dbe5d8}.panel .primary:hover{background:#395b47}.category:focus-visible,.story:focus-visible,.feature-note:focus-visible,.update-line:focus-visible{outline:2px solid #c7dfb7;outline-offset:3px}@media(max-width:720px){.project-deep{grid-template-columns:1fr;gap:12px}.work-context{padding:12px 0}.work-context h3{font-size:26px}.story{grid-template-columns:85px 1fr;gap:10px}.story h3{font-size:16px}.research .entry{grid-template-columns:90px 1fr}.project-tabs{gap:5px}.work-tab{font-size:11px;padding:6px 9px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.work-banner{height:clamp(100px,18vh,190px);overflow:hidden;margin-bottom:14px}.work-banner svg,.update-hero svg{width:100%;height:100%;display:block;object-fit:cover}.work-context{padding:0 0 12px;border-top:0}.work-context h3{font-size:clamp(22px,2.5vw,36px);margin:8px 0}.work-context .cta{margin-top:5px}.research{grid-template-columns:1.25fr 1fr;gap:clamp(18px,3vw,42px);align-items:start}.research .thumb{aspect-ratio:auto;height:clamp(150px,37vh,350px)}.research .entry{grid-template-columns:minmax(120px,46%) 1fr;padding:12px 0;gap:14px}.research .small-art{aspect-ratio:16/9;opacity:.85}.research .entry strong{font-size:clamp(15px,1.5vw,20px)}.research h3{margin:12px 0 4px}.research p{margin:4px 0}.research .entries{align-content:start}.update-hero{display:grid;grid-template-columns:1.25fr 1fr;background:#27362e;border:1px solid #536759;margin-bottom:12px;min-height:120px;transition:background .2s,border-color .2s}.update-hero[hidden]{display:none}.update-hero:hover{background:#3a5140;border-color:#c4d8bb}.update-hero #updateArt{height:clamp(120px,22vh,220px);overflow:hidden}.update-hero-copy{padding:16px 22px;align-self:center}.update-hero-copy h3{font-size:clamp(19px,2.3vw,32px);margin:5px 0}.update-hero-copy p{margin:4px 0}.update-line{padding:8px 4px}.feature-note{padding:7px;grid-template-columns:68px 1fr 15px;margin-bottom:5px}.cols>div>h3{margin:5px 0;padding-bottom:7px}.cols .entries h3{font-size:15px}.cols .entries p{font-size:12px}.nav-group{position:relative}.nav-main{display:flex;align-items:center;gap:5px;white-space:nowrap}.nav-drop-toggle{border:0;padding:4px;font-size:12px}.nav-menu{position:absolute;top:100%;right:0;min-width:205px;background:#18231e;color:#f3f1eb;border:1px solid #52675a;padding:6px;box-shadow:0 12px 24px #0005}.nav-menu a{display:block;padding:9px 12px;white-space:nowrap}.nav-menu a:hover,.nav-menu a:focus-visible{background:#3e5747;color:white}.nav-menu[hidden],#routeView[hidden],main[hidden]{display:none!important}#routeView{min-height:100vh;padding:110px 8vw 80px;background:#171c19}#routeView .story-grid{max-width:1000px}body.route-mode #openSettings{display:none}#routeView .story{max-width:1000px}.section-head h2{margin-bottom:15px} @media(min-width:721px) and (max-height:850px){section:not(#hero){padding-top:84px;padding-bottom:26px}#design h2,#updates h2{margin:5px 0 16px}.research .thumb{height:32vh}.project-tabs{margin-bottom:12px}.section-intro{margin:0 0 12px}.story{padding:8px}.story-grid{gap:7px}.story-art{max-height:65px}.work-context p{margin:5px 0}} @media(max-width:720px){.research{grid-template-columns:1fr}.research .entry{grid-template-columns:42% 1fr}.update-hero{grid-template-columns:1fr}.nav-main{gap:0}.nav-drop-toggle{padding:2px}.nav-menu{position:fixed;top:60px;right:8px;max-width:95vw}.work-banner{height:140px}}
+
+/* V0.5: aligned project archive and optional foreground trailer */
+#projects .project-deep{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);align-items:stretch}
+#projects .work-context{display:flex;flex-direction:column;min-width:0;padding:0;align-items:flex-start}
+#projects .work-banner{width:100%;height:auto;min-height:clamp(155px,24vh,240px);flex:1 1 0;position:relative;margin-bottom:10px}
+#projects .work-banner svg{position:absolute;inset:0;width:100%;height:100%}
+#projects .work-context .cta{margin-top:14px;align-self:flex-start}
+#projects .story-grid{align-content:stretch;grid-auto-rows:1fr;min-width:0}
+#projects .story{grid-template-columns:minmax(80px,25%) minmax(0,1fr)}
+#hero .hero-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,4vw,65px);align-items:center;position:relative;width:100%}
+#hero.has-trailer .hero-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#hero.has-trailer h1{font-size:clamp(34px,4.5vw,72px)}
+#hero.has-trailer .hero-copy{max-width:none;margin:0;text-align:left}
+#hero .trailer{min-width:0;position:relative;z-index:1}
+#hero .trailer[hidden]{display:none}
+.trailer-frame{aspect-ratio:16/9;position:relative;background:#0d1210;border:1px solid #ffffff55;overflow:hidden;box-shadow:0 12px 45px #0005}
+.trailer-frame iframe{display:block;width:100%;height:100%;border:0}
+.trailer-play{position:absolute;inset:0;width:100%;display:grid;place-content:center;gap:8px;text-align:center;background:#0004;border:0;border-radius:0}
+.trailer-play:hover{background:#ffffff16}.trailer-play .play-symbol{font-size:38px;line-height:1.2}
+.trailer-label{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}.trailer-label a{font-size:12px;text-decoration:underline}
+#trailerUrl{width:100%;padding:8px;background:#202923;color:white;border:1px solid #697c6c}#trailerStatus{display:block;margin:5px 0}
+@media(max-width:900px){#hero.has-trailer .hero-layout{grid-template-columns:1fr;gap:14px}#hero.has-trailer .trailer{width:min(100%,440px)}#hero.has-trailer h1{font-size:clamp(28px,5vw,52px);margin:8px 0}#hero.has-trailer .hero-copy p{margin:8px 0}#hero.has-trailer .cta{margin-top:5px}#hero.has-trailer{min-height:100svh;height:auto;padding-bottom:115px}}
+@media(max-width:720px){#projects .project-deep{grid-template-columns:1fr}#projects .work-banner{flex:none;height:clamp(180px,40vw,300px)}#projects .story-grid{grid-auto-rows:auto}#hero.has-trailer .hero-copy{text-align:left}}
+@media(prefers-reduced-motion:no-preference){html.hard{scroll-snap-type:none;scroll-behavior:auto}} .feature-note .small-art,.feature-note.lead-note .small-art{aspect-ratio:4/3}.research .thumb{aspect-ratio:16/9;height:auto}.update-hero #updateArt{aspect-ratio:16/9;height:auto} @media(max-width:720px){#hero{min-height:100dvh}main section{min-height:100dvh}.story-art{max-height:none}}
+
+</style>
+<style>
+/* HOME_TEMPLATE_V0.5 的版型保留，捲動只在這一頁作用。 */
+html { scroll-behavior: auto; scroll-snap-type: none; }
+#main [data-scene] { touch-action: pan-x pinch-zoom; }
+@media (prefers-reduced-motion: reduce) {
+  #main [data-scene] { touch-action: auto; }
+}
+
+</style>
+  <link href="shared/css/site-chrome.css" rel="stylesheet">
+  <style>
+    @media(max-width: 400px) {
+      #nav.site-header { padding-inline: 10px; gap: 6px; }
+      #nav .site-links { gap: 8px; font-size: clamp(11px,3.4vw,12px); }
+    }
+  </style>
+</head>
+<body>
+<nav id="nav" class="site-header" aria-label="首頁">
+  <a class="site-brand" href="#hero" data-go="hero">AZER_</a>
+  <div class="site-links">
+    <a href="#projects" data-go="projects">作品與專案</a>
+    <a href="design/index.html" lang="zh-Hant">設計與實驗</a>
+    <a href="journal/index.html">日常與隨筆</a>
+    <a href="#explore" data-go="explore">探索更多</a>
+  </div>
+</nav>
+
+<main id="main">
+  <section id="hero" data-scene>
+    <div class="hero-layout">
+      <div class="hero-copy">
+        <h1>個人網站</h1>
+        <a href="#projects" data-go="projects" class="cta">向下探索 ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" data-scene>
+    <div class="section-head">
+      <div><div class="eyebrow">01 / SELECTED WORKS</div><h2>作品與專案</h2></div>
+    </div>
+  </section>
+
+  <section id="design" data-scene>
+    <div class="section-head">
+      <div><div class="eyebrow">02 / DESIGN &amp; EXPERIMENTS</div><h2>設計與實驗</h2></div>
+      <a href="design/index.html">瀏覽文章 →</a>
+    </div>
+  </section>
+
+  <section id="updates" data-scene>
+    <div class="eyebrow">03 / DISCOVER</div>
+    <h2>近期更新與精選</h2>
+  </section>
+
+  <section id="explore" data-scene>
+    <div class="eyebrow">04 / EXPLORE</div>
+    <h2>探索更多</h2>
+    <div class="categories">
+      <a href="#projects" data-go="projects" class="category major">
+        <small>01 / PROJECTS</small><h3>作品與專案 →</h3>
+      </a>
+      <a href="design/index.html" class="category major">
+        <small>02 / DESIGN</small><h3>設計與實驗 →</h3>
+      </a>
+      <a href="journal/index.html" class="category major"><small>03 / JOURNAL</small><h3>日常與隨筆 →</h3></a>
+      <div class="category"><small>04 / ABOUT</small><h3>關於我</h3></div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><span class="site-brand">AZER_</span><a href="#hero" data-go="hero">返回頂部 ↑</a></footer>
+
+<script>
+(() => {
+  const stages = [...document.querySelectorAll("[data-scene]")];
+  const archive = document.querySelector("[data-archive]");
+  const stops = archive ? [...stages, archive] : stages;
+  const dots = [...document.querySelectorAll("[data-dot]")];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const choice = "[data-native-scroll], input, select, textarea, iframe, video, dialog, [contenteditable]";
+  const fixed = "header, .site-header, .scene-dots";
+  let animation = 0;
+  let lockUntil = 0;
+  let lastWheel = -Infinity;
+  let wheelDistance = 0;
+  let wheelConsumed = false;
+  let gesture = null;
+
+  const topOf = element => Math.round(element.getBoundingClientRect().top + scrollY);
+  const bottomOf = element => Math.max(topOf(element),
+    element === stops.at(-1) ? document.documentElement.scrollHeight - innerHeight : topOf(element) + element.offsetHeight - innerHeight);
+  const indexAt = value => stops.reduce((current, element, index) =>
+    value >= topOf(element) - 3 ? index : current, 0);
+  const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
+  const writeScroll = value => window.scrollTo({top:value, behavior:"instant"});
+
+  function sync() {
+    const current = stops[indexAt(scrollY)];
+    dots.forEach(dot => {
+      const active = dot.dataset.dot === current.id;
+      dot.classList.toggle("on", active);
+      if (active) dot.setAttribute("aria-current", "location");
+      else dot.removeAttribute("aria-current");
+    });
+  }
+
+  function go(id, end = false) {
+    const element = stops.find(stop => stop.id === id);
+    if (!element) return;
+    cancelAnimationFrame(animation);
+    animation = 0;
+    if (reduced.matches) {
+      lockUntil = 0;
+      writeScroll(end ? bottomOf(element) : topOf(element));
+      sync();
+      return;
+    }
+    const start = performance.now();
+    const from = scrollY;
+    lockUntil = start + 1420;
+    function frame(time) {
+      const progress = Math.min(1, (time - start) / 1200);
+      const eased = progress < 0.5 ? 4 * progress ** 3 : 1 - (-2 * progress + 2) ** 3 / 2;
+      const destination = end ? bottomOf(element) : topOf(element);
+      writeScroll(from + (destination - from) * eased);
+      if (progress < 1) animation = requestAnimationFrame(frame);
+      else {
+        writeScroll(destination);
+        lockUntil = performance.now() + 220;
+        animation = 0;
+        sync();
+      }
+    }
+    animation = requestAnimationFrame(frame);
+  }
+
+  function readingAt(position, direction) {
+    const index = indexAt(position);
+    const element = stops[index];
+    const top = topOf(element);
+    if (element === archive) {
+      if (position > top + 3 || direction > 0) return null;
+      return {top, bottom:top, destination:stages.at(-1)};
+    }
+    const bottom = bottomOf(element);
+    const atEdge = direction > 0 ? position >= bottom - 3 : position <= top + 3;
+    return {top, bottom, destination:atEdge ? stops[index + direction] : null};
+  }
+
+  document.addEventListener("click", event => {
+    if (!(event.target instanceof Element)) return;
+    const control = event.target.closest("[data-go], [data-dot]");
+    if (!control || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    go(control.dataset.go || control.dataset.dot);
+  });
+  window.addEventListener("scroll", sync, {passive:true});
+  window.addEventListener("resize", sync);
+  sync();
+
+  window.addEventListener("wheel", event => {
+    if (reduced.matches || event.ctrlKey || event.target.closest(choice + ", " + fixed)) return;
+    const scale = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
+    const delta = event.deltaY * scale;
+    if (!delta || Math.abs(event.deltaX * scale) >= Math.abs(delta)) return;
+    const now = performance.now();
+    if (now - lastWheel > 175) {
+      wheelDistance = 0;
+      wheelConsumed = false;
+    }
+    lastWheel = now;
+    const direction = Math.sign(delta);
+    const reading = readingAt(scrollY, direction);
+    if (animation || now < lockUntil || wheelConsumed) {
+      event.preventDefault();
+      return;
+    }
+    if (!reading) return;
+    if (reading.destination) {
+      event.preventDefault();
+      wheelDistance += delta;
+      if (Math.abs(wheelDistance) >= 35) {
+        wheelConsumed = true;
+        go(reading.destination.id, direction < 0);
+      }
+      return;
+    }
+    const next = scrollY + delta;
+    if (next > reading.bottom || next < reading.top) {
+      event.preventDefault();
+      writeScroll(clamp(next, reading.top, reading.bottom));
+      wheelConsumed = true;
+    }
+  }, {passive:false});
+
+  window.addEventListener("touchstart", event => {
+    gesture = null;
+    if (reduced.matches || event.touches.length !== 1 || event.target.closest(choice + ", " + fixed)) return;
+    const finger = event.touches[0];
+    gesture = {x:finger.clientX, y:finger.clientY, scroll:scrollY,
+      locked:Boolean(animation) || performance.now() < lockUntil, direction:0, reading:null};
+  }, {passive:true});
+
+  window.addEventListener("touchmove", event => {
+    if (!gesture || reduced.matches || event.touches.length !== 1) {
+      gesture = null;
+      return;
+    }
+    const finger = event.touches[0];
+    const x = finger.clientX - gesture.x;
+    const y = gesture.y - finger.clientY;
+    if (!gesture.direction) {
+      if (Math.max(Math.abs(x), Math.abs(y)) < 8) return;
+      if (Math.abs(x) >= Math.abs(y)) {
+        gesture = null;
+        return;
+      }
+      gesture.direction = Math.sign(y);
+      gesture.reading = readingAt(gesture.scroll, gesture.direction);
+    }
+    if (!gesture.reading && !gesture.locked) return;
+    if (event.cancelable) event.preventDefault();
+    if (gesture.locked || gesture.reading.destination) return;
+    const {top,bottom} = gesture.reading;
+    writeScroll(clamp(gesture.scroll + y, top, bottom));
+  }, {passive:false});
+
+  window.addEventListener("touchend", event => {
+    if (gesture?.reading?.destination && !gesture.locked && event.changedTouches.length) {
+      const y = gesture.y - event.changedTouches[0].clientY;
+      if (Math.abs(y) >= 45 && Math.sign(y) === gesture.direction)
+        go(gesture.reading.destination.id, gesture.direction < 0);
+    }
+    gesture = null;
+  }, {passive:true});
+  window.addEventListener("touchcancel", () => { gesture = null; }, {passive:true});
+
+  window.addEventListener("keydown", event => {
+    if (reduced.matches || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey ||
+      event.target.closest(choice + ", button, a")) return;
+    if (!["ArrowUp","ArrowDown","PageUp","PageDown"," "].includes(event.key)) return;
+    const direction = ["ArrowUp","PageUp"].includes(event.key) || (event.key === " " && event.shiftKey) ? -1 : 1;
+    if (animation || performance.now() < lockUntil) {
+      event.preventDefault();
+      return;
+    }
+    const reading = readingAt(scrollY, direction);
+    if (!reading) return;
+    event.preventDefault();
+    if (reading.destination) go(reading.destination.id, direction < 0);
+    else writeScroll(clamp(scrollY + direction * (event.key.startsWith("Arrow") ? 40 : innerHeight * .85),reading.top,reading.bottom));
+  });
+})();
+
+</script>
+</body>
+</html>

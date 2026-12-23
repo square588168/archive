@@ -1,0 +1,91 @@
+a[data-lightbox] {
+  cursor: zoom-in;
+}
+
+.lightbox-image-link,
+.article-body a[data-lightbox] {
+  display: block;
+}
+
+.image-lightbox {
+  position: fixed;
+  inset: 0;
+  inline-size: min(96vw, 1440px);
+  block-size: min(94vh, 1080px);
+  block-size: min(94dvh, 1080px);
+  max-inline-size: none;
+  max-block-size: none;
+  box-sizing: border-box;
+  padding: 0;
+  margin: auto;
+  border: 1px solid #46504a;
+  border-radius: 4px;
+  background: #101413;
+  color: #f3f1eb;
+  color-scheme: dark;
+  font: 14px/1.4 system-ui, "Microsoft JhengHei", sans-serif;
+  overflow: hidden;
+}
+
+.image-lightbox::backdrop {
+  background: #080b09dd;
+}
+
+html:has(.image-lightbox[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.image-lightbox[open] {
+  display: flex;
+}
+
+.image-lightbox .lightbox-close {
+  position: absolute;
+  top: clamp(8px, 2vw, 16px);
+  right: clamp(8px, 2vw, 16px);
+  z-index: 1;
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0 8px;
+  margin: 0;
+  border: 1px solid #667169;
+  border-radius: 3px;
+  background: #19211d;
+  color: #f3f1eb;
+  font: inherit;
+  cursor: pointer;
+}
+
+.image-lightbox .lightbox-close:hover { background: #303e35; }
+.image-lightbox :focus-visible { outline: 2px solid #e3c98d; outline-offset: 2px; }
+.image-lightbox [hidden] { display: none !important; }
+
+.lightbox-viewport {
+  display: flex;
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #080b09;
+  touch-action: pan-y pinch-zoom;
+}
+
+.image-lightbox.is-zoomed .lightbox-viewport { touch-action: manipulation; }
+.lightbox-viewport:focus-visible { outline-offset: -3px; }
+.lightbox-status { margin: auto; color: inherit; }
+
+.lightbox-viewport img {
+  display: block;
+  flex: none;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: auto;
+  cursor: zoom-in;
+}
+.image-lightbox.is-zoomed img { cursor: zoom-out; }
+

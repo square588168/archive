@@ -1,0 +1,16 @@
+/* Size each switchable frame from all of its entries at the current width. */
+[data-stable-panel] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+[data-stable-panel] > * {
+  grid-area: 1 / 1;
+}
+
+[data-stable-panel] > [hidden] {
+  display: var(--panel-entry-display, block) !important;
+  visibility: hidden;
+  pointer-events: none;
+}

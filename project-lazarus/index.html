@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>拉撒路計畫｜Azer_</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../shared/css/site-chrome.css">
+  <link rel="stylesheet" href="../shared/css/project-facts.css">
+  <link rel="stylesheet" href="../shared/css/project-panels.css">
+  <link rel="stylesheet" href="../shared/css/image-lightbox.css">
+  <link rel="stylesheet" href="../shared/css/article-list.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="../shared/js/project-scenes.js" defer></script>
+  <script src="../shared/js/image-lightbox.js" defer></script>
+  <script src="../shared/js/project-articles.js" defer></script>
+  <script src="js/project.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-brand" href="#opening" data-go="opening" aria-label="AZER_，回到開場">AZER_</a>
+    <a href="#article-previews">專案文章</a>
+  </header>
+
+  <nav class="scene-dots" aria-label="專案章節">
+    <a href="#opening" data-dot="opening" aria-label="故事導入"><span aria-hidden="true">故事導入</span></a>
+    <a href="#overview" data-dot="overview" aria-label="作品簡介"><span aria-hidden="true">作品簡介</span></a>
+    <a href="#history" data-dot="history" aria-label="歷史資料庫"><span aria-hidden="true">歷史資料庫</span></a>
+    <a href="#media" data-dot="media" aria-label="穿梭實驗紀錄"><span aria-hidden="true">穿梭實驗紀錄</span></a>
+    <a href="#archive" data-dot="archive" aria-label="開發歷程"><span aria-hidden="true">開發歷程</span></a>
+  </nav>
+
+  <main data-crossfade-scenes>
+    <section class="scene opening" id="opening" data-scene aria-label="故事導入">
+      <div class="screen-layout scene-content">
+        <div class="screen" id="screen">
+          <div class="slide prelude" id="prelude">
+            <div class="project-mark" aria-hidden="true"><img src="assets/logo_white.png" width="1920" height="1920" alt=""></div>
+            <h1 class="project-title">拉撒路計畫<span lang="en">PROJECT LAZARUS</span></h1>
+            <p>這是一段來自未來的歷史。</p>
+            <p>一段尚未發生，卻似曾相識的歷史。</p>
+            <button class="screen-action" id="play-record" type="button" disabled>播放紀錄</button>
+          </div>
+
+          <article class="slide news" data-slide aria-label="遊戲世界內虛構報導" hidden>
+            <img class="news-visual" src="assets/01_outbreak.png" width="1672" height="941" alt="">
+            <div class="news-copy"><h2>新型疾病爆發</h2><p>未來世界出現新型疾病。</p></div>
+          </article>
+          <article class="slide news" data-slide aria-label="遊戲世界內虛構報導" hidden>
+            <img class="news-visual" src="assets/02_spread.png" width="1672" height="941" alt="">
+            <div class="news-copy"><h2>病例持續增加</h2><p>疫情逐漸擴及不同地區。</p></div>
+          </article>
+          <article class="slide news" data-slide aria-label="遊戲世界內虛構報導" hidden>
+            <img class="news-visual" src="assets/03_lockdown.png" width="1672" height="941" alt="">
+            <div class="news-copy"><h2>受影響街區遭封鎖</h2><p>居民的日常生活受到限制。</p></div>
+          </article>
+          <article class="slide news" data-slide aria-label="遊戲世界內虛構報導" hidden>
+            <img class="news-visual" src="assets/04_discrimination.png" width="1672" height="941" alt="">
+            <div class="news-copy"><h2>民眾恐慌，排斥患者</h2><p>對疾病的恐懼逐漸轉向患者。</p></div>
+          </article>
+          <article class="slide news" data-slide aria-label="遊戲世界內虛構報導" hidden>
+            <img class="news-visual" src="assets/05_time_travel.png" width="1672" height="941" alt="">
+            <div class="news-copy"><h2>研究提出時空穿越方案</h2><p>從過去的歷史尋找解決危機的線索。</p></div>
+          </article>
+
+          <div class="slide questions" data-slide hidden>
+            <p>一種疾病，改變了人們的生活。</p>
+            <p>一段歷史，記錄了人們的處境。</p>
+            <p>理解過去之後，我們又能改變什麼？</p>
+          </div>
+          <div class="slide title-slide" data-slide hidden>
+            <div class="project-mark" aria-hidden="true"><img src="assets/logo_white.png" width="1920" height="1920" alt=""></div>
+            <h1 class="project-title">拉撒路計畫<span lang="en">PROJECT LAZARUS</span></h1>
+            <div class="closing">
+              <p>過去，已成為歷史。</p>
+              <p>而未來，仍未被寫下。</p>
+              <p>讓我們從過去，尋找改變未來的可能。</p>
+            </div>
+            <button class="screen-action" id="launch-plan" data-go="overview" type="button" disabled>啟動計畫</button>
+          </div>
+
+          <button class="screen-toggle" id="screen-toggle" type="button" aria-label="暫停播放" hidden></button>
+          <button class="screen-arrow previous" id="previous-slide" type="button" aria-label="上一張" hidden></button>
+          <button class="screen-arrow next" id="next-slide" type="button" aria-label="下一張" hidden></button>
+          <span class="play-feedback" id="play-feedback" aria-hidden="true"></span>
+        </div>
+        <div class="film-track" id="film-track" role="group" aria-label="放映進度">
+          <button type="button" aria-label="新型疾病爆發" disabled></button>
+          <button type="button" aria-label="病例持續增加" disabled></button>
+          <button type="button" aria-label="受影響街區遭封鎖" disabled></button>
+          <button type="button" aria-label="民眾恐慌，排斥患者" disabled></button>
+          <button type="button" aria-label="研究提出時空穿越方案" disabled></button>
+          <button type="button" aria-label="提問" disabled></button>
+          <button type="button" aria-label="計畫" disabled></button>
+        </div>
+        <p class="sr-only" id="film-announcement" role="status"></p>
+      </div>
+    </section>
+
+    <section class="scene overview" id="overview" data-scene aria-labelledby="overview-title">
+      <div class="wrap overview-grid scene-content">
+        <div class="overview-copy">
+          <h2 id="overview-title"><span>以虛構的未來，</span><span>回望真實的歷史。</span></h2>
+          <p>一種名為「異鱗症」的恐怖疾病在未來肆虐，在社會上引起巨大的波瀾，避免感染的健康人類開始排擠歧視異鱗症患者，將他們逼迫到絕境。</p>
+          <p>這是一款以漢生病歷史為主題的互動小說，玩家將與疾病學家郭銘真，一同了解漢生病的歷史，以及探索異鱗症的全貌。</p>
+          <dl class="project-facts">
+            <div><dt>製作工具</dt><dd>RPG Maker MV</dd></div>
+            <div><dt>發行時間</dt><dd><time datetime="2022-02-24">2022/02/24</time></dd></div>
+            <div><dt>遊玩時間</dt><dd>60 分鐘</dd></div>
+            <div><dt>台幣售價</dt><dd>免費遊玩</dd></div>
+          </dl>
+          <a class="itch-link" href="https://square588168.itch.io/project-lazarus">itch.io</a>
+        </div>
+        <div class="overview-trailer" data-trailer>
+          <div class="trailer-frame" data-trailer-frame>
+            <button class="trailer-play trailer-poster" type="button" data-trailer-play aria-label="播放《拉撒路計畫》預告片">
+              <img src="assets/sddefault.png" width="640" height="480" alt="">
+              <span class="trailer-icon" aria-hidden="true"></span>
+            </button>
+          </div>
+          <a class="trailer-link" data-trailer-link href="https://www.youtube.com/watch?v=xPd0D33YAsg&amp;list=PLBjwuwV5zplqg4WoP9mv08tajW5XflLDQ&amp;index=7" target="_blank" rel="noopener noreferrer" aria-label="在 YouTube 觀看預告片（另開分頁）">YouTube <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <a class="scene-next" href="#history" data-go="history"><span aria-hidden="true">↓</span> 向下探索</a>
+    </section>
+
+    <section class="scene history" id="history" data-scene aria-labelledby="history-title">
+      <span id="translation" class="file-console-alias" aria-hidden="true"></span>
+      <div class="wrap scene-content file-console">
+        <div class="file-masthead">
+          <p>拉撒路計畫資料庫</p>
+          <h2 id="history-title">檔案閱覽</h2>
+        </div>
+        <div class="file-layout" data-switcher>
+          <div class="file-index">
+            <p class="file-index-title">檔案索引</p>
+            <div class="file-index-group" role="group" aria-labelledby="history-index">
+              <h3 id="history-index">歷史借鏡</h3>
+              <div class="choice-list">
+                <button type="button" aria-controls="history-care" aria-pressed="true">疾病與醫療</button>
+                <button type="button" aria-controls="history-rights" aria-pressed="false">社會與人權</button>
+                <button type="button" aria-controls="history-people" aria-pressed="false">人物與事件</button>
+              </div>
+            </div>
+            <div class="file-index-group" role="group" aria-labelledby="translation-index">
+              <h3 id="translation-index">歷史轉譯</h3>
+              <div class="choice-list">
+                <button type="button" aria-controls="case-world" aria-pressed="false">世界觀</button>
+                <button type="button" aria-controls="case-story" aria-pressed="false">劇情</button>
+                <button type="button" aria-controls="case-play" aria-pressed="false">玩法</button>
+              </div>
+            </div>
+          </div>
+          <div class="file-body" data-native-scroll tabindex="0" role="region" aria-label="檔案內容">
+            <section id="history-care">
+              <h3>漢生病細菌檢驗</h3>
+              <div class="file-copy">
+                <p>採集患者病灶的標本，透過染色及顯微鏡檢查，檢測癩桿菌數量，作為診斷與追蹤病情的依據。</p>
+                <div class="file-details">
+                  <p>本照片醫療人員正在進行顯微鏡檢查的情況，收於1955年之《臺灣省立樂生療養院廿五週年特刊》中。日治時期的醫師，為檢測漢生病的罹患情形，除觀察患者的外觀與症狀外，也會利用鏡檢的方式檢測患者癩桿菌的數量，醫療人員透過採集鼻腔分泌物、異常皮膚部分組織液、淋巴腺穿刺液等方式，透過顯微鏡檢測其病菌數量。惟此種方式在當時仍不精確，而仍需靠有經驗的醫師透過外觀及症狀進行診斷。</p>
+                  <p>至1950年代，樂生療養院醫師對於漢生病的理解有所改變，大多認為病症始於癩桿菌侵入患者身體，經過一段時間後細菌開始增多，人體便會有相對應的症狀發生。其症狀可能遍及於全身各部位，包括五官、四肢、軀幹，而會出現結節(nodules)、神經肥厚、損傷(lesion)、斑紋(macule)、肢體萎縮等病症。基於此種對疾病的理解，醫療人員會在身體不同部位或身體各病灶處採取標本，利用染色化驗的方式，透過顯微鏡對其進行病菌數量的檢測，以監視身體的變化，並將其記錄在癩桿菌檢查記錄表之上，以利後續追蹤。</p>
+                </div>
+                <p class="file-source">由<a href="https://tcmb.culture.tw/zh-tw" target="_blank" rel="noopener noreferrer">國家文化記憶庫</a>提供</p>
+              </div>
+              <figure class="history-photos" data-photo-carousel data-lightbox-group aria-label="疾病與醫療照片">
+                <div class="file-image" data-photo-frame>
+                  <a href="assets/history/01_1_疾病與醫療_漢生病細菌檢驗.jpg" data-lightbox data-photo-slide><img src="assets/history/01_1_疾病與醫療_漢生病細菌檢驗.jpg" alt="漢生病細菌檢驗" loading="lazy" decoding="async"></a>
+                  <a href="assets/history/01_2_疾病與醫療_漢生病引發之感覺麻木.jpg" data-lightbox data-photo-slide hidden><img src="assets/history/01_2_疾病與醫療_漢生病引發之感覺麻木.jpg" alt="漢生病引發之感覺麻木" loading="lazy" decoding="async"></a>
+                  <a href="assets/history/01_3_疾病與醫療_王字型大樓手術台.jpg" data-lightbox data-photo-slide hidden><img src="assets/history/01_3_疾病與醫療_王字型大樓手術台.jpg" alt="王字型大樓手術台" loading="lazy" decoding="async"></a>
+                  <button type="button" class="photo-arrow" data-photo-step="-1" aria-label="上一張">‹</button>
+                  <button type="button" class="photo-arrow" data-photo-step="1" aria-label="下一張">›</button>
+                  <div class="photo-tray"><div class="photo-thumbs" data-photo-thumbs data-native-scroll role="group" aria-label="疾病與醫療縮圖"></div></div>
+                </div>
+                <figcaption data-photo-caption aria-live="polite">漢生病細菌檢驗</figcaption>
+              </figure>
+            </section>
+            <section id="history-rights" hidden>
+              <h3>漢生病防治政策與人權國際研討會</h3>
+              <div class="file-copy">
+                <p>2007 年，臺灣舉辦漢生病防治政策與人權國際研討會，邀集臺灣、日本及韓國相關人士，透過跨國經驗交流，探討漢生病防治政策所造成的人權侵害，以及法律補償與人權保障的對策。</p>
+                <div class="file-details">
+                  <p>本照片為「漢生病防治政策與人權國際研討會」的影像，時間為2007年4月14日，由國立臺灣師範大學臺灣史研究所范燕秋教授拍攝、提供。該場漢生病國際人權研討會由法律扶助基金會、東吳大學法學院、韓國小鹿島更生園、臺灣樂生院補償請求律師團於文化大學大新館會議室共同舉辦「漢生病防治政策與人權」國際研討會。本次國際研討會邀請日、韓漢生病人權運動相關人士與會，包含原日本邑久光明園療養院青木美憲醫師、日本國賠訴訟律師團德田靖之團長、韓國漢生病訴訟律師團朴永立團長等，分享日韓漢生病人權侵害情況以及訴訟對策。</p>
+                  <p>國內人士則邀請樂山療養院趙榮發董事長、樂生院國賠訴訟義務律師團鄭文龍團長及東吳大學法學院蘇惠卿副教授，針對臺灣漢生病政策問題及人權對策進行討論。此外，也邀請長期為漢生病病友記錄的日本攝影家八重樫信之先生舉辦攝影展，以及宮里新一迷你音樂會，透過跨國經驗分享漢生病人權處境。</p>
+                </div>
+                <p class="file-source">由<a href="https://tcmb.culture.tw/zh-tw" target="_blank" rel="noopener noreferrer">國家文化記憶庫</a>提供</p>
+              </div>
+              <figure class="history-photos" data-photo-carousel data-lightbox-group aria-label="社會與人權照片">
+                <div class="file-image" data-photo-frame>
+                  <a href="assets/history/02_1_社會與人權_漢生病防治政策與人權國際研討會.JPG" data-lightbox data-photo-slide><img src="assets/history/02_1_社會與人權_漢生病防治政策與人權國際研討會.JPG" alt="漢生病防治政策與人權國際研討會" loading="lazy" decoding="async"></a>
+                  <a href="assets/history/02_2_社會與人權_樂生院院民教會興建希望之家.jpg" data-lightbox data-photo-slide hidden><img src="assets/history/02_2_社會與人權_樂生院院民教會興建希望之家.jpg" alt="樂生院院民教會興建希望之家" loading="lazy" decoding="async"></a>
+                  <a href="assets/history/02_3_社會與人權_女希望之家病患與女兒合影.jpg" data-lightbox data-photo-slide hidden><img src="assets/history/02_3_社會與人權_女希望之家病患與女兒合影.jpg" alt="女希望之家病患與女兒合影" loading="lazy" decoding="async"></a>
+                  <button type="button" class="photo-arrow" data-photo-step="-1" aria-label="上一張">‹</button>
+                  <button type="button" class="photo-arrow" data-photo-step="1" aria-label="下一張">›</button>
+                  <div class="photo-tray"><div class="photo-thumbs" data-photo-thumbs data-native-scroll role="group" aria-label="社會與人權縮圖"></div></div>
+                </div>
+                <figcaption data-photo-caption aria-live="polite">漢生病防治政策與人權國際研討會</figcaption>
+              </figure>
+            </section>
+            <section id="history-people" hidden>
+              <h3>歷史留下的經驗</h3>
+              <div class="file-copy">
+                <p>致力於漢生病的診療、家庭訪視與地方醫療服務，並以平等、同理的態度對待患者。</p>
+                <div class="file-details">
+                  <p>趙榮發，男性，1925年出生於廈門，自幼跟隨父親趙篤生至各地行醫，1929年隨著父母返臺定居，並就讀臺灣大學醫學院。1950年畢業後，趙榮發進入馬偕醫院擔任內科醫師。1952年，趙醫師在美援運用委員會的支持下赴香港進修，成為專門皮膚科醫師，而其於香港大學及香港痲瘋協會的進修學習，亦使他具備臨床診斷及照顧經歷。</p>
+                  <p>1953年，趙榮發返臺後，除了繼續於馬偕醫院開設皮膚科門診外，亦在新莊的樂生療養院兼任預防科主任，為期二年。在樂生療養院期間除了診治病患外，也會進行家庭訪視尋找潛在的患病者，並以同理的方式勸說他們就醫。在診治病患時，趙榮發醫師為了讓民眾對漢生病有正確的認識，瞭解漢生病並非容易傳染的疾病，因此，趙榮發醫師看診時不戴手套，也不刻意與患者保持距離。</p>
+                  <p>1954年，臺灣痲瘋救濟協會成立時，趙榮發任職醫務幹事，協助在各地建立使漢生病患者能就近醫治的診所。1995年，趙榮發醫師自馬偕醫院退休，但退休後他仍堅持繼續協助診治樂山療養院的病患，甚至出任樂山療養院的董事長，並協助樂山療養院轉型為智力障礙兒童醫療院所。趙榮發一生醫治了數千位漢生病患，被譽為「漢生病的終結者」，其對我國醫學的貢獻也他在1995年獲得第五屆醫療奉獻獎的表揚。</p>
+                </div>
+                <p class="file-source">由<a href="https://tcmb.culture.tw/zh-tw" target="_blank" rel="noopener noreferrer">國家文化記憶庫</a>提供</p>
+              </div>
+              <figure class="history-photos" data-photo-carousel data-lightbox-group aria-label="人物與事件照片">
+                <div class="file-image" data-photo-frame>
+                  <a href="assets/history/03_1_人物與事件_趙榮發.jpg" data-lightbox data-photo-slide><img src="assets/history/03_1_人物與事件_趙榮發.jpg" alt="趙榮發" loading="lazy" decoding="async"></a>
+                  <a href="assets/history/03_2_人物與事件_孫理蓮與免費診所病患對話.jpg" data-lightbox data-photo-slide hidden><img src="assets/history/03_2_人物與事件_孫理蓮與免費診所病患對話.jpg" alt="孫理蓮與免費診所病患對話" loading="lazy" decoding="async"></a>
+                  <a href="assets/history/03_3_人物與事件_孫理蓮女士銅像.jpg" data-lightbox data-photo-slide hidden><img src="assets/history/03_3_人物與事件_孫理蓮女士銅像.jpg" alt="孫理蓮女士銅像" loading="lazy" decoding="async"></a>
+                  <button type="button" class="photo-arrow" data-photo-step="-1" aria-label="上一張">‹</button>
+                  <button type="button" class="photo-arrow" data-photo-step="1" aria-label="下一張">›</button>
+                  <div class="photo-tray"><div class="photo-thumbs" data-photo-thumbs data-native-scroll role="group" aria-label="人物與事件縮圖"></div></div>
+                </div>
+                <figcaption data-photo-caption aria-live="polite">趙榮發</figcaption>
+              </figure>
+            </section>
+            <dl class="file-comparison" id="case-world" data-lightbox-group hidden>
+              <div><dt>歷史參考</dt><dd>
+                <p>漢生病歷史與患者的社會處境。</p>
+                <figure class="comparison-photo">
+                  <div class="file-image" data-image-slot="world-reference">
+                    <a data-lightbox href="assets/translation/世界觀_01_漢生病患在聖望教堂內與子女見面.jpg"><img src="assets/translation/世界觀_01_漢生病患在聖望教堂內與子女見面.jpg" alt="漢生病患在聖望教堂內與子女見面" width="1472" height="1116" loading="lazy" decoding="async"></a>
+                  </div>
+                  <figcaption>漢生病患在聖望教堂內與子女見面</figcaption>
+                </figure>
+              </dd></div>
+              <div><dt>遊戲呈現</dt><dd>
+                <p>從虛構未來的疾病危機，重看恐懼與排斥如何發生。</p>
+                <figure class="comparison-photo">
+                  <div class="file-image" data-image-slot="world-game">
+                    <a data-lightbox href="assets/translation/世界觀_02.jpg"><img src="assets/translation/世界觀_02.jpg" alt="拉撒路計畫的世界觀畫面" width="470" height="360" loading="lazy" decoding="async"></a>
+                  </div>
+                </figure>
+              </dd></div>
+            </dl>
+            <dl class="file-comparison" id="case-story" data-lightbox-group hidden>
+              <div><dt>歷史參考</dt><dd>
+                <p>歷史人物、事件與相關記錄。</p>
+                <figure class="comparison-photo">
+                  <div class="file-image" data-image-slot="story-reference">
+                    <a data-lightbox href="assets/translation/劇情_01_皮爾斯與孫理蓮探視漢生病患.jpg"><img src="assets/translation/劇情_01_皮爾斯與孫理蓮探視漢生病患.jpg" alt="皮爾斯與孫理蓮探視漢生病患" width="1515" height="1068" loading="lazy" decoding="async"></a>
+                  </div>
+                  <figcaption>皮爾斯與孫理蓮探視漢生病患</figcaption>
+                </figure>
+              </dd></div>
+              <div><dt>遊戲呈現</dt><dd>
+                <p>透過時空穿越探索過去，接觸不同人物與事件。</p>
+                <figure class="comparison-photo">
+                  <div class="file-image" data-image-slot="story-game">
+                    <a data-lightbox href="assets/translation/劇情_02.jpg"><img src="assets/translation/劇情_02.jpg" alt="拉撒路計畫的劇情畫面" width="628" height="480" loading="lazy" decoding="async"></a>
+                  </div>
+                </figure>
+              </dd></div>
+            </dl>
+            <dl class="file-comparison" id="case-play" data-lightbox-group hidden>
+              <div><dt>歷史參考</dt><dd>
+                <p>醫療與看診史料。</p>
+                <figure class="comparison-photo">
+                  <div class="file-image" data-image-slot="play-reference">
+                    <a data-lightbox href="assets/translation/玩法_01_樂生院醫師採取皮膚檢體.jpg"><img src="assets/translation/玩法_01_樂生院醫師採取皮膚檢體.jpg" alt="樂生院醫師採取皮膚檢體" width="2012" height="1986" loading="lazy" decoding="async"></a>
+                  </div>
+                  <figcaption>樂生院醫師採取皮膚檢體</figcaption>
+                </figure>
+              </dd></div>
+              <div><dt>遊戲呈現</dt><dd>
+                <p>以看診小遊戲和局部互動，讓玩家參與故事中的照護情境。</p>
+                <figure class="comparison-photo">
+                  <div class="file-image" data-image-slot="play-game">
+                    <a data-lightbox href="assets/translation/玩法_02.jpg"><img src="assets/translation/玩法_02.jpg" alt="拉撒路計畫的玩法畫面" width="628" height="480" loading="lazy" decoding="async"></a>
+                  </div>
+                </figure>
+              </dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+      <a class="scene-next" href="#media" data-go="media"><span aria-hidden="true">↓</span> 向下探索</a>
+    </section>
+
+    <section class="scene media" id="media" data-scene aria-labelledby="media-title">
+      <div class="wrap media-layout scene-content">
+        <h2 id="media-title">穿梭實驗紀錄</h2>
+        <div class="media-grid">
+          <div class="media-photos" data-photo-carousel data-photo-frame data-lightbox-group role="group" aria-label="作品美術與遊戲畫面">
+            <a href="assets/gallery/07.png" data-lightbox data-photo-slide><img src="assets/gallery/07.png" alt="陽光照入的醫療空間" width="1920" height="1080" loading="lazy" decoding="async"></a>
+            <a href="assets/gallery/08.png" data-lightbox data-photo-slide hidden><img src="assets/gallery/08.png" alt="藍天下的玻璃帷幕建築" width="1920" height="1080" loading="lazy" decoding="async"></a>
+            <a href="assets/gallery/13.png" data-lightbox data-photo-slide hidden><img src="assets/gallery/13.png" alt="帶著綠色光線的俯瞰場景" width="1920" height="1080" loading="lazy" decoding="async"></a>
+            <a href="assets/gallery/14.png" data-lightbox data-photo-slide hidden><img src="assets/gallery/14.png" alt="樹蔭下的建築與庭院" width="1920" height="1080" loading="lazy" decoding="async"></a>
+            <a href="assets/gallery/16-1.png" data-lightbox data-photo-slide hidden><img src="assets/gallery/16-1.png" alt="有木桌與木櫃的室內場景" width="1920" height="1080" loading="lazy" decoding="async"></a>
+            <a href="assets/gallery/h7XeW3.png" data-lightbox data-photo-slide hidden><img src="assets/gallery/h7XeW3.png" alt="街道上的遊戲對話畫面" width="816" height="624" loading="lazy" decoding="async"></a>
+            <a href="assets/gallery/1n2Uav.png" data-lightbox data-photo-slide hidden><img src="assets/gallery/1n2Uav.png" alt="室內場景的遊戲敘事畫面" width="816" height="624" loading="lazy" decoding="async"></a>
+            <a href="assets/gallery/PWzMTu.png" data-lightbox data-photo-slide hidden><img src="assets/gallery/PWzMTu.png" alt="圓桌旁的遊戲對話畫面" width="816" height="624" loading="lazy" decoding="async"></a>
+            <button type="button" class="photo-arrow" data-photo-step="-1" aria-label="上一張">‹</button>
+            <button type="button" class="photo-arrow" data-photo-step="1" aria-label="下一張">›</button>
+            <div class="photo-tray">
+              <span class="photo-count" data-photo-count aria-hidden="true">1 / 8</span>
+              <div class="photo-thumbs" data-photo-thumbs data-native-scroll role="group" aria-label="畫廊圖片縮圖"></div>
+            </div>
+            <p class="sr-only" data-photo-caption aria-live="polite">陽光照入的醫療空間</p>
+          </div>
+          <div class="media-playthrough" data-trailer data-trailer-start="https://www.youtube.com/watch?v=xPd0D33YAsg&amp;list=PLBjwuwV5zploGkZBHUW9Z_YGH-smCryLe&amp;index=1">
+            <h3 id="playthrough-title">實機遊玩</h3>
+            <div class="trailer-frame" aria-labelledby="playthrough-title" data-trailer-frame>
+              <button class="trailer-play trailer-poster" type="button" data-trailer-play aria-label="播放實機遊玩">
+                <img src="assets/sddefault.png" width="640" height="480" alt="">
+                <span class="trailer-icon" aria-hidden="true"></span>
+              </button>
+            </div>
+            <a class="trailer-link" data-trailer-link href="https://www.youtube.com/playlist?list=PLBjwuwV5zploGkZBHUW9Z_YGH-smCryLe" target="_blank" rel="noopener noreferrer" aria-label="在 YouTube 開啟實機遊玩播放清單（另開分頁）">YouTube 播放清單 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+      <a class="scene-next" href="#archive" data-go="archive"><span aria-hidden="true">↓</span> 向下探索</a>
+    </section>
+
+    <div class="archive" id="archive" data-archive>
+      <section class="wrap archive-section" aria-labelledby="archive-title">
+        <h2 id="archive-title">開發歷程</h2>
+        <div data-switcher>
+          <div class="timeline" role="group" aria-label="開發節點">
+            <button type="button" aria-controls="date-original" aria-pressed="true"><span>2021.09–11</span>初代探索</button>
+            <button type="button" aria-controls="date-chronicle" aria-pressed="false"><span>2021.12</span>鱗斑症編年史</button>
+            <button type="button" aria-controls="date-remake" aria-pressed="false"><span>2022.01 中旬</span>重製計畫</button>
+            <button type="button" aria-controls="date-done" aria-pressed="false"><span>2022.02.24</span>重製完成與上架</button>
+          </div>
+          <div class="timeline-detail" data-stable-panel>
+            <p id="date-original">受國家文化記憶庫合作邀約，與國立東華大學歷史系合作開發，以漢生病為主題進行議題遊戲化製作《鱗斑症編年史》。</p>
+            <p id="date-chronicle" hidden>完成《鱗斑症編年史》，完成初代漢生病議題遊戲專案內容。</p>
+            <p id="date-remake" hidden>完成專案後，針對《鱗斑症編年史》不足之處，展開為期一個月的議題遊戲重製計劃，召集新團隊進行內容擴增。</p>
+            <p id="date-done" hidden>漢生病議題遊戲《拉撒路計劃》重新製作完成，上架 Itch.io 平台。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap archive-section article-previews" id="article-previews" data-project-key="project-lazarus" aria-labelledby="articles-title">
+        <h2 id="articles-title">專案文章</h2>
+        <section class="article-featured" aria-labelledby="featured-title" hidden>
+          <h3 class="article-featured-title" id="featured-title">精選文章</h3>
+          <div class="article-featured-grid" data-featured-grid>
+            <article class="article-featured-card" aria-hidden="true"></article>
+            <article class="article-featured-card" aria-hidden="true"></article>
+            <article class="article-featured-card" aria-hidden="true"></article>
+          </div>
+        </section>
+        <div class="article-filters" id="article-filters" role="group" aria-label="文章篩選" hidden>
+          <div class="article-filter-grid">
+            <label class="article-filter-text">搜尋文章
+              <input id="article-filter-query" type="search" placeholder="標題、摘要或正文" autocomplete="off">
+            </label>
+            <label>年份
+              <select id="article-filter-year"><option value="">全部年份</option></select>
+            </label>
+            <label>月份
+              <select id="article-filter-month"><option value="">全部月份</option></select>
+            </label>
+            <label>排序
+              <select id="article-filter-order"><option value="new">較新優先</option><option value="old">較舊優先</option></select>
+            </label>
+            <label>文章範圍
+              <select id="article-filter-featured"><option value="all">全部文章</option><option value="featured">專案精選</option></select>
+            </label>
+          </div>
+          <div class="article-filter-tags" id="article-filter-tags" role="group" aria-label="標籤篩選" hidden><span>標籤</span></div>
+        </div>
+        <p id="article-filter-results" role="status" hidden></p>
+        <ul class="article-preview-list" id="article-preview-list">
+          <li id="article-2a1cd33892b6c363">
+            <a class="article-preview" href="articles/article-2a1cd33892b6c363.html">
+              <img src="articles/assets/ulavdul.png" alt="" loading="lazy">
+              <div>
+                <div class="article-meta"><time datetime="2022-02-15">2022-02-15</time><span data-article-tag="tag-c05bfe98f12f5ccc">開發紀錄</span></div>
+                <h3>轉譯教學系列 —轉譯遊戲專案管理實務</h3>
+                <p>前言 2021年9月，受到國家文化記憶庫製作以「漢生病」為主題的歷史議題遊戲《鱗斑症編年史》，與四位東華大學歷史系同學展開三個月的專案開發。雖然專案順利結束了，但其成品卻不忍直視......，所以這也是為什麼文章雖然已…</p>
+                <span class="article-preview-more">閱讀全文 →</span>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span class="site-brand">AZER_</span>
+    <a href="#opening" data-go="opening">返回頂部 ↑</a>
+  </footer>
+  <script type="application/json" id="article-search-text">
+{
+  "articles/article-2a1cd33892b6c363.html": "前言 2021年9月，受到國家文化記憶庫製作以「漢生病」為主題的歷史議題遊戲《鱗斑症編年史》，與四位東華大學歷史系同學展開三個月的專案開發。雖然專案順利結束了，但其成品卻不忍直視......，所以這也是為什麼文章雖然已經放在「故事再生機」一段時間，卻遲遲沒有在這裡發佈的主要原因。 不過，在2022年1月中至2月初，我彌補了《鱗斑症編年史》專案的缺憾，製作了同樣為「漢生病」為主題的議題遊戲第二代《拉撒路計畫》，應該會在本篇文章發佈後幾週釋出成果，也比較有臉可以發佈這種專案心得文章XD。 總之，本篇的內容是在講述製作《鱗斑症編年史》的一些心得，至於製作《拉撒路計畫》的心得，可能有緣再寫一篇，或是在語音週記中討論。 正文 2008年，名為RPG製作大師的旋風在網路上迅速竄起，獨立製作的遊戲陸續浮出水面，而做著遊戲之夢的我，眼睛更是瞪得雪亮。雖然一路過來，RPG製作大師的種子並沒有在旅途中發芽茁壯，卻意外促成了2017年時創建《灰燼之火》的機會，也為接下來走向遊戲設計的殿堂之路鋪上磚瓦。 不管怎麼說，很高興受邀「國文庫議題遊戲」的開發，儘管在兒時有著許多遊戲設計的經驗，《鱗斑症編年史》仍是較為特殊的存在，因此想在這邊分享一下這次開發所獲得的經驗與反思。 本次「國文庫議題遊戲」的專案議題為「漢生病人權」，以疾病作為遊戲背景，正好配合疫情做一次溫故知新的反思，我負責遊戲程式開發與資料統整。由於礙於一些因素無法進行實體討論，因此本次開會採用「全遠距線上會議」的形式，但個人還是傾向實體討論為佳，因為團隊人員聚在一個空間開會，專注與效率遠比線上開會來的更佳。 專案規劃的風險評估－排程擬定 構想階段時，適合成員們盡可能地對遊戲有著天馬行空的想像，談論各種可能性，並將有趣的部份記錄下來，成為未來實作的基礎。有如走到自助餐廳一般，餐廳中有著各式各樣的菜餚，挑看選看後夾走你喜歡的菜餚，但是如果餐廳的菜色不到五樣，而且還都是你不喜歡的菜色，除了留不住客人，恐怕還會附上差評吧。 夢終究會醒，而現實也存在時限考量，適度的將討論的想法刪減並保留其核心價值，以確保期限內能完成。初步評估時，需要對每個開發項目評估時長並預留足夠裕度，保證整體開發能夠跟著流程前進，才不會落得來日無多時，必須靠二度刪減才能在時間內完成。假設故事得製作五個章節，一章節的劇本需要兩天製作，那就計畫三天能完成，而流程則應安排大於十五天，為細項與大項目保留預備空間，以備意外時能夠靈活調整。 工作 / 周次 1 2 3 4 5 6 7 8 9 10 11 12 09/06~ 09/13~ 09/20~ 09/27~ 10/04~ 10/11~ 10/18~ 10/25~ 11/01~ 11/08~ 11/15~ 11/22~ A1.議題消化 ○ ○ A2.Twine基本 ○ ○ B.企劃規格 ○ ○ ○ C.腳本 / 系統 ○ ○ ○ D.部落格文章 ○ ○ ○ 排程保留預備時間，方便在工作時間超出預期時仍能按照計畫前進。（引用自《鱗斑症編年史》企劃文件。）會議發表與職責劃分－「責任分散」與「團體迷思」 排程完成了，剩下輪到安排工作內容的回合。請確保每個人都有適當的職務，就算重複職位也請劃分小組長與小組員，如場景美術設計、人物美術設計、故事企劃組員、遊戲程式組長。這麼做除了更方便追討進度外，更重要的是避免「責任分散」，當開發中不抱有責任感或成員興致缺缺時，就是專案分崩離析的前兆。為此，請避免「責任分散」的情形發生。 雖然劃分了組長與組員的職權，但請保證開會時，發表意見的權力均等。方案選擇越多，調整空間越寬裕；既使廢案也可能成為未來的備案。沒有任何人是不被需要的，也沒有任何意見是無意義的，勇於發聲才是健康的表現，質疑的聲音也必須存在，否則只會一步步陷入「團體迷思」的泥沼中。 資訊傳達的溝通渠道－文件歸檔的重要性 會議通常會留下紀錄，節錄討論的重點，但實際配合時，仍倚重一份又一份由想法化做文字的統整資料。語意雜亂、冗詞贅字的資料是難以被認同的，請務必每份文件做好明確清晰的整理，並且標註明確、做好分類，以方便各組員容易瀏覽。尤其跨項目的溝通（如故事對美術、企劃對程式）更應如此。 每個資料夾按照編號排序，文件也做好日期管理方便版本更迭的紀錄。（引用自《鱗斑症編年史》企劃文件。） 物件構成的必要條件－格式要求 開發中，故事劇本中場景與角色數量相當豐富，類型更是包羅萬象，從未來科技實驗室到50年代的漢生病院，從嚴肅看診的醫生到玩世不恭的神秘人，各個角色與場景充滿著屬於自己的活力，在腦中想像尤其容易，但是要轉化為真實則十分困難。 存在於你心中的想像並不存在於他人的腦袋。例如：對美術來說，交出的成果是否偏離你的想像，取決於當初提供的「形容具體程度」以及「參考的豐富量」，因此你必須竭盡所能的把這些想象轉化為文字，輸入在搜尋列中，將想像具現為真實的圖片供給美術參考，形容更要盡可能地描述精確，如臉頰左側有灼燒傷疤、右手戴手錶、穿著紅色襯衫與淺藍色西裝褲。被你放過的任何細節將不會出現在成品上，畢竟美術是照著你的描述呈現角色形象。 根據想像的關鍵字搜尋圖片，你心目中的時光機屬於哪一種？（引用自Google圖片搜尋。） 文件並不存在著「既定形式」，只要足夠清晰、彼此能夠認同，就能按圖施工，不足之處再倚靠討論來取得共識，一步步將雙方的思想同調，或者更激進的說，將整個小組的思想同調，就距離理想的專案完成又接近了。 名字 博士 年齡 43 職業 醫學博士 臉部 瘦長臉型、略為消瘦 頭髮 短黑髮 體型 瘦高體型 服裝 素色襯衫、西裝褲 個性 沉默寡言對於自己在意的人會用行動去表示 特技 弱點 話少、不善溝通 語調 平緩 劇本設定 在妻子去世之後獨自扶養女兒，但女兒卻不幸罹患新型疾病，導致淪為在社會上被排斥的一群人，為了讓女兒重新融入社會決定回到過去，改變。 與美術討論時，整理角色大致形象的表格，不足之處再靠溝通彌補。（引用自《鱗斑症編年史》企劃文件，曾泓翔製作。）結語 議題遊戲的精髓在於如何讓「議題」溶入遊戲中。因此，要如何將艱澀難懂的歷史熔煉、重鑄、最終打造成民眾能夠買單的主題，正是本次專案的重要課題之一，也是我未曾擁有的經驗，這次讓我的視野寬廣許多。藉著這次機會，將啟發與反思轉換成文字記錄下來，希望可以對閱讀這篇的各位有所幫助，也希望未來面對更多狀況時可以更處變不驚，臨危不亂。"
+}
+  </script>
+</body>
+</html>
